@@ -331,7 +331,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public void</span> reverseString(<span class="tp">char</span>[] s) {\n    <span class="tp">char</span>[] result = <span class="kw">new char</span>[s.length];\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length; i++) {\n        result[i] = s[s.length - 1 - i];\n    }\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length; i++) {\n        s[i] = result[i];\n    }\n}',
+                              '<span class="kw">public void</span> reverseString(<span class="tp">char</span>[] s) {\n    <span class="tp">char</span>[] result = <span class="kw">new char</span>[s.length];\n    <span class="cm">// copy characters in reverse order</span>\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length; i++) {\n        result[i] = s[s.length - 1 - i];\n    }\n    <span class="cm">// copy back into s</span>\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length; i++) {\n        s[i] = result[i];\n    }\n}',
                           }}
                         ></code>
                       </pre>
@@ -362,7 +362,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public void</span> reverseString(<span class="tp">char</span>[] s) {\n    <span class="tp">int</span> left = 0, right = s.length - 1;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="tp">char</span> temp = s[left];\n        s[left] = s[right];\n        s[right] = temp;\n        left++;\n        right--;\n    }\n}',
+                              '<span class="kw">public void</span> reverseString(<span class="tp">char</span>[] s) {\n    <span class="tp">int</span> left = 0, right = s.length - 1;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="cm">// swap both ends, then move inward</span>\n        <span class="tp">char</span> temp = s[left];\n        s[left] = s[right];\n        s[right] = temp;\n        left++;\n        right--;\n    }\n}',
                           }}
                         ></code>
                       </pre>
@@ -469,7 +469,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public boolean</span> isPalindrome(String s) {\n    <span class="tp">int</span> left = 0, right = s.length() - 1;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="kw">while</span> (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(left))) left++;\n        <span class="kw">while</span> (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(right))) right--;\n        <span class="kw">if</span> (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {\n            <span class="kw">return false</span>;\n        }\n        left++;\n        right--;\n    }\n    <span class="kw">return true</span>;\n}',
+                              '<span class="kw">public boolean</span> isPalindrome(String s) {\n    <span class="tp">int</span> left = 0, right = s.length() - 1;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="cm">// skip non-alphanumeric characters</span>\n        <span class="kw">while</span> (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(left))) {\n            left++;\n        }\n        <span class="kw">while</span> (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(right))) {\n            right--;\n        }\n        <span class="kw">if</span> (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {\n            <span class="kw">return false</span>;\n        }\n        left++;\n        right--;\n    }\n    <span class="kw">return true</span>;\n}',
                           }}
                         ></code>
                       </pre>
@@ -642,8 +642,8 @@ export default function TwoPointerDsaGuidePage() {
 
                 <div className="approach-panel active" id="q4-brute">
                   <div className="complexity">
-                    Time: <b>O(n²)</b> · Space: <b>O(1)</b> — every time you
-                    find a zero, shift everything after it left by one
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> — copy all non-zero
+                    elements into a new array, then copy it back
                   </div>
                   <div className="lang-wrapper code-split">
                     <div className="code-col col-java">
@@ -652,7 +652,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public void</span> moveZeroes(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="tp">int</span> i = 0;\n    <span class="kw">while</span> (i &lt; n - 1) {\n        <span class="kw">if</span> (nums[i] == 0) {\n            <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n - 1; j++) {\n                nums[j] = nums[j + 1];\n            }\n            nums[n - 1] = 0;\n        } <span class="kw">else</span> {\n            i++;\n        }\n    }\n}',
+                              '<span class="kw">public void</span> moveZeroes(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span>[] result = <span class="kw">new int</span>[nums.length]; <span class="cm">// filled with 0s by default</span>\n    <span class="tp">int</span> idx = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> num : nums) {\n        <span class="kw">if</span> (num != 0) {\n            result[idx++] = num;\n        }\n    }\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; nums.length; i++) {\n        nums[i] = result[i];\n    }\n}',
                           }}
                         ></code>
                       </pre>
@@ -663,7 +663,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">def</span> move_zeroes(nums):\n    n = <span class="kw">len</span>(nums)\n    i = 0\n    <span class="kw">while</span> i &lt; n - 1:\n        <span class="kw">if</span> nums[i] == 0:\n            <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, n - 1):\n                nums[j] = nums[j + 1]\n            nums[n - 1] = 0\n        <span class="kw">else</span>:\n            i += 1',
+                              '<span class="kw">def</span> move_zeroes(nums):\n    result = [0] * <span class="kw">len</span>(nums)\n    idx = 0\n    <span class="kw">for</span> num <span class="kw">in</span> nums:\n        <span class="kw">if</span> num != 0:\n            result[idx] = num\n            idx += 1\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(nums)):\n        nums[i] = result[i]',
                           }}
                         ></code>
                       </pre>
@@ -748,8 +748,8 @@ export default function TwoPointerDsaGuidePage() {
 
                 <div className="approach-panel active" id="q5-brute">
                   <div className="complexity">
-                    Time: <b>O(n²)</b> · Space: <b>O(1)</b> — every time you
-                    find a duplicate, shift everything after it left by one
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> — collect unique
+                    values in a new list, then copy them back
                   </div>
                   <div className="lang-wrapper code-split">
                     <div className="code-col col-java">
@@ -758,7 +758,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public int</span> removeDuplicates(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="tp">int</span> i = 0;\n    <span class="kw">while</span> (i &lt; n - 1) {\n        <span class="kw">if</span> (nums[i] == nums[i + 1]) {\n            <span class="kw">for</span> (<span class="tp">int</span> j = i + 1; j &lt; n - 1; j++) {\n                nums[j] = nums[j + 1];\n            }\n            n--;\n        } <span class="kw">else</span> {\n            i++;\n        }\n    }\n    <span class="kw">return</span> n;\n}',
+                              '<span class="kw">public int</span> removeDuplicates(<span class="tp">int</span>[] nums) {\n    List&lt;Integer&gt; unique = <span class="kw">new</span> ArrayList&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">int</span> num : nums) {\n        <span class="kw">if</span> (unique.isEmpty() || unique.get(unique.size() - 1) != num) {\n            unique.add(num);\n        }\n    }\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; unique.size(); i++) {\n        nums[i] = unique.get(i);\n    }\n    <span class="kw">return</span> unique.size();\n}',
                           }}
                         ></code>
                       </pre>
@@ -769,7 +769,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">def</span> remove_duplicates(nums):\n    n = <span class="kw">len</span>(nums)\n    i = 0\n    <span class="kw">while</span> i &lt; n - 1:\n        <span class="kw">if</span> nums[i] == nums[i + 1]:\n            <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i + 1, n - 1):\n                nums[j] = nums[j + 1]\n            n -= 1\n        <span class="kw">else</span>:\n            i += 1\n    <span class="kw">return</span> n',
+                              '<span class="kw">def</span> remove_duplicates(nums):\n    unique = []\n    <span class="kw">for</span> num <span class="kw">in</span> nums:\n        <span class="kw">if</span> <span class="kw">not</span> unique <span class="kw">or</span> unique[-1] != num:\n            unique.append(num)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(unique)):\n        nums[i] = unique[i]\n    <span class="kw">return</span> <span class="kw">len</span>(unique)',
                           }}
                         ></code>
                       </pre>
@@ -1667,7 +1667,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need.merge(c, 1, Integer::sum);\n\n    String best = <span class="st">""</span>;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length(); i++) {\n        <span class="kw">for</span> (<span class="tp">int</span> j = i + t.length(); j &lt;= s.length(); j++) {\n            String sub = s.substring(i, j);\n            <span class="kw">if</span> (covers(sub, need) &amp;&amp; (best.isEmpty() || sub.length() &lt; best.length())) {\n                best = sub;\n            }\n        }\n    }\n    <span class="kw">return</span> best;\n}\n\n<span class="kw">private</span> <span class="tp">boolean</span> covers(String sub, Map&lt;Character, Integer&gt; need) {\n    Map&lt;Character, Integer&gt; have = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : sub.toCharArray()) have.merge(c, 1, Integer::sum);\n    <span class="kw">for</span> (Map.Entry&lt;Character, Integer&gt; e : need.entrySet()) {\n        <span class="kw">if</span> (have.getOrDefault(e.getKey(), 0) &lt; e.getValue()) <span class="kw">return</span> <span class="kw">false</span>;\n    }\n    <span class="kw">return</span> <span class="kw">true</span>;\n}',
+                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) {\n        need.put(c, need.getOrDefault(c, 0) + 1);\n    }\n\n    String best = <span class="st">""</span>;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length(); i++) {\n        <span class="kw">for</span> (<span class="tp">int</span> j = i + t.length(); j &lt;= s.length(); j++) {\n            String sub = s.substring(i, j);\n            <span class="kw">if</span> (covers(sub, need) &amp;&amp; (best.isEmpty() || sub.length() &lt; best.length())) {\n                best = sub;\n            }\n        }\n    }\n    <span class="kw">return</span> best;\n}\n\n<span class="kw">private</span> <span class="tp">boolean</span> covers(String sub, Map&lt;Character, Integer&gt; need) {\n    Map&lt;Character, Integer&gt; have = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : sub.toCharArray()) {\n        have.put(c, have.getOrDefault(c, 0) + 1);\n    }\n    <span class="kw">for</span> (<span class="tp">char</span> c : need.keySet()) {\n        <span class="kw">if</span> (have.getOrDefault(c, 0) &lt; need.get(c)) <span class="kw">return false</span>;\n    }\n    <span class="kw">return true</span>;\n}',
                           }}
                         ></code>
                       </pre>
@@ -1741,7 +1741,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need.merge(c, 1, Integer::sum);\n\n    Map&lt;Character, Integer&gt; window = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="tp">int</span> formed = 0, left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        window.merge(c, 1, Integer::sum);\n        <span class="kw">if</span> (need.containsKey(c) &amp;&amp; window.get(c).equals(need.get(c))) formed++;\n\n        <span class="kw">while</span> (formed == need.size()) {\n            <span class="kw">if</span> (right - left + 1 &lt; bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            <span class="tp">char</span> l = s.charAt(left);\n            window.put(l, window.get(l) - 1);\n            <span class="kw">if</span> (need.containsKey(l) &amp;&amp; window.get(l) &lt; need.get(l)) formed--;\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) {\n        need.put(c, need.getOrDefault(c, 0) + 1);\n    }\n\n    Map&lt;Character, Integer&gt; window = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="tp">int</span> formed = 0, left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        window.put(c, window.getOrDefault(c, 0) + 1);\n        <span class="kw">if</span> (need.containsKey(c) &amp;&amp; window.get(c).intValue() == need.get(c).intValue()) {\n            formed++;\n        }\n\n        <span class="kw">while</span> (formed == need.size()) {\n            <span class="kw">if</span> (right - left + 1 &lt; bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            <span class="tp">char</span> l = s.charAt(left);\n            window.put(l, window.get(l) - 1);\n            <span class="kw">if</span> (need.containsKey(l) &amp;&amp; window.get(l) &lt; need.get(l)) {\n                formed--;\n            }\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
                           }}
                         ></code>
                       </pre>
@@ -1782,7 +1782,7 @@ export default function TwoPointerDsaGuidePage() {
                         <code
                           dangerouslySetInnerHTML={{
                             __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need.merge(c, 1, Integer::sum);\n\n    <span class="tp">int</span> missing = t.length(), left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        <span class="kw">if</span> (need.getOrDefault(c, 0) &gt; 0) missing--;\n        need.merge(c, -1, Integer::sum);\n\n        <span class="kw">while</span> (missing == 0) {\n            <span class="kw">if</span> (right - left + 1 &lt; bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            <span class="tp">char</span> l = s.charAt(left);\n            need.merge(l, 1, Integer::sum);\n            <span class="kw">if</span> (need.get(l) &gt; 0) missing++;\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) {\n        need.put(c, need.getOrDefault(c, 0) + 1);\n    }\n\n    <span class="tp">int</span> missing = t.length(), left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        <span class="kw">if</span> (need.getOrDefault(c, 0) &gt; 0) missing--;\n        need.put(c, need.getOrDefault(c, 0) - 1);\n\n        <span class="kw">while</span> (missing == 0) {\n            <span class="kw">if</span> (right - left + 1 &lt; bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            <span class="tp">char</span> l = s.charAt(left);\n            need.put(l, need.get(l) + 1);\n            <span class="kw">if</span> (need.get(l) &gt; 0) missing++;\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
                           }}
                         ></code>
                       </pre>
