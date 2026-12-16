@@ -2010,3 +2010,133 @@ export const balancedTreeApproaches: Approaches = {
     },
   },
 };
+
+/* ------------------------------------------------------------------ */
+/* 02 · Build Tree from Level-Order Array                              */
+/* ------------------------------------------------------------------ */
+
+export const buildTreeApproaches: Approaches = {
+  optimal: {
+    label: "Iterative Queue · O(n)",
+    complexity: "Time: O(n) · Space: O(n) — attach left/right children using a FIFO queue",
+    code: [
+      "root = Node(values[0])",
+      "queue = deque([root]); i = 1",
+      "while queue and i < len(values):",
+      "    curr = queue.popleft()",
+      "    if values[i] is not None: curr.left = Node(values[i]); queue.append(curr.left)",
+      "    i += 1",
+      "    if i < len(values) and values[i] is not None: curr.right = Node(values[i]); queue.append(curr.right)",
+      "    i += 1",
+    ],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty array: returns null");
+      const nodeById = new Map(nodes.map((n) => [n.id, n]));
+      const built: TreeModelNode[] = [root];
+      const states: StateMap = new Map([[root.id, "result"]]);
+      const notes: NoteMap = new Map([[root.id, "root"]]);
+      const steps: TreeStep[] = [
+        {
+          description: `Create root Node(${root.value}) and push it to the queue`,
+          nodes: snapshot(built, states, notes),
+          structure: { label: "queue", entries: [root.value] },
+          variables: { i: 1, root: root.value },
+          headline: `Root = ${root.value}`,
+          codeLine: 1,
+        },
+      ];
+
+      const queue: TreeModelNode[] = [root];
+      let i = 1;
+      while (queue.length > 0 && i < input.length) {
+        const curr = queue.shift() as TreeModelNode;
+        states.set(curr.id, "active");
+        steps.push({
+          description: `Pop ${curr.value} from queue to attach its children (i = ${i})`,
+          nodes: snapshot(built, states, notes),
+          structure: { label: "queue", entries: queue.map((n) => n.value) },
+          variables: { current: curr.value, i },
+          headline: `Current = ${curr.value}`,
+          codeLine: 4,
+        });
+
+        if (i < input.length) {
+          const leftVal = input[i];
+          if (leftVal !== null && leftVal !== undefined) {
+            const leftNode = nodeById.get(curr.id * 2 + 1);
+            if (leftNode) {
+              built.push(leftNode);
+              queue.push(leftNode);
+              states.set(leftNode.id, "result");
+              notes.set(leftNode.id, "L");
+              steps.push({
+                description: `Attach left child ${leftVal} to ${curr.value} and enqueue it`,
+                nodes: snapshot(built, states, notes),
+                structure: { label: "queue", entries: queue.map((n) => n.value) },
+                variables: { parent: curr.value, left: leftVal, i },
+                headline: `Left = ${leftVal}`,
+                codeLine: 5,
+              });
+            }
+          } else {
+            steps.push({
+              description: `values[${i}] is null -> ${curr.value}.left stays null`,
+              nodes: snapshot(built, states, notes),
+              structure: { label: "queue", entries: queue.map((n) => n.value) },
+              variables: { parent: curr.value, left: "null", i },
+              headline: "Skip null left",
+              codeLine: 5,
+            });
+          }
+          i++;
+        }
+
+        if (i < input.length) {
+          const rightVal = input[i];
+          if (rightVal !== null && rightVal !== undefined) {
+            const rightNode = nodeById.get(curr.id * 2 + 2);
+            if (rightNode) {
+              built.push(rightNode);
+              queue.push(rightNode);
+              states.set(rightNode.id, "result");
+              notes.set(rightNode.id, "R");
+              steps.push({
+                description: `Attach right child ${rightVal} to ${curr.value} and enqueue it`,
+                nodes: snapshot(built, states, notes),
+                structure: { label: "queue", entries: queue.map((n) => n.value) },
+                variables: { parent: curr.value, right: rightVal, i },
+                headline: `Right = ${rightVal}`,
+                codeLine: 7,
+              });
+            }
+          } else {
+            steps.push({
+              description: `values[${i}] is null -> ${curr.value}.right stays null`,
+              nodes: snapshot(built, states, notes),
+              structure: { label: "queue", entries: queue.map((n) => n.value) },
+              variables: { parent: curr.value, right: "null", i },
+              headline: "Skip null right",
+              codeLine: 7,
+            });
+          }
+          i++;
+        }
+        states.set(curr.id, "visited");
+      }
+
+      for (const n of built) states.set(n.id, "visited");
+      states.set(root.id, "result");
+      steps.push({
+        description: `Finished building binary tree with ${built.length} nodes`,
+        nodes: snapshot(built, states, notes),
+        structure: { label: "queue", entries: [] },
+        variables: { totalNodes: built.length },
+        headline: "Tree built!",
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
