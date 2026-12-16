@@ -20,7 +20,7 @@ interface TreeTypeCard {
 }
 
 const WIDTH = 220;
-const HEIGHT = 136;
+const HEIGHT = 158;
 const ROW = 38;
 
 /** Lays out a level-order list on the mini canvas using heap indices. */
@@ -115,9 +115,9 @@ const TREE_TYPES: TreeTypeCard[] = [
   },
   {
     name: "Balanced Tree (AVL / Red-Black)",
-    rule: "Subtree heights differ by a bounded amount at every node",
+    rule: "AVL: sibling heights differ by at most 1; Red-Black: longest path ≤ 2× shortest",
     detail:
-      "Rotations on insert and delete keep the height at O(log n), which is what makes the BST guarantee hold in the worst case too.",
+      "AVL trees rotate on every imbalance; Red-Black trees recolour and rotate less often. Both keep height at O(log n), which is what makes the BST guarantee hold in the worst case too.",
     usedFor: "std::map, TreeMap, database indexes",
     tree: heapTree(["9", "5", "13", "2", "7", "11", "15"], [1, 2]),
   },
@@ -146,7 +146,7 @@ const TREE_TYPES: TreeTypeCard[] = [
     name: "Heap (Min-Heap)",
     rule: "Complete tree where every parent \u2264 both of its children",
     detail:
-      "Only the root is ordered against everything else, so the minimum is O(1) but there is no useful left/right ordering to search by.",
+      "Every parent is ordered against its children, so the minimum sits at the root — but there is no left/right ordering to search by, only heap order.",
     usedFor: "Priority queues, heap sort, Dijkstra and A*",
     tree: heapTree(["1", "3", "2", "7", "4", "9", null], [0]),
   },

@@ -2424,3 +2424,56 @@ body[data-lang="py"] .code-split {
     font-size: 24px;
   }
 }
+
+/* ---------- per-code-block wrap toggle (Trees guide) ---------- */
+.code-col > .code-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.code-wrap-btn {
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card) / 0.6);
+  color: hsl(var(--muted-foreground));
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.code-wrap-btn:hover {
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--primary));
+}
+.code-wrap-btn.active {
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.45);
+}
+.code-wrap-btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.code-col pre.code-panel {
+  overflow-x: hidden;
+}
+.code-col pre.code-panel code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.code-col.no-wrap pre.code-panel {
+  overflow-x: auto;
+}
+.code-col.no-wrap pre.code-panel code {
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
