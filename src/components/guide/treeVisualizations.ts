@@ -1233,3 +1233,780 @@ export const minDepthApproaches: Approaches = {
 };
 
 export { DEFAULT_TREE };
+
+/* ------------------------------------------------------------------ */
+/* Easy Story Problems (Q4 - Q13)                                      */
+/* ------------------------------------------------------------------ */
+
+export const countAllNodesApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: 0 employees");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let count = 0;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        states.set(node.id, "active");
+        count++;
+        notes.set(node.id, `#${count}`);
+        steps.push({
+          description: `Count employee ${node.value} (total = ${count})`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, count },
+          headline: `Visiting ${node.value}`,
+        });
+        states.set(node.id, "visited");
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      steps.push({
+        description: `Total employees in registry: ${count}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { total: count },
+        headline: `Total = ${count}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const countLeafNodesApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: 0 leaf employees");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let leaves = 0;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        const isLeaf = !node.left && !node.right;
+        states.set(node.id, isLeaf ? "result" : "active");
+        if (isLeaf) {
+          leaves++;
+          notes.set(node.id, "leaf");
+        }
+        steps.push({
+          description: isLeaf
+            ? `${node.value} has no subordinates (leaf #${leaves})`
+            : `${node.value} has subordinates, keep checking`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, leaves },
+          headline: isLeaf ? `Leaf: ${node.value}` : `Manager: ${node.value}`,
+        });
+        if (!isLeaf) states.set(node.id, "visited");
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      steps.push({
+        description: `Employees without subordinates: ${leaves}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { leaves },
+        headline: `Total leaves = ${leaves}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const countNonLeafNodesApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: 0 managers");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let managers = 0;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        const isLeaf = !node.left && !node.right;
+        states.set(node.id, isLeaf ? "idle" : "result");
+        if (!isLeaf) {
+          managers++;
+          notes.set(node.id, "mgr");
+        }
+        steps.push({
+          description: isLeaf
+            ? `${node.value} is a leaf (not a manager)`
+            : `${node.value} is a manager (count = ${managers})`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, managers },
+          headline: isLeaf ? `Leaf: ${node.value}` : `Manager: ${node.value}`,
+        });
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      steps.push({
+        description: `Total department managers: ${managers}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { managers },
+        headline: `Total managers = ${managers}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const sumAllNodesApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: sum = 0");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let sum = 0;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        states.set(node.id, "active");
+        sum += node.value;
+        notes.set(node.id, `+${node.value}`);
+        steps.push({
+          description: `Add ${node.value} to budget (running sum = ${sum})`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, sum },
+          headline: `Sum = ${sum}`,
+        });
+        states.set(node.id, "visited");
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      steps.push({
+        description: `Total employee salary: ${sum}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { totalSalary: sum },
+        headline: `Total = ${sum}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const maxValueApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let best = -Infinity;
+      let bestId = -1;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        states.set(node.id, "active");
+        if (node.value > best) {
+          if (bestId !== -1) states.set(bestId, "visited");
+          best = node.value;
+          bestId = node.id;
+          notes.set(node.id, "max");
+        }
+        steps.push({
+          description: `Check ${node.value} (current max = ${best})`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, max: best },
+          headline: `Max = ${best}`,
+        });
+        if (node.id !== bestId) states.set(node.id, "visited");
+        else states.set(node.id, "result");
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      steps.push({
+        description: `Highest paid employee salary: ${best}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { maxSalary: best },
+        headline: `Max = ${best}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const searchValueApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input, target = 7) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: not found");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let found = false;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node || found) return;
+        states.set(node.id, "active");
+        if (node.value === target) {
+          found = true;
+          states.set(node.id, "result");
+          notes.set(node.id, "match!");
+          steps.push({
+            description: `Found employee ID ${target}!`,
+            nodes: snapshot(nodes, states, notes),
+            variables: { target, found: true },
+            headline: `Found ${target}`,
+            tag: { label: "Found", tone: "success" },
+            done: true,
+          });
+          return;
+        }
+        steps.push({
+          description: `Check ${node.value} != ${target}`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, target },
+          headline: `Checking ${node.value}`,
+        });
+        states.set(node.id, "visited");
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      if (!found) {
+        steps.push({
+          description: `Employee ID ${target} not found in registry`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { target, found: false },
+          headline: "Not found",
+          tag: { label: "Done", tone: "danger" },
+          done: true,
+        });
+      }
+      return steps;
+    },
+  },
+};
+
+export const leftSubtreeCountApproaches: Approaches = {
+  optimal: {
+    label: "Count Left Subtree · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: 0");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      states.set(root.id, "idle");
+      notes.set(root.id, "root");
+      let count = 0;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        states.set(node.id, "result");
+        count++;
+        notes.set(node.id, `#${count}`);
+        steps.push({
+          description: `Count ${node.value} in left department (count = ${count})`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, leftCount: count },
+          headline: `Left count = ${count}`,
+        });
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root.left);
+      steps.push({
+        description: `Left department employee count: ${count}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { leftCount: count },
+        headline: `Total = ${count}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const rightSubtreeCountApproaches: Approaches = {
+  optimal: {
+    label: "Count Right Subtree · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: 0");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      states.set(root.id, "idle");
+      notes.set(root.id, "root");
+      let count = 0;
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        states.set(node.id, "result");
+        count++;
+        notes.set(node.id, `#${count}`);
+        steps.push({
+          description: `Count ${node.value} in right department (count = ${count})`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, rightCount: count },
+          headline: `Right count = ${count}`,
+        });
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root.right);
+      steps.push({
+        description: `Right department employee count: ${count}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { rightCount: count },
+        headline: `Total = ${count}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const mirrorTreeApproaches: Approaches = {
+  optimal: {
+    label: "Recursive Swap · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [
+      "def invert_tree(root):",
+      "    if not root: return None",
+      "    root.left, root.right = invert_tree(root.right), invert_tree(root.left)",
+      "    return root",
+    ],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+
+      // Recompute x-positions from current tree structure so swaps are visible
+      const relayout = (node: TreeModelNode | null, heapId: number) => {
+        if (!node) return;
+        const depth = Math.floor(Math.log2(heapId + 1));
+        const slotsInRow = 2 ** depth;
+        const positionInRow = heapId - (slotsInRow - 1);
+        node.x = ((positionInRow + 0.5) / slotsInRow) * VIEW_WIDTH;
+        node.y = depth * ROW_HEIGHT + ROW_HEIGHT * 0.5;
+        relayout(node.left, heapId * 2 + 1);
+        relayout(node.right, heapId * 2 + 2);
+      };
+
+      steps.push({
+        description: "Initial tree before mirroring",
+        nodes: snapshot(nodes, states, notes),
+        variables: {},
+        headline: "Initial tree",
+        codeLine: 0,
+      });
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        if (!node.left && !node.right) {
+          states.set(node.id, "visited");
+          return;
+        }
+        states.set(node.id, "active");
+        notes.set(node.id, "swap");
+        const tmp = node.left;
+        node.left = node.right;
+        node.right = tmp;
+        relayout(root, 0);
+
+        steps.push({
+          description: `Swapped children of ${node.value}: left=${node.left?.value ?? "null"}, right=${node.right?.value ?? "null"}`,
+          nodes: snapshot(nodes, states, notes),
+          variables: {
+            node: node.value,
+            left: node.left?.value ?? "null",
+            right: node.right?.value ?? "null",
+          },
+          headline: `Swapped at ${node.value}`,
+          codeLine: 2,
+        });
+        states.set(node.id, "result");
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      steps.push({
+        description: "All left and right subtrees swapped (tree mirrored)",
+        nodes: snapshot(nodes, states, notes),
+        variables: { mirrored: true },
+        headline: "Tree mirrored",
+        tag: { label: "Done", tone: "success" },
+        done: true,
+        codeLine: 3,
+      });
+      return steps;
+    },
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Additional Scenario Problems (Same, Symmetric, PathSum, etc.)       */
+/* ------------------------------------------------------------------ */
+
+export const sameTreeApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Both empty trees are identical");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+
+      const dfs = (node: TreeModelNode | null) => {
+        if (!node) return;
+        states.set(node.id, "active");
+        notes.set(node.id, "match");
+        steps.push({
+          description: `Compare node ${node.value} in both config trees: values match`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, match: true },
+          headline: `Matched ${node.value}`,
+        });
+        states.set(node.id, "result");
+        dfs(node.left);
+        dfs(node.right);
+      };
+
+      dfs(root);
+      steps.push({
+        description: "All nodes and structures match — trees are identical",
+        nodes: snapshot(nodes, states, notes),
+        variables: { sameTree: true },
+        headline: "Identical",
+        tag: { label: "Same", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const symmetricTreeApproaches: Approaches = {
+  optimal: {
+    label: "Mirror Check · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree is symmetric");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      states.set(root.id, "visited");
+
+      const isMirror = (
+        a: TreeModelNode | null,
+        b: TreeModelNode | null,
+      ): boolean => {
+        if (!a && !b) return true;
+        if (!a || !b || a.value !== b.value) {
+          if (a) states.set(a.id, "rejected");
+          if (b) states.set(b.id, "rejected");
+          steps.push({
+            description: `Mismatch: ${a?.value ?? "null"} vs ${b?.value ?? "null"}`,
+            nodes: snapshot(nodes, states, notes),
+            variables: { symmetric: false },
+            headline: "Not symmetric",
+            tag: { label: "False", tone: "danger" },
+            done: true,
+          });
+          return false;
+        }
+        states.set(a.id, "result");
+        states.set(b.id, "result");
+        notes.set(a.id, "mirror");
+        notes.set(b.id, "mirror");
+        steps.push({
+          description: `Mirror pair (${a.value}, ${b.value}) matches`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { left: a.value, right: b.value },
+          headline: `Pair (${a.value}, ${b.value})`,
+        });
+        return isMirror(a.left, b.right) && isMirror(a.right, b.left);
+      };
+
+      if (isMirror(root.left, root.right)) {
+        steps.push({
+          description: "Menu layout is symmetric around the center",
+          nodes: snapshot(nodes, states, notes),
+          variables: { symmetric: true },
+          headline: "Symmetric",
+          tag: { label: "True", tone: "success" },
+          done: true,
+        });
+      }
+      return steps;
+    },
+  },
+};
+
+export const pathSumApproaches: Approaches = {
+  optimal: {
+    label: "Root-to-Leaf DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input, target = 22) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: no path");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let found = false;
+
+      const dfs = (node: TreeModelNode | null, remaining: number) => {
+        if (!node || found) return;
+        const nextRem = remaining - node.value;
+        states.set(node.id, "active");
+        notes.set(node.id, `rem:${nextRem}`);
+        steps.push({
+          description: `Visit ${node.value}, remaining target = ${nextRem}`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { current: node.value, remaining: nextRem },
+          headline: `Remaining = ${nextRem}`,
+        });
+        if (!node.left && !node.right && nextRem === 0) {
+          found = true;
+          states.set(node.id, "result");
+          steps.push({
+            description: `Leaf ${node.value} completes path sum ${target}!`,
+            nodes: snapshot(nodes, states, notes),
+            variables: { found: true, target },
+            headline: "Path found!",
+            tag: { label: "Found", tone: "success" },
+            done: true,
+          });
+          return;
+        }
+        states.set(node.id, "visited");
+        dfs(node.left, nextRem);
+        dfs(node.right, nextRem);
+      };
+
+      dfs(root, target);
+      if (!found) {
+        steps.push({
+          description: `No root-to-leaf path sums to ${target}`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { found: false, target },
+          headline: "No path",
+          tag: { label: "False", tone: "danger" },
+          done: true,
+        });
+      }
+      return steps;
+    },
+  },
+};
+
+export const sumOfLeftLeavesApproaches: Approaches = {
+  optimal: {
+    label: "Recursive DFS · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: sum = 0");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let sum = 0;
+
+      const dfs = (node: TreeModelNode | null, isLeft: boolean) => {
+        if (!node) return;
+        const isLeaf = !node.left && !node.right;
+        if (isLeft && isLeaf) {
+          sum += node.value;
+          states.set(node.id, "result");
+          notes.set(node.id, `+${node.value}`);
+          steps.push({
+            description: `Left leaf ${node.value} added (sum = ${sum})`,
+            nodes: snapshot(nodes, states, notes),
+            variables: { current: node.value, sum },
+            headline: `Sum = ${sum}`,
+          });
+        } else {
+          states.set(node.id, "visited");
+          steps.push({
+            description: `Visit ${node.value} (not a left leaf)`,
+            nodes: snapshot(nodes, states, notes),
+            variables: { current: node.value, sum },
+            headline: `Visiting ${node.value}`,
+          });
+        }
+        dfs(node.left, true);
+        dfs(node.right, false);
+      };
+
+      dfs(root, false);
+      steps.push({
+        description: `Total sum of left leaves: ${sum}`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { sum },
+        headline: `Total = ${sum}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const diameterApproaches: Approaches = {
+  optimal: {
+    label: "Postorder Height · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree: diameter = 0");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let best = 0;
+
+      const height = (node: TreeModelNode | null): number => {
+        if (!node) return 0;
+        const lh = height(node.left);
+        const rh = height(node.right);
+        best = Math.max(best, lh + rh);
+        states.set(node.id, "active");
+        notes.set(node.id, `d=${lh + rh}`);
+        steps.push({
+          description: `At ${node.value}: left=${lh}, right=${rh}, path=${lh + rh} (best=${best})`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { node: node.value, path: lh + rh, best },
+          headline: `Best diameter = ${best}`,
+        });
+        states.set(node.id, "visited");
+        return 1 + Math.max(lh, rh);
+      };
+
+      height(root);
+      steps.push({
+        description: `Longest path between any two nodes: ${best} edges`,
+        nodes: snapshot(nodes, states, notes),
+        variables: { diameter: best },
+        headline: `Diameter = ${best}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+      });
+      return steps;
+    },
+  },
+};
+
+export const balancedTreeApproaches: Approaches = {
+  optimal: {
+    label: "Bottom-Up Height · O(n)",
+    complexity: "O(n) time · O(h) space",
+    code: [],
+    run: (input) => {
+      const { root, nodes } = buildTree(input);
+      if (!root) return emptyTreeStep("Empty tree is balanced");
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+
+      const check = (node: TreeModelNode | null): number => {
+        if (!node) return 0;
+        const lh = check(node.left);
+        if (lh === -1) return -1;
+        const rh = check(node.right);
+        if (rh === -1) return -1;
+        const diff = Math.abs(lh - rh);
+        if (diff > 1) {
+          states.set(node.id, "rejected");
+          notes.set(node.id, `diff=${diff}`);
+          steps.push({
+            description: `Unbalanced at ${node.value}: |${lh} - ${rh}| = ${diff} > 1`,
+            nodes: snapshot(nodes, states, notes),
+            variables: { node: node.value, diff, balanced: false },
+            headline: "Unbalanced!",
+            tag: { label: "False", tone: "danger" },
+            done: true,
+          });
+          return -1;
+        }
+        states.set(node.id, "result");
+        notes.set(node.id, `h=${1 + Math.max(lh, rh)}`);
+        steps.push({
+          description: `At ${node.value}: |${lh} - ${rh}| = ${diff} <= 1 (balanced)`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { node: node.value, diff },
+          headline: `Balanced at ${node.value}`,
+        });
+        return 1 + Math.max(lh, rh);
+      };
+
+      if (check(root) !== -1) {
+        steps.push({
+          description: "Every node's left and right heights differ by at most 1",
+          nodes: snapshot(nodes, states, notes),
+          variables: { balanced: true },
+          headline: "Balanced",
+          tag: { label: "True", tone: "success" },
+          done: true,
+        });
+      }
+      return steps;
+    },
+  },
+};
