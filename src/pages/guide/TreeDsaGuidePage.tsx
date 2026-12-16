@@ -3,6 +3,7 @@ import TreeTypesGallery from "../../components/guide/TreeTypesGallery";
 import TreeVisualizer from "../../components/guide/TreeVisualizer";
 import {
   balancedTreeApproaches,
+  buildTreeApproaches,
   countAllNodesApproaches,
   countLeafNodesApproaches,
   countNonLeafNodesApproaches,
@@ -42,81 +43,84 @@ export default function TreeDsaGuidePage() {
               01 · Types of Trees
             </a>
             <a className="side-link" href="#q2">
-              02 · Depth First Search (DFS)
+              02 · Build Tree from Array
             </a>
             <a className="side-link" href="#q3">
+              02 · Depth First Search (DFS)
+            </a>
+            <a className="side-link" href="#q4">
               03 · Breadth First Search (BFS)
             </a>
           </div>
           <div className="side-group">
             <div className="side-group-label">Scenario Problems</div>
-            <a className="side-link" href="#q4">
+            <a className="side-link" href="#q5">
               04 · Max Depth of Binary Tree
             </a>
-            <a className="side-link" href="#q5">
+            <a className="side-link" href="#q6">
               05 · Invert Binary Tree
             </a>
-            <a className="side-link" href="#q6">
+            <a className="side-link" href="#q7">
               06 · Same Tree
             </a>
-            <a className="side-link" href="#q7">
+            <a className="side-link" href="#q8">
               07 · Symmetric Tree
             </a>
-            <a className="side-link" href="#q8">
+            <a className="side-link" href="#q9">
               08 · Path Sum
             </a>
-            <a className="side-link" href="#q9">
+            <a className="side-link" href="#q10">
               09 · Count Leaf Nodes
             </a>
-            <a className="side-link" href="#q10">
+            <a className="side-link" href="#q11">
               10 · Level Order Traversal
             </a>
-            <a className="side-link" href="#q11">
+            <a className="side-link" href="#q12">
               11 · Lowest Common Ancestor (BST)
             </a>
-            <a className="side-link" href="#q12">
+            <a className="side-link" href="#q13">
               12 · Validate BST
             </a>
-            <a className="side-link" href="#q13">
+            <a className="side-link" href="#q14">
               13 · Sum of Left Leaves
             </a>
-            <a className="side-link" href="#q14">
+            <a className="side-link" href="#q15">
               14 · Diameter of Binary Tree
             </a>
-            <a className="side-link" href="#q15">
+            <a className="side-link" href="#q16">
               15 · Balanced Binary Tree
             </a>
           </div>
           <div className="side-group">
             <div className="side-group-label">Easy Story Problems</div>
-            <a className="side-link" href="#q16">
+            <a className="side-link" href="#q17">
               16 · Hospital Employee Registry
             </a>
-            <a className="side-link" href="#q17">
+            <a className="side-link" href="#q18">
               17 · Employees Without Subordinates
             </a>
-            <a className="side-link" href="#q18">
+            <a className="side-link" href="#q19">
               18 · Department Manager Registry
             </a>
-            <a className="side-link" href="#q19">
+            <a className="side-link" href="#q20">
               19 · Hospital Reporting Levels
             </a>
-            <a className="side-link" href="#q20">
+            <a className="side-link" href="#q21">
               20 · Total Employee Salary
             </a>
-            <a className="side-link" href="#q21">
+            <a className="side-link" href="#q22">
               21 · Highest Paid Employee
             </a>
-            <a className="side-link" href="#q22">
+            <a className="side-link" href="#q23">
               22 · Employee ID Verification
             </a>
-            <a className="side-link" href="#q23">
+            <a className="side-link" href="#q24">
               23 · Left Department Employee Count
             </a>
-            <a className="side-link" href="#q24">
+            <a className="side-link" href="#q25">
               24 · Right Department Employee Count
             </a>
-            <a className="side-link" href="#q25">
+            <a className="side-link" href="#q26">
               25 · Organizational Structure Reversal
             </a>
           </div>
@@ -323,10 +327,159 @@ class NaryNode:          # general / N-ary
               </div>
             </section>
 
-            {/* ---------------------------------------------- Q2 */}
+            {/* ---------------------------------------------- Q2: Build Tree from Array */}
             <section className="question" id="q2">
               <div className="q-head">
                 <span className="q-index">02</span>
+                <h2>Build Tree from Array</h2>
+                <span className="level-badge basic">Foundations</span>
+              </div>
+              <p className="prompt">
+                Given a level-order array where <code>null</code> (or{" "}
+                <code>None</code>) marks a missing child, construct the binary
+                tree and return its root node.
+              </p>
+              <div className="example">
+                Input: data = [8, 3, 10, 1, 6, null, 14, null, null, 4, 7] →
+                root = Node(8)
+              </div>
+
+              <TreeVisualizer
+                title="Build Tree from Array"
+                approaches={buildTreeApproaches}
+                defaultInput={[8, 3, 10, 1, 6, null, 14, null, null, 4, 7]}
+              />
+
+              <div className="approach-block" id="q2-iter" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Iterative (Queue)
+                </div>
+                <div className="complexity">
+                  Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — pop each parent
+                  from the queue and attach its next two array entries as left
+                  and right children
+                </div>
+                <div className="lang-wrapper code-split">
+                  <div className="code-col col-java">
+                    <div className="code-label java">Java</div>
+                    <pre className="code-panel">
+                      <code>{`class Node {
+    int value;
+    Node left, right;
+    Node(int value) { this.value = value; }
+}
+
+public Node buildTree(Integer[] values) {
+    if (values == null || values.length == 0 || values[0] == null) {
+        return null;
+    }
+
+    Node root = new Node(values[0]);
+    Queue<Node> queue = new LinkedList<>();
+    queue.add(root);
+    int i = 1;
+
+    while (!queue.isEmpty() && i < values.length) {
+        Node current = queue.poll();
+        if (i < values.length && values[i] != null) {
+            current.left = new Node(values[i]);
+            queue.add(current.left);
+        }
+        i++;
+        if (i < values.length && values[i] != null) {
+            current.right = new Node(values[i]);
+            queue.add(current.right);
+        }
+        i++;
+    }
+    return root;
+}`}</code>
+                    </pre>
+                  </div>
+                  <div className="code-col col-py">
+                    <div className="code-label py">Python</div>
+                    <pre className="code-panel">
+                      <code>{`from collections import deque
+
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+def build_tree(values):
+    if not values or values[0] is None:
+        return None
+
+    root = Node(values[0])
+    queue = deque([root])
+    i = 1
+
+    while queue and i < len(values):
+        current = queue.popleft()
+        if i < len(values) and values[i] is not None:
+            current.left = Node(values[i])
+            queue.append(current.left)
+        i += 1
+        if i < len(values) and values[i] is not None:
+            current.right = Node(values[i])
+            queue.append(current.right)
+        i += 1
+    return root
+
+# --- Example Usage ---
+data = [8, 3, 10, 1, 6, None, 14, None, None, 4, 7]
+root = build_tree(data)
+print(root)`}</code>
+                    </pre>
+                  </div>
+                </div>
+              </div>
+
+              <div className="approach-block" id="q2-rec" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Recursive (Complete-Tree Indexing)
+                </div>
+                <div className="complexity">
+                  Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack — works
+                  when the array uses heap indices (<code>2*i + 1</code>,{" "}
+                  <code>2*i + 2</code>)
+                </div>
+                <div className="lang-wrapper code-split">
+                  <div className="code-col col-java">
+                    <div className="code-label java">Java</div>
+                    <pre className="code-panel">
+                      <code>{`public Node buildTreeRec(Integer[] values, int i) {
+    if (i >= values.length || values[i] == null) {
+        return null;
+    }
+    Node node = new Node(values[i]);
+    node.left = buildTreeRec(values, 2 * i + 1);
+    node.right = buildTreeRec(values, 2 * i + 2);
+    return node;
+}`}</code>
+                    </pre>
+                  </div>
+                  <div className="code-col col-py">
+                    <div className="code-label py">Python</div>
+                    <pre className="code-panel">
+                      <code>{`def build_tree_rec(values, i=0):
+    if i >= len(values) or values[i] is None:
+        return None
+    node = Node(values[i])
+    node.left = build_tree_rec(values, 2 * i + 1)
+    node.right = build_tree_rec(values, 2 * i + 2)
+    return node`}</code>
+                    </pre>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ---------------------------------------------- Q3 */}
+            <section className="question" id="q3">
+              <div className="q-head">
+                <span className="q-index">03</span>
                 <h2>Depth First Search (DFS)</h2>
                 <span className="level-badge basic">Basic</span>
               </div>
@@ -350,18 +503,18 @@ class NaryNode:          # general / N-ary
               />
 
               <div className="tabs-wrapper">
-                <div className="approach-tabs" data-tabgroup="q2-approach">
-                  <button className="tab-btn brute active" data-target="q2-pre">
+                <div className="approach-tabs" data-tabgroup="q3-approach">
+                  <button className="tab-btn brute active" data-target="q3-pre">
                     Preorder
                   </button>
-                  <button className="tab-btn optimal" data-target="q2-in">
+                  <button className="tab-btn optimal" data-target="q3-in">
                     Inorder
                   </button>
-                  <button className="tab-btn optimal" data-target="q2-post">
+                  <button className="tab-btn optimal" data-target="q3-post">
                     Postorder
                   </button>
                 </div>
-                <div className="approach-panel active" id="q2-pre">
+                <div className="approach-panel active" id="q3-pre">
                   <div className="complexity">
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> — node is recorded on
                     arrival, so the output always starts at the root
@@ -417,7 +570,7 @@ def preorder_iter(root):
                     </div>
                   </div>
                 </div>
-                <div className="approach-panel" id="q2-in">
+                <div className="approach-panel" id="q3-in">
                   <div className="complexity">
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> — node is recorded
                     between the two subtrees, which sorts a BST
@@ -431,6 +584,23 @@ def preorder_iter(root):
     inorder(node.left, out);
     out.add(node.val);          // between the children
     inorder(node.right, out);
+}
+
+// Iterative: go left as far as possible, pop, then go right.
+List<Integer> inorderIter(TreeNode root) {
+    List<Integer> out = new ArrayList<>();
+    Deque<TreeNode> stack = new ArrayDeque<>();
+    TreeNode curr = root;
+    while (curr != null || !stack.isEmpty()) {
+        while (curr != null) {
+            stack.push(curr);
+            curr = curr.left;
+        }
+        curr = stack.pop();
+        out.add(curr.val);
+        curr = curr.right;
+    }
+    return out;
 }`}</code>
                       </pre>
                     </div>
@@ -442,12 +612,24 @@ def preorder_iter(root):
         return
     inorder(node.left, out)
     out.append(node.val)        # between the children
-    inorder(node.right, out)`}</code>
+    inorder(node.right, out)
+
+
+def inorder_iter(root):
+    out, stack, curr = [], [], root
+    while curr or stack:
+        while curr:
+            stack.append(curr)
+            curr = curr.left
+        curr = stack.pop()
+        out.append(curr.val)
+        curr = curr.right
+    return out`}</code>
                       </pre>
                     </div>
                   </div>
                 </div>
-                <div className="approach-panel" id="q2-post">
+                <div className="approach-panel" id="q3-post">
                   <div className="complexity">
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> — node is recorded
                     last, so children are always finished first
@@ -463,12 +645,19 @@ def preorder_iter(root):
     out.add(node.val);          // after the children
 }
 
-// Bottom-up results fall out of postorder naturally:
-int height(TreeNode node) {
-    if (node == null) return 0;
-    int left = height(node.left);
-    int right = height(node.right);
-    return 1 + Math.max(left, right);
+// Iterative: reverse of (root -> right -> left) gives (left -> right -> root).
+List<Integer> postorderIter(TreeNode root) {
+    List<Integer> out = new ArrayList<>();
+    Deque<TreeNode> stack = new ArrayDeque<>();
+    if (root != null) stack.push(root);
+    while (!stack.isEmpty()) {
+        TreeNode node = stack.pop();
+        out.add(node.val);
+        if (node.left != null) stack.push(node.left);
+        if (node.right != null) stack.push(node.right);
+    }
+    Collections.reverse(out);
+    return out;
 }`}</code>
                       </pre>
                     </div>
@@ -483,10 +672,16 @@ int height(TreeNode node) {
     out.append(node.val)        # after the children
 
 
-def height(node):
-    if not node:
-        return 0
-    return 1 + max(height(node.left), height(node.right))`}</code>
+def postorder_iter(root):
+    out, stack = [], [root] if root else []
+    while stack:
+        node = stack.pop()
+        out.append(node.val)
+        if node.left:
+            stack.append(node.left)
+        if node.right:
+            stack.append(node.right)
+    return out[::-1]`}</code>
                       </pre>
                     </div>
                   </div>
@@ -501,9 +696,9 @@ def height(node):
             </section>
 
             {/* ---------------------------------------------- Q3 */}
-            <section className="question" id="q3">
+            <section className="question" id="q4">
               <div className="q-head">
-                <span className="q-index">03</span>
+                <span className="q-index">04</span>
                 <h2>Breadth First Search (BFS)</h2>
                 <span className="level-badge basic">Basic</span>
               </div>
@@ -526,18 +721,18 @@ def height(node):
               />
 
               <div className="tabs-wrapper">
-                <div className="approach-tabs" data-tabgroup="q3-approach">
+                <div className="approach-tabs" data-tabgroup="q4-approach">
                   <button
                     className="tab-btn brute active"
-                    data-target="q3-brute"
+                    data-target="q4-brute"
                   >
                     DFS
                   </button>
-                  <button className="tab-btn optimal" data-target="q3-opt">
+                  <button className="tab-btn optimal" data-target="q4-opt">
                     BFS
                   </button>
                 </div>
-                <div className="approach-panel active" id="q3-brute">
+                <div className="approach-panel active" id="q4-brute">
                   <div className="complexity">
                     Time: <b>O(n)</b> always · Space: <b>O(h)</b> — DFS has to
                     finish every branch before it can compare them, so it can
@@ -570,7 +765,7 @@ def height(node):
                     </div>
                   </div>
                 </div>
-                <div className="approach-panel" id="q3-opt">
+                <div className="approach-panel" id="q4-opt">
                   <div className="complexity">
                     Time: <b>O(n)</b> worst case, far less in practice · Space:{" "}
                     <b>O(w)</b> — the first leaf dequeued is provably the
@@ -632,9 +827,9 @@ def min_depth(root):
             </section>
 
             {/* ---------------------------------------------- Q4: Max Depth of Binary Tree */}
-            <section className="question" id="q4">
+            <section className="question" id="q5">
               <div className="q-head">
-                <span className="q-index">04</span>
+                <span className="q-index">05</span>
                 <h2>Max Depth of Binary Tree</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -649,10 +844,14 @@ def min_depth(root):
                 approaches={maxDepthApproaches}
                 defaultInput={[3, 9, 20, null, null, 15, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q5-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -672,12 +871,65 @@ def min_depth(root):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q5-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count levels with BFS
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int maxDepth(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int depth = 0;
+    while (!q.isEmpty()) {
+        int size = q.size();
+        for (int i = 0; i < size; i++) {
+            TreeNode node = q.poll();
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+        depth++;
+    }
+    return depth;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def max_depth(root):
+    if not root:
+        return 0
+    q, depth = deque([root]), 0
+    while q:
+        for _ in range(len(q)):
+            node = q.popleft()
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        depth += 1
+    return depth`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q5: Invert Binary Tree */}
-            <section className="question" id="q5">
+            <section className="question" id="q6">
               <div className="q-head">
-                <span className="q-index">05</span>
+                <span className="q-index">06</span>
                 <h2>Invert Binary Tree</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -692,10 +944,14 @@ def min_depth(root):
                 approaches={mirrorTreeApproaches}
                 defaultInput={[4, 2, 7, 1, 3, 6, 9]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q6-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -719,12 +975,62 @@ def min_depth(root):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q6-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — swap children level by level
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public TreeNode invertTree(TreeNode root) {
+    if (root == null) return null;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        TreeNode temp = node.left;
+        node.left = node.right;
+        node.right = temp;
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return root;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def invert_tree(root):
+    if not root:
+        return None
+    q = deque([root])
+    while q:
+        node = q.popleft()
+        node.left, node.right = node.right, node.left
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return root`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q6: Same Tree */}
-            <section className="question" id="q6">
+            <section className="question" id="q7">
               <div className="q-head">
-                <span className="q-index">06</span>
+                <span className="q-index">07</span>
                 <h2>Same Tree</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -739,10 +1045,14 @@ def min_depth(root):
                 approaches={sameTreeApproaches}
                 defaultInput={[1, 2, 3]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q7-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -765,12 +1075,62 @@ def min_depth(root):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q7-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — compare pairs iteratively
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public boolean isSameTree(TreeNode p, TreeNode q) {
+    Queue<TreeNode[]> queue = new LinkedList<>();
+    queue.add(new TreeNode[]{p, q});
+    while (!queue.isEmpty()) {
+        TreeNode[] pair = queue.poll();
+        TreeNode a = pair[0], b = pair[1];
+        if (a == null && b == null) continue;
+        if (a == null || b == null || a.val != b.val) return false;
+        queue.add(new TreeNode[]{a.left, b.left});
+        queue.add(new TreeNode[]{a.right, b.right});
+    }
+    return true;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def is_same_tree(p, q):
+    queue = deque([(p, q)])
+    while queue:
+        a, b = queue.popleft()
+        if not a and not b:
+            continue
+        if not a or not b or a.val != b.val:
+            return False
+        queue.append((a.left, b.left))
+        queue.append((a.right, b.right))
+    return True`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q7: Symmetric Tree */}
-            <section className="question" id="q7">
+            <section className="question" id="q8">
               <div className="q-head">
-                <span className="q-index">07</span>
+                <span className="q-index">08</span>
                 <h2>Symmetric Tree</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -785,10 +1145,14 @@ def min_depth(root):
                 approaches={symmetricTreeApproaches}
                 defaultInput={[1, 2, 2, 3, 4, 4, 3]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q8-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -821,12 +1185,65 @@ def is_mirror(a, b):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q8-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — compare mirror pairs
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public boolean isSymmetric(TreeNode root) {
+    if (root == null) return true;
+    Queue<TreeNode[]> q = new LinkedList<>();
+    q.add(new TreeNode[]{root.left, root.right});
+    while (!q.isEmpty()) {
+        TreeNode[] pair = q.poll();
+        TreeNode a = pair[0], b = pair[1];
+        if (a == null && b == null) continue;
+        if (a == null || b == null || a.val != b.val) return false;
+        q.add(new TreeNode[]{a.left, b.right});
+        q.add(new TreeNode[]{a.right, b.left});
+    }
+    return true;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def is_symmetric(root):
+    if not root:
+        return True
+    q = deque([(root.left, root.right)])
+    while q:
+        a, b = q.popleft()
+        if not a and not b:
+            continue
+        if not a or not b or a.val != b.val:
+            return False
+        q.append((a.left, b.right))
+        q.append((a.right, b.left))
+    return True`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q8: Path Sum */}
-            <section className="question" id="q8">
+            <section className="question" id="q9">
               <div className="q-head">
-                <span className="q-index">08</span>
+                <span className="q-index">09</span>
                 <h2>Path Sum</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -841,10 +1258,14 @@ def is_mirror(a, b):
                 approaches={pathSumApproaches}
                 defaultInput={[5, 4, 8, 11, null, 13, 4, 7, 2]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q9-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -871,12 +1292,70 @@ def is_mirror(a, b):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q9-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> stack — track remaining sum
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public boolean hasPathSum(TreeNode root, int targetSum) {
+    if (root == null) return false;
+    Stack<TreeNode> nodes = new Stack<>();
+    Stack<Integer> sums = new Stack<>();
+    nodes.push(root);
+    sums.push(targetSum - root.val);
+    while (!nodes.isEmpty()) {
+        TreeNode node = nodes.pop();
+        int rem = sums.pop();
+        if (node.left == null && node.right == null && rem == 0) return true;
+        if (node.right != null) {
+            nodes.push(node.right);
+            sums.push(rem - node.right.val);
+        }
+        if (node.left != null) {
+            nodes.push(node.left);
+            sums.push(rem - node.left.val);
+        }
+    }
+    return false;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def has_path_sum(root, target_sum):
+    if not root:
+        return False
+    stack = [(root, target_sum - root.val)]
+    while stack:
+        node, rem = stack.pop()
+        if not node.left and not node.right and rem == 0:
+            return True
+        if node.right:
+            stack.append((node.right, rem - node.right.val))
+        if node.left:
+            stack.append((node.left, rem - node.left.val))
+    return False`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q9: Count Leaf Nodes */}
-            <section className="question" id="q9">
+            <section className="question" id="q10">
               <div className="q-head">
-                <span className="q-index">09</span>
+                <span className="q-index">10</span>
                 <h2>Count Leaf Nodes</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -891,10 +1370,14 @@ def is_mirror(a, b):
                 approaches={countLeafNodesApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q10-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -917,12 +1400,66 @@ def is_mirror(a, b):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q10-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with no children
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int countLeaves(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int leaves = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        if (node.left == null && node.right == null) {
+            leaves++;
+        } else {
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+    }
+    return leaves;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def count_leaves(root):
+    if not root:
+        return 0
+    q, leaves = deque([root]), 0
+    while q:
+        node = q.popleft()
+        if not node.left and not node.right:
+            leaves += 1
+        else:
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+    return leaves`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q10: Level Order Traversal */}
-            <section className="question" id="q10">
+            <section className="question" id="q11">
               <div className="q-head">
-                <span className="q-index">10</span>
+                <span className="q-index">11</span>
                 <h2>Level Order Traversal</h2>
                 <span className="level-badge medium">Medium</span>
               </div>
@@ -937,10 +1474,61 @@ def is_mirror(a, b):
                 approaches={levelOrderApproaches}
                 defaultInput={[3, 9, 20, null, null, 15, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(n)</b> queue
+                            <div className="approach-block" id="q11-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack — collect nodes by passing depth level
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public List<List<Integer>> levelOrder(TreeNode root) {
+    List<List<Integer>> res = new ArrayList<>();
+    dfs(root, 0, res);
+    return res;
+}
+
+private void dfs(TreeNode node, int level, List<List<Integer>> res) {
+    if (node == null) return;
+    if (res.size() == level) res.add(new ArrayList<>());
+    res.get(level).add(node.val);
+    dfs(node.left, level + 1, res);
+    dfs(node.right, level + 1, res);
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def level_order(root):
+    res = []
+    def dfs(node, level):
+        if not node:
+            return
+        if len(res) == level:
+            res.append([])
+        res[level].append(node.val)
+        dfs(node.left, level + 1)
+        dfs(node.right, level + 1)
+    dfs(root, 0)
+    return res`}</code>
+                      </pre>
+                    </div>
+                  </div>
+                
               </div>
-              <div className="lang-wrapper code-split">
+
+              <div className="approach-block" id="q11-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -985,14 +1573,16 @@ def level_order(root):
         res.append(level)
     return res`}</code>
                   </pre>
+                
+              </div>
                 </div>
               </div>
             </section>
 
             {/* ---------------------------------------------- Q11: Lowest Common Ancestor (BST) */}
-            <section className="question" id="q11">
+            <section className="question" id="q12">
               <div className="q-head">
-                <span className="q-index">11</span>
+                <span className="q-index">12</span>
                 <h2>Lowest Common Ancestor (BST)</h2>
                 <span className="level-badge medium">Medium</span>
               </div>
@@ -1007,10 +1597,54 @@ def level_order(root):
                 approaches={lcaApproaches}
                 defaultInput={[6, 2, 8, 0, 4, 7, 9]}
               />
-              <div className="complexity">
-                Time: <b>O(h)</b> · Space: <b>O(1)</b> iterative
+                            <div className="approach-block" id="q12-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(h)</b> · Space: <b>O(h)</b> recursion stack — step left or right using BST order
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    if (root == null) return null;
+    if (p.val < root.val && q.val < root.val) {
+        return lowestCommonAncestor(root.left, p, q);
+    }
+    if (p.val > root.val && q.val > root.val) {
+        return lowestCommonAncestor(root.right, p, q);
+    }
+    return root;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def lowest_common_ancestor(root, p, q):
+    if not root:
+        return None
+    if p.val < root.val and q.val < root.val:
+        return lowest_common_ancestor(root.left, p, q)
+    if p.val > root.val and q.val > root.val:
+        return lowest_common_ancestor(root.right, p, q)
+    return root`}</code>
+                      </pre>
+                    </div>
+                  </div>
+                
               </div>
-              <div className="lang-wrapper code-split">
+
+              <div className="approach-block" id="q12-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(h)</b> · Space: <b>O(1)</b> iterative
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1043,14 +1677,16 @@ def level_order(root):
             return curr
     return None`}</code>
                   </pre>
+                
+              </div>
                 </div>
               </div>
             </section>
 
             {/* ---------------------------------------------- Q12: Validate BST */}
-            <section className="question" id="q12">
+            <section className="question" id="q13">
               <div className="q-head">
-                <span className="q-index">12</span>
+                <span className="q-index">13</span>
                 <h2>Validate BST</h2>
                 <span className="level-badge medium">Medium</span>
               </div>
@@ -1065,10 +1701,14 @@ def level_order(root):
                 approaches={validateBstApproaches}
                 defaultInput={[8, 3, 10, 1, 6, null, 14]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q13-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1097,12 +1737,63 @@ private boolean valid(TreeNode node, long min, long max) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q13-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> stack — inorder traversal must be strictly increasing
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public boolean isValidBST(TreeNode root) {
+    Stack<TreeNode> stack = new Stack<>();
+    TreeNode curr = root, prev = null;
+    while (curr != null || !stack.isEmpty()) {
+        while (curr != null) {
+            stack.push(curr);
+            curr = curr.left;
+        }
+        curr = stack.pop();
+        if (prev != null && curr.val <= prev.val) return false;
+        prev = curr;
+        curr = curr.right;
+    }
+    return true;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def is_valid_bst(root):
+    stack, curr, prev = [], root, None
+    while curr or stack:
+        while curr:
+            stack.append(curr)
+            curr = curr.left
+        curr = stack.pop()
+        if prev is not None and curr.val <= prev.val:
+            return False
+        prev = curr
+        curr = curr.right
+    return True`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q13: Sum of Left Leaves */}
-            <section className="question" id="q13">
+            <section className="question" id="q14">
               <div className="q-head">
-                <span className="q-index">13</span>
+                <span className="q-index">14</span>
                 <h2>Sum of Left Leaves</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1117,10 +1808,14 @@ private boolean valid(TreeNode node, long min, long max) {
                 approaches={sumOfLeftLeavesApproaches}
                 defaultInput={[3, 9, 20, null, null, 15, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q14-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1151,12 +1846,70 @@ private int dfs(TreeNode node, boolean isLeft) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q14-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — track whether each node is a left child
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int sumOfLeftLeaves(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int sum = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        if (node.left != null) {
+            if (node.left.left == null && node.left.right == null) {
+                sum += node.left.val;
+            } else {
+                q.add(node.left);
+            }
+        }
+        if (node.right != null) q.add(node.right);
+    }
+    return sum;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def sum_of_left_leaves(root):
+    if not root:
+        return 0
+    q, total = deque([root]), 0
+    while q:
+        node = q.popleft()
+        if node.left:
+            if not node.left.left and not node.left.right:
+                total += node.left.val
+            else:
+                q.append(node.left)
+        if node.right:
+            q.append(node.right)
+    return total`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q14: Diameter of Binary Tree */}
-            <section className="question" id="q14">
+            <section className="question" id="q15">
               <div className="q-head">
-                <span className="q-index">14</span>
+                <span className="q-index">15</span>
                 <h2>Diameter of Binary Tree</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1171,16 +1924,21 @@ private int dfs(TreeNode node, boolean isLeft) {
                 approaches={diameterApproaches}
                 defaultInput={[1, 2, 3, 4, 5]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q15-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
                     <code>{`private int best = 0;
 
 public int diameterOfBinaryTree(TreeNode root) {
+    best = 0;
     height(root);
     return best;
 }
@@ -1212,12 +1970,75 @@ private int height(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q15-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> stack + map — postorder height calculation
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int diameterOfBinaryTree(TreeNode root) {
+    if (root == null) return 0;
+    Map<TreeNode, Integer> height = new HashMap<>();
+    Stack<TreeNode> stack = new Stack<>();
+    stack.push(root);
+    int best = 0;
+    while (!stack.isEmpty()) {
+        TreeNode node = stack.peek();
+        if (node.left != null && !height.containsKey(node.left)) {
+            stack.push(node.left);
+        } else if (node.right != null && !height.containsKey(node.right)) {
+            stack.push(node.right);
+        } else {
+            stack.pop();
+            int lh = height.getOrDefault(node.left, 0);
+            int rh = height.getOrDefault(node.right, 0);
+            best = Math.max(best, lh + rh);
+            height.put(node, 1 + Math.max(lh, rh));
+        }
+    }
+    return best;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def diameter_of_binary_tree(root):
+    if not root:
+        return 0
+    height, stack, best = {}, [root], 0
+    while stack:
+        node = stack[-1]
+        if node.left and node.left not in height:
+            stack.append(node.left)
+        elif node.right and node.right not in height:
+            stack.append(node.right)
+        else:
+            stack.pop()
+            lh = height.get(node.left, 0)
+            rh = height.get(node.right, 0)
+            best = max(best, lh + rh)
+            height[node] = 1 + max(lh, rh)
+    return best`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q15: Balanced Binary Tree */}
-            <section className="question" id="q15">
+            <section className="question" id="q16">
               <div className="q-head">
-                <span className="q-index">15</span>
+                <span className="q-index">16</span>
                 <h2>Balanced Binary Tree</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1232,10 +2053,14 @@ private int height(TreeNode node) {
                 approaches={balancedTreeApproaches}
                 defaultInput={[3, 9, 20, null, null, 15, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q16-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1274,13 +2099,76 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q16-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> stack + map — postorder height check
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public boolean isBalanced(TreeNode root) {
+    if (root == null) return true;
+    Map<TreeNode, Integer> height = new HashMap<>();
+    Stack<TreeNode> stack = new Stack<>();
+    stack.push(root);
+    while (!stack.isEmpty()) {
+        TreeNode node = stack.peek();
+        if (node.left != null && !height.containsKey(node.left)) {
+            stack.push(node.left);
+        } else if (node.right != null && !height.containsKey(node.right)) {
+            stack.push(node.right);
+        } else {
+            stack.pop();
+            int lh = height.getOrDefault(node.left, 0);
+            int rh = height.getOrDefault(node.right, 0);
+            if (Math.abs(lh - rh) > 1) return false;
+            height.put(node, 1 + Math.max(lh, rh));
+        }
+    }
+    return true;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def is_balanced(root):
+    if not root:
+        return True
+    height, stack = {}, [root]
+    while stack:
+        node = stack[-1]
+        if node.left and node.left not in height:
+            stack.append(node.left)
+        elif node.right and node.right not in height:
+            stack.append(node.right)
+        else:
+            stack.pop()
+            lh = height.get(node.left, 0)
+            rh = height.get(node.right, 0)
+            if abs(lh - rh) > 1:
+                return False
+            height[node] = 1 + max(lh, rh)
+    return True`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Easy Story Problems Subsection (Q16 - Q25) */}
             {/* ---------------------------------------------- Q4: Hospital Employee Registry */}
-            <section className="question" id="q16">
+            <section className="question" id="q17">
               <div className="q-head">
-                <span className="q-index">16</span>
+                <span className="q-index">17</span>
                 <h2>Hospital Employee Registry</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1297,10 +2185,14 @@ private int checkHeight(TreeNode node) {
                 approaches={countAllNodesApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q17-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1322,12 +2214,61 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q17-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with BFS
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int countEmployees(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int count = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        count++;
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return count;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def count_employees(root):
+    if not root:
+        return 0
+    q, count = deque([root]), 0
+    while q:
+        node = q.popleft()
+        count += 1
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return count`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q5: Employees Without Subordinates */}
-            <section className="question" id="q17">
+            <section className="question" id="q18">
               <div className="q-head">
-                <span className="q-index">17</span>
+                <span className="q-index">18</span>
                 <h2>Employees Without Subordinates</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1344,10 +2285,14 @@ private int checkHeight(TreeNode node) {
                 approaches={countLeafNodesApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q18-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1372,12 +2317,66 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q18-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with no children
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int countLeafEmployees(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int leaves = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        if (node.left == null && node.right == null) {
+            leaves++;
+        } else {
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+    }
+    return leaves;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def count_leaf_employees(root):
+    if not root:
+        return 0
+    q, leaves = deque([root]), 0
+    while q:
+        node = q.popleft()
+        if not node.left and not node.right:
+            leaves += 1
+        else:
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+    return leaves`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q6: Department Manager Registry */}
-            <section className="question" id="q18">
+            <section className="question" id="q19">
               <div className="q-head">
-                <span className="q-index">18</span>
+                <span className="q-index">19</span>
                 <h2>Department Manager Registry</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1394,10 +2393,14 @@ private int checkHeight(TreeNode node) {
                 approaches={countNonLeafNodesApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q19-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1422,12 +2425,64 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q19-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with at least one child
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int countManagers(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int managers = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        if (node.left != null || node.right != null) {
+            managers++;
+        }
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return managers;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def count_managers(root):
+    if not root:
+        return 0
+    q, managers = deque([root]), 0
+    while q:
+        node = q.popleft()
+        if node.left or node.right:
+            managers += 1
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return managers`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q7: Hospital Reporting Levels */}
-            <section className="question" id="q19">
+            <section className="question" id="q20">
               <div className="q-head">
-                <span className="q-index">19</span>
+                <span className="q-index">20</span>
                 <h2>Hospital Reporting Levels</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1444,10 +2499,14 @@ private int checkHeight(TreeNode node) {
                 approaches={maxDepthApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q20-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1471,12 +2530,65 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q20-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count levels with BFS
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int maxReportingLevels(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int levels = 0;
+    while (!q.isEmpty()) {
+        int size = q.size();
+        for (int i = 0; i < size; i++) {
+            TreeNode node = q.poll();
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+        levels++;
+    }
+    return levels;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def max_reporting_levels(root):
+    if not root:
+        return 0
+    q, levels = deque([root]), 0
+    while q:
+        for _ in range(len(q)):
+            node = q.popleft()
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        levels += 1
+    return levels`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q8: Total Employee Salary */}
-            <section className="question" id="q20">
+            <section className="question" id="q21">
               <div className="q-head">
-                <span className="q-index">20</span>
+                <span className="q-index">21</span>
                 <h2>Total Employee Salary</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1493,10 +2605,14 @@ private int checkHeight(TreeNode node) {
                 approaches={sumAllNodesApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q21-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1516,12 +2632,61 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q21-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — sum values level by level
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int totalSalary(TreeNode root) {
+    if (root == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int total = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        total += node.val;
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return total;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def total_salary(root):
+    if not root:
+        return 0
+    q, total = deque([root]), 0
+    while q:
+        node = q.popleft()
+        total += node.val
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return total`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q9: Highest Paid Employee */}
-            <section className="question" id="q21">
+            <section className="question" id="q22">
               <div className="q-head">
-                <span className="q-index">21</span>
+                <span className="q-index">22</span>
                 <h2>Highest Paid Employee</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1537,10 +2702,14 @@ private int checkHeight(TreeNode node) {
                 approaches={maxValueApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q22-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1564,12 +2733,61 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q22-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — track maximum across BFS
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int highestSalary(TreeNode root) {
+    if (root == null) return Integer.MIN_VALUE;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    int best = Integer.MIN_VALUE;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        best = Math.max(best, node.val);
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return best;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def highest_salary(root):
+    if not root:
+        return float("-inf")
+    q, best = deque([root]), float("-inf")
+    while q:
+        node = q.popleft()
+        best = max(best, node.val)
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return best`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q10: Employee ID Verification */}
-            <section className="question" id="q22">
+            <section className="question" id="q23">
               <div className="q-head">
-                <span className="q-index">22</span>
+                <span className="q-index">23</span>
                 <h2>Employee ID Verification</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1586,10 +2804,14 @@ private int checkHeight(TreeNode node) {
                 approaches={searchValueApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q23-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1612,12 +2834,61 @@ private int checkHeight(TreeNode node) {
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q23-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — scan nodes with BFS
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public boolean hasEmployeeId(TreeNode root, int target) {
+    if (root == null) return false;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        if (node.val == target) return true;
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return false;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def has_employee_id(root, target):
+    if not root:
+        return False
+    q = deque([root])
+    while q:
+        node = q.popleft()
+        if node.val == target:
+            return True
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return False`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q11: Left Department Employee Count */}
-            <section className="question" id="q23">
+            <section className="question" id="q24">
               <div className="q-head">
-                <span className="q-index">23</span>
+                <span className="q-index">24</span>
                 <h2>Left Department Employee Count</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1633,10 +2904,14 @@ private int checkHeight(TreeNode node) {
                 approaches={leftSubtreeCountApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q24-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1666,12 +2941,61 @@ def count_nodes(node):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q24-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — BFS starting from root.left
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int countLeftDepartment(TreeNode root) {
+    if (root == null || root.left == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root.left);
+    int count = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        count++;
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return count;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def count_left_department(root):
+    if not root or not root.left:
+        return 0
+    q, count = deque([root.left]), 0
+    while q:
+        node = q.popleft()
+        count += 1
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return count`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q12: Right Department Employee Count */}
-            <section className="question" id="q24">
+            <section className="question" id="q25">
               <div className="q-head">
-                <span className="q-index">24</span>
+                <span className="q-index">25</span>
                 <h2>Right Department Employee Count</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1687,10 +3011,14 @@ def count_nodes(node):
                 approaches={rightSubtreeCountApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q25-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1720,12 +3048,61 @@ def count_nodes(node):
                   </pre>
                 </div>
               </div>
+                
+              </div>
+
+              <div className="approach-block" id="q25-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — BFS starting from root.right
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public int countRightDepartment(TreeNode root) {
+    if (root == null || root.right == null) return 0;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root.right);
+    int count = 0;
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        count++;
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return count;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def count_right_department(root):
+    if not root or not root.right:
+        return 0
+    q, count = deque([root.right]), 0
+    while q:
+        node = q.popleft()
+        count += 1
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return count`}</code>
+                      </pre>
+                    
+              </div>
+                </div>
+              </div>
             </section>
 
             {/* ---------------------------------------------- Q13: Organizational Structure Reversal */}
-            <section className="question" id="q25">
+            <section className="question" id="q26">
               <div className="q-head">
-                <span className="q-index">25</span>
+                <span className="q-index">26</span>
                 <h2>Organizational Structure Reversal</h2>
                 <span className="level-badge basic">Easy</span>
               </div>
@@ -1741,10 +3118,14 @@ def count_nodes(node):
                 approaches={mirrorTreeApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
               />
-              <div className="complexity">
-                Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
-              </div>
-              <div className="lang-wrapper code-split">
+                            <div className="approach-block" id="q26-rec" style={{ marginTop: 18 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 1 · Recursive
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
+                  </div>
+<div className="lang-wrapper code-split">
                 <div className="code-col col-java">
                   <div className="code-label java">Java</div>
                   <pre className="code-panel">
@@ -1768,6 +3149,56 @@ def count_nodes(node):
     root.left, root.right = mirror_tree(root.right), mirror_tree(root.left)
     return root`}</code>
                   </pre>
+                </div>
+              </div>
+                
+              </div>
+
+              <div className="approach-block" id="q26-iter" style={{ marginTop: 22 }}>
+                <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
+                  Approach 2 · Iterative
+                </div>
+                <div className="complexity">
+                    Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — swap children level by level
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`public TreeNode mirrorTree(TreeNode root) {
+    if (root == null) return null;
+    Queue<TreeNode> q = new LinkedList<>();
+    q.add(root);
+    while (!q.isEmpty()) {
+        TreeNode node = q.poll();
+        TreeNode temp = node.left;
+        node.left = node.right;
+        node.right = temp;
+        if (node.left != null) q.add(node.left);
+        if (node.right != null) q.add(node.right);
+    }
+    return root;
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+def mirror_tree(root):
+    if not root:
+        return None
+    q = deque([root])
+    while q:
+        node = q.popleft()
+        node.left, node.right = node.right, node.left
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)
+    return root`}</code>
+                      </pre>
+                    
+              </div>
                 </div>
               </div>
             </section>
