@@ -1,5 +1,5 @@
 import type React from "react";
-import { useState } from "react";
+import CodeColumn from "../../components/guide/CodeColumn";
 import TreeTypesGallery from "../../components/guide/TreeTypesGallery";
 import TreeVisualizer from "../../components/guide/TreeVisualizer";
 import {
@@ -28,30 +28,6 @@ import {
 } from "../../components/guide/treeVisualizations";
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
-
-function CodeColumn({ lang, code }: { lang: "java" | "py"; code: string }) {
-  const [wrap, setWrap] = useState(true);
-  const label = lang === "java" ? "Java" : "Python";
-  return (
-    <div className={`code-col col-${lang}${wrap ? "" : " no-wrap"}`}>
-      <div className={`code-label ${lang}`}>
-        <span>{label}</span>
-        <button
-          type="button"
-          className={`code-wrap-btn${wrap ? " active" : ""}`}
-          aria-pressed={wrap}
-          onClick={() => setWrap((w) => !w)}
-          title={wrap ? "Disable text wrapping" : "Wrap long lines"}
-        >
-          {wrap ? "Wrap: On" : "Wrap: Off"}
-        </button>
-      </div>
-      <pre className="code-panel">
-        <code>{code}</code>
-      </pre>
-    </div>
-  );
-}
 
 export default function TreeDsaGuidePage() {
   useGuideLogic();
@@ -208,6 +184,19 @@ export default function TreeDsaGuidePage() {
                 Each visualiser takes a level-order list where <code>null</code>{" "}
                 marks a missing child — the same format LeetCode uses — so you
                 can paste your own tree and watch the two approaches diverge.
+              </p>
+              <p>
+                Ready for interview practice? Open the{" "}
+                <a
+                  href="/curriculum/dsa/trees-medium"
+                  style={{ color: "hsl(var(--primary))", fontWeight: 700 }}
+                >
+                  Trees Medium Problem Set
+                </a>{" "}
+                — All Nodes Distance K in Binary Tree, Sum of Root To Leaf Binary
+                Numbers, House Robber III, Balanced Binary Tree and Longest
+                ZigZag Path in a Binary Tree, with step-by-step visualisers and
+                Java/Python solutions.
               </p>
               <div className="legend">
                 <span className="legend-item">
