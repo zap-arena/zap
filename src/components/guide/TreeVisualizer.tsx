@@ -48,6 +48,8 @@ export interface TreeApproachRunner {
   label: string;
   complexity: string;
   code: string[];
+  /** plain-language walkthrough of the idea, shown in the Explanation tab */
+  explanation?: string[];
   run: (values: TreeInput, targetA?: number, targetB?: number) => TreeStep[];
 }
 
@@ -165,6 +167,7 @@ export default function TreeVisualizer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [showLog, setShowLog] = useState(false);
   const [wrapCode, setWrapCode] = useState(true);
+  const [panelTab, setPanelTab] = useState<"code" | "explanation">("code");
 
   const activeRunner = approaches[selectedApproach];
 
@@ -236,6 +239,28 @@ export default function TreeVisualizer({
   });
 
   const usedStates = new Set(currentStep?.nodes.map((n) => n.state) ?? []);
+
+  const panelTabStyle = (active: boolean): React.CSSProperties => ({
+    border: `1px solid ${active ? "#1f6feb" : "#30363d"}`,
+    background: active ? "#1f3a6e" : "transparent",
+    color: active ? "#58a6ff" : "#8b949e",
+    borderRadius: 999,
+    padding: "4px 11px",
+    fontSize: 11,
+    fontWeight: 600,
+    cursor: "pointer",
+    fontFamily: "inherit",
+    lineHeight: 1.3,
+  });
+
+  const explanationLines = activeRunner?.explanation?.length
+    ? activeRunner.explanation
+    : activeRunner
+      ? [
+          activeRunner.complexity,
+          "Step through the walkthrough and use the highlighted line to connect the idea to the code.",
+        ]
+      : [];
 
   return (
     <div
@@ -825,7 +850,31 @@ export default function TreeVisualizer({
                     flexWrap: "wrap",
                   }}
                 >
-                  <span>algorithm.js</span>
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPanelTab("code")}
+                      aria-pressed={panelTab === "code"}
+                      style={panelTabStyle(panelTab === "code")}
+                    >
+                      algorithm.js
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPanelTab("explanation")}
+                      aria-pressed={panelTab === "explanation"}
+                      style={panelTabStyle(panelTab === "explanation")}
+                    >
+                      Explanation
+                    </button>
+                  </span>
                   <span
                     style={{
                       display: "inline-flex",
@@ -840,63 +889,112 @@ export default function TreeVisualizer({
                         {currentStep.tag.label}
                       </span>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => setWrapCode((w) => !w)}
-                      aria-pressed={wrapCode}
-                      title={
-                        wrapCode
-                          ? "Disable text wrapping"
-                          : "Wrap long code lines"
-                      }
-                      style={{
-                        border: "1px solid #30363d",
-                        background: wrapCode ? "#1f3a6e" : "transparent",
-                        color: wrapCode ? "#58a6ff" : "#8b949e",
-                        borderRadius: 999,
-                        padding: "3px 9px",
-                        fontSize: 10.5,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                        fontFamily: "inherit",
-                        lineHeight: 1.2,
-                      }}
-                    >
-                      {wrapCode ? "Wrap: On" : "Wrap: Off"}
-                    </button>
-                  </span>
-                </div>
-                <div
-                  style={{
-                    fontFamily: "'JetBrains Mono', 'Courier New', monospace",
-                    fontSize: 12.5,
-                    lineHeight: 1.9,
-                    overflowX: wrapCode ? "hidden" : "auto",
-                  }}
-                >
-                  {activeRunner.code.map((line, idx) => {
-                    const lineNo = idx + 1;
-                    const active = currentStep.codeLine === lineNo;
-                    return (
-                      <div
-                        key={lineNo}
+                    {panelTab === "code" && (
+                      <button
+                        type="button"
+                        onClick={() => setWrapCode((w) => !w)}
+                        aria-pressed={wrapCode}
+                        title={
+                          wrapCode
+                            ? "Disable text wrapping"
+                            : "Wrap long code lines"
+                        }
                         style={{
-                          padding: "1px 16px",
-                          whiteSpace: wrapCode ? "pre-wrap" : "pre",
-                          overflowWrap: wrapCode ? "anywhere" : "normal",
-                          wordBreak: wrapCode ? "break-word" : "normal",
-                          color: active ? "#e6edf3" : "#8b949e",
-                          background: active ? "#15294d" : "transparent",
-                          borderLeft: active
-                            ? "3px solid #58a6ff"
-                            : "3px solid transparent",
+                          border: "1px solid #30363d",
+                          background: wrapCode ? "#1f3a6e" : "transparent",
+                          color: wrapCode ? "#58a6ff" : "#8b949e",
+                          borderRadius: 999,
+                          padding: "3px 9px",
+                          fontSize: 10.5,
+                          fontWeight: 600,
+                          cursor: "pointer",
+                          fontFamily: "inherit",
+                          lineHeight: 1.2,
                         }}
                       >
-                        {line}
-                      </div>
-                    );
-                  })}
+                        {wrapCode ? "Wrap: On" : "Wrap: Off"}
+                      </button>
+                    )}
+                  </span>
                 </div>
+                {panelTab === "code" ? (
+                  <div
+                    style={{
+                      fontFamily: "'JetBrains Mono', 'Courier New', monospace",
+                      fontSize: 12.5,
+                      lineHeight: 1.9,
+                      overflowX: wrapCode ? "hidden" : "auto",
+                    }}
+                  >
+                    {activeRunner.code.map((line, idx) => {
+                      const lineNo = idx + 1;
+                      const active = currentStep.codeLine === lineNo;
+                      return (
+                        <div
+                          key={lineNo}
+                          style={{
+                            padding: "1px 16px",
+                            whiteSpace: wrapCode ? "pre-wrap" : "pre",
+                            overflowWrap: wrapCode ? "anywhere" : "normal",
+                            wordBreak: wrapCode ? "break-word" : "normal",
+                            color: active ? "#e6edf3" : "#8b949e",
+                            background: active ? "#15294d" : "transparent",
+                            borderLeft: active
+                              ? "3px solid #58a6ff"
+                              : "3px solid transparent",
+                          }}
+                        >
+                          {line}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      padding: "16px 18px",
+                      color: "#c9d1d9",
+                      fontSize: 13,
+                      lineHeight: 1.8,
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: "#58a6ff",
+                        textTransform: "uppercase",
+                        letterSpacing: 1,
+                        marginBottom: 8,
+                      }}
+                    >
+                      How the logic works
+                    </div>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: 18,
+                        display: "grid",
+                        gap: 6,
+                      }}
+                    >
+                      {explanationLines.map((line, idx) => (
+                        <li key={idx}>{line}</li>
+                      ))}
+                    </ul>
+                    <div
+                      style={{
+                        marginTop: 14,
+                        paddingTop: 10,
+                        borderTop: "1px solid #21262d",
+                        fontSize: 12,
+                        color: "#8b949e",
+                      }}
+                    >
+                      Current step: {currentStep.description}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </>

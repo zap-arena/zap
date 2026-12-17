@@ -317,28 +317,28 @@ export default function CurriculumDSAPage() {
                     <div className="module-icon">🎯</div>
                     <span className="module-badge">5 LeetCode Problems</span>
                   </div>
-                  <h3 className="module-title">Trees Medium</h3>
+                  <h3 className="module-title">Trees - Medium Level</h3>
                   <p className="module-desc">
-                    Apply tree walks to interview-style problems: parent maps
-                    and multi-direction BFS, binary path prefixes, tree DP,
-                    height checks, and directional state for zigzag paths.
+                    Apply tree walks to interview-style problems: binary path
+                    prefixes, height checks, tree DP, parent maps and
+                    multi-direction BFS, and directional state for zigzag paths.
                   </p>
                   <ul className="topic-list">
                     <li className="topic-tag">
-                      All Nodes Distance K in Binary Tree
-                    </li>
-                    <li className="topic-tag">
                       Sum of Root To Leaf Binary Numbers
                     </li>
-                    <li className="topic-tag">House Robber III</li>
                     <li className="topic-tag">Balanced Binary Tree</li>
+                    <li className="topic-tag">House Robber III</li>
+                    <li className="topic-tag">
+                      All Nodes Distance K in Binary Tree
+                    </li>
                     <li className="topic-tag">
                       Longest ZigZag Path in a Binary Tree
                     </li>
                   </ul>
                 </div>
                 <a href="/curriculum/dsa/trees-medium" className="btn-open">
-                  <span>Explore Trees Medium</span>
+                  <span>Explore Trees - Medium Level</span>
                   <span>→</span>
                 </a>
               </div>
