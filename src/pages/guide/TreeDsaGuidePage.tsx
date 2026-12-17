@@ -1,4 +1,5 @@
 import type React from "react";
+import { useState } from "react";
 import TreeTypesGallery from "../../components/guide/TreeTypesGallery";
 import TreeVisualizer from "../../components/guide/TreeVisualizer";
 import {
@@ -27,6 +28,30 @@ import {
 } from "../../components/guide/treeVisualizations";
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
+
+function CodeColumn({ lang, code }: { lang: "java" | "py"; code: string }) {
+  const [wrap, setWrap] = useState(true);
+  const label = lang === "java" ? "Java" : "Python";
+  return (
+    <div className={`code-col col-${lang}${wrap ? "" : " no-wrap"}`}>
+      <div className={`code-label ${lang}`}>
+        <span>{label}</span>
+        <button
+          type="button"
+          className={`code-wrap-btn${wrap ? " active" : ""}`}
+          aria-pressed={wrap}
+          onClick={() => setWrap((w) => !w)}
+          title={wrap ? "Disable text wrapping" : "Wrap long lines"}
+        >
+          {wrap ? "Wrap: On" : "Wrap: Off"}
+        </button>
+      </div>
+      <pre className="code-panel">
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
+}
 
 export default function TreeDsaGuidePage() {
   useGuideLogic();
@@ -246,10 +271,7 @@ export default function TreeDsaGuidePage() {
                     <b>h = n</b>
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`// Search cost is h, not n — the shape decides h.
+                    <CodeColumn lang="java" code={`// Search cost is h, not n — the shape decides h.
 //
 // Perfect / balanced     h = O(log n)   -> search O(log n)
 // Complete               h = O(log n)   -> array indexing works:
@@ -259,13 +281,8 @@ export default function TreeDsaGuidePage() {
 //                                          can overflow the stack
 //
 // A BST only gives you O(log n) if something keeps it balanced:
-// AVL and red-black trees rotate on insert and delete to do exactly that.`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`# Nodes in a complete tree can skip pointers entirely:
+// AVL and red-black trees rotate on insert and delete to do exactly that.`} />
+                    <CodeColumn lang="py" code={`# Nodes in a complete tree can skip pointers entirely:
 heap = [1, 3, 2, 7, 4, 9]
 
 def left(i):   return 2 * i + 1
@@ -273,9 +290,7 @@ def right(i):  return 2 * i + 2
 def parent(i): return (i - 1) // 2
 
 # This is why heapq stores a plain list — the "tree" is implied
-# by the indices, and no gaps are allowed anywhere but the end.`}</code>
-                      </pre>
-                    </div>
+# by the indices, and no gaps are allowed anywhere but the end.`} />
                   </div>
                 </div>
                 <div className="approach-panel" id="q1-opt">
@@ -284,10 +299,7 @@ def parent(i): return (i - 1) // 2
                     DFS and BFS are otherwise identical
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`class TreeNode {        // binary
+                    <CodeColumn lang="java" code={`class TreeNode {        // binary
     int val;
     TreeNode left, right;
     TreeNode(int val) { this.val = val; }
@@ -297,13 +309,8 @@ class NaryNode {        // general / N-ary
     int val;
     List<NaryNode> children = new ArrayList<>();
     NaryNode(int val) { this.val = val; }
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`class TreeNode:          # binary
+}`} />
+                    <CodeColumn lang="py" code={`class TreeNode:          # binary
     def __init__(self, val):
         self.val = val
         self.left = None
@@ -313,9 +320,7 @@ class NaryNode {        // general / N-ary
 class NaryNode:          # general / N-ary
     def __init__(self, val):
         self.val = val
-        self.children = []`}</code>
-                      </pre>
-                    </div>
+        self.children = []`} />
                   </div>
                 </div>
               </div>
@@ -360,10 +365,7 @@ class NaryNode:          # general / N-ary
                   and right children
                 </div>
                 <div className="lang-wrapper code-split">
-                  <div className="code-col col-java">
-                    <div className="code-label java">Java</div>
-                    <pre className="code-panel">
-                      <code>{`class Node {
+                  <CodeColumn lang="java" code={`class Node {
     int value;
     Node left, right;
     Node(int value) { this.value = value; }
@@ -393,13 +395,8 @@ public Node buildTree(Integer[] values) {
         i++;
     }
     return root;
-}`}</code>
-                    </pre>
-                  </div>
-                  <div className="code-col col-py">
-                    <div className="code-label py">Python</div>
-                    <pre className="code-panel">
-                      <code>{`from collections import deque
+}`} />
+                  <CodeColumn lang="py" code={`from collections import deque
 
 class Node:
     def __init__(self, value):
@@ -430,9 +427,7 @@ def build_tree(values):
 # --- Example Usage ---
 data = [8, 3, 10, 1, 6, None, 14, None, None, 4, 7]
 root = build_tree(data)
-print(root)`}</code>
-                    </pre>
-                  </div>
+print(root)`} />
                 </div>
               </div>
 
@@ -446,10 +441,7 @@ print(root)`}</code>
                   <code>2*i + 2</code>)
                 </div>
                 <div className="lang-wrapper code-split">
-                  <div className="code-col col-java">
-                    <div className="code-label java">Java</div>
-                    <pre className="code-panel">
-                      <code>{`public Node buildTreeRec(Integer[] values, int i) {
+                  <CodeColumn lang="java" code={`public Node buildTreeRec(Integer[] values, int i) {
     if (i >= values.length || values[i] == null) {
         return null;
     }
@@ -457,21 +449,14 @@ print(root)`}</code>
     node.left = buildTreeRec(values, 2 * i + 1);
     node.right = buildTreeRec(values, 2 * i + 2);
     return node;
-}`}</code>
-                    </pre>
-                  </div>
-                  <div className="code-col col-py">
-                    <div className="code-label py">Python</div>
-                    <pre className="code-panel">
-                      <code>{`def build_tree_rec(values, i=0):
+}`} />
+                  <CodeColumn lang="py" code={`def build_tree_rec(values, i=0):
     if i >= len(values) or values[i] is None:
         return None
     node = Node(values[i])
     node.left = build_tree_rec(values, 2 * i + 1)
     node.right = build_tree_rec(values, 2 * i + 2)
-    return node`}</code>
-                    </pre>
-                  </div>
+    return node`} />
                 </div>
               </div>
             </section>
@@ -520,10 +505,7 @@ print(root)`}</code>
                     arrival, so the output always starts at the root
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`void preorder(TreeNode node, List<Integer> out) {
+                    <CodeColumn lang="java" code={`void preorder(TreeNode node, List<Integer> out) {
     if (node == null) return;
     out.add(node.val);          // before the children
     preorder(node.left, out);
@@ -542,13 +524,8 @@ List<Integer> preorder(TreeNode root) {
         if (node.left != null) stack.push(node.left);
     }
     return out;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def preorder(node, out):
+}`} />
+                    <CodeColumn lang="py" code={`def preorder(node, out):
     if not node:
         return
     out.append(node.val)        # before the children
@@ -565,9 +542,7 @@ def preorder_iter(root):
             stack.append(node.right)
         if node.left:
             stack.append(node.left)
-    return out`}</code>
-                      </pre>
-                    </div>
+    return out`} />
                   </div>
                 </div>
                 <div className="approach-panel" id="q3-in">
@@ -576,10 +551,7 @@ def preorder_iter(root):
                     between the two subtrees, which sorts a BST
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`void inorder(TreeNode node, List<Integer> out) {
+                    <CodeColumn lang="java" code={`void inorder(TreeNode node, List<Integer> out) {
     if (node == null) return;
     inorder(node.left, out);
     out.add(node.val);          // between the children
@@ -601,13 +573,8 @@ List<Integer> inorderIter(TreeNode root) {
         curr = curr.right;
     }
     return out;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def inorder(node, out):
+}`} />
+                    <CodeColumn lang="py" code={`def inorder(node, out):
     if not node:
         return
     inorder(node.left, out)
@@ -624,9 +591,7 @@ def inorder_iter(root):
         curr = stack.pop()
         out.append(curr.val)
         curr = curr.right
-    return out`}</code>
-                      </pre>
-                    </div>
+    return out`} />
                   </div>
                 </div>
                 <div className="approach-panel" id="q3-post">
@@ -635,10 +600,7 @@ def inorder_iter(root):
                     last, so children are always finished first
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`void postorder(TreeNode node, List<Integer> out) {
+                    <CodeColumn lang="java" code={`void postorder(TreeNode node, List<Integer> out) {
     if (node == null) return;
     postorder(node.left, out);
     postorder(node.right, out);
@@ -658,13 +620,8 @@ List<Integer> postorderIter(TreeNode root) {
     }
     Collections.reverse(out);
     return out;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def postorder(node, out):
+}`} />
+                    <CodeColumn lang="py" code={`def postorder(node, out):
     if not node:
         return
     postorder(node.left, out)
@@ -681,9 +638,7 @@ def postorder_iter(root):
             stack.append(node.left)
         if node.right:
             stack.append(node.right)
-    return out[::-1]`}</code>
-                      </pre>
-                    </div>
+    return out[::-1]`} />
                   </div>
                 </div>
               </div>
@@ -739,30 +694,20 @@ def postorder_iter(root):
                     never stop early
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`int minDepth(TreeNode root) {
+                    <CodeColumn lang="java" code={`int minDepth(TreeNode root) {
     if (root == null) return 0;
     if (root.left == null) return 1 + minDepth(root.right);
     if (root.right == null) return 1 + minDepth(root.left);
     return 1 + Math.min(minDepth(root.left), minDepth(root.right));
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def min_depth(root):
+}`} />
+                    <CodeColumn lang="py" code={`def min_depth(root):
     if not root:
         return 0
     if not root.left:
         return 1 + min_depth(root.right)
     if not root.right:
         return 1 + min_depth(root.left)
-    return 1 + min(min_depth(root.left), min_depth(root.right))`}</code>
-                      </pre>
-                    </div>
+    return 1 + min(min_depth(root.left), min_depth(root.right))`} />
                   </div>
                 </div>
                 <div className="approach-panel" id="q4-opt">
@@ -772,10 +717,7 @@ def postorder_iter(root):
                     shallowest, so BFS returns on the spot
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`int minDepth(TreeNode root) {
+                    <CodeColumn lang="java" code={`int minDepth(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> queue = new LinkedList<>();
     queue.add(root);
@@ -791,13 +733,8 @@ def postorder_iter(root):
         depth++;
     }
     return depth;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 
 def min_depth(root):
@@ -812,9 +749,7 @@ def min_depth(root):
             queue.append((node.left, depth + 1))
         if node.right:
             queue.append((node.right, depth + 1))
-    return 0`}</code>
-                      </pre>
-                    </div>
+    return 0`} />
                   </div>
                 </div>
               </div>
@@ -852,24 +787,14 @@ def min_depth(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int maxDepth(TreeNode root) {
+                <CodeColumn lang="java" code={`public int maxDepth(TreeNode root) {
     if (root == null) return 0;
     return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def max_depth(root):
+}`} />
+                <CodeColumn lang="py" code={`def max_depth(root):
     if not root:
         return 0
-    return 1 + max(max_depth(root.left), max_depth(root.right))`}</code>
-                  </pre>
-                </div>
+    return 1 + max(max_depth(root.left), max_depth(root.right))`} />
               </div>
                 
               </div>
@@ -882,10 +807,7 @@ def min_depth(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count levels with BFS
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int maxDepth(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int maxDepth(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -900,13 +822,8 @@ def min_depth(root):
         depth++;
     }
     return depth;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def max_depth(root):
     if not root:
@@ -918,10 +835,7 @@ def max_depth(root):
             if node.left: q.append(node.left)
             if node.right: q.append(node.right)
         depth += 1
-    return depth`}</code>
-                      </pre>
-                    
-              </div>
+    return depth`} />
                 </div>
               </div>
             </section>
@@ -952,27 +866,17 @@ def max_depth(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public boolean isSameTree(TreeNode p, TreeNode q) {
+                <CodeColumn lang="java" code={`public boolean isSameTree(TreeNode p, TreeNode q) {
     if (p == null && q == null) return true;
     if (p == null || q == null || p.val != q.val) return false;
     return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def is_same_tree(p, q):
+}`} />
+                <CodeColumn lang="py" code={`def is_same_tree(p, q):
     if not p and not q:
         return True
     if not p or not q or p.val != q.val:
         return False
-    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)`}</code>
-                  </pre>
-                </div>
+    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)`} />
               </div>
                 
               </div>
@@ -985,10 +889,7 @@ def max_depth(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — compare pairs iteratively
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public boolean isSameTree(TreeNode p, TreeNode q) {
+                    <CodeColumn lang="java" code={`public boolean isSameTree(TreeNode p, TreeNode q) {
     Queue<TreeNode[]> queue = new LinkedList<>();
     queue.add(new TreeNode[]{p, q});
     while (!queue.isEmpty()) {
@@ -1000,13 +901,8 @@ def max_depth(root):
         queue.add(new TreeNode[]{a.right, b.right});
     }
     return true;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def is_same_tree(p, q):
     queue = deque([(p, q)])
@@ -1018,10 +914,7 @@ def is_same_tree(p, q):
             return False
         queue.append((a.left, b.left))
         queue.append((a.right, b.right))
-    return True`}</code>
-                      </pre>
-                    
-              </div>
+    return True`} />
                 </div>
               </div>
             </section>
@@ -1052,28 +945,18 @@ def is_same_tree(p, q):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public TreeNode invertTree(TreeNode root) {
+                <CodeColumn lang="java" code={`public TreeNode invertTree(TreeNode root) {
     if (root == null) return null;
     TreeNode temp = root.left;
     root.left = invertTree(root.right);
     root.right = invertTree(temp);
     return root;
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def invert_tree(root):
+}`} />
+                <CodeColumn lang="py" code={`def invert_tree(root):
     if not root:
         return None
     root.left, root.right = invert_tree(root.right), invert_tree(root.left)
-    return root`}</code>
-                  </pre>
-                </div>
+    return root`} />
               </div>
                 
               </div>
@@ -1086,10 +969,7 @@ def is_same_tree(p, q):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — swap children level by level
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public TreeNode invertTree(TreeNode root) {
+                    <CodeColumn lang="java" code={`public TreeNode invertTree(TreeNode root) {
     if (root == null) return null;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -1102,13 +982,8 @@ def is_same_tree(p, q):
         if (node.right != null) q.add(node.right);
     }
     return root;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def invert_tree(root):
     if not root:
@@ -1119,10 +994,7 @@ def invert_tree(root):
         node.left, node.right = node.right, node.left
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return root`}</code>
-                      </pre>
-                    
-              </div>
+    return root`} />
                 </div>
               </div>
             </section>
@@ -1153,27 +1025,17 @@ def invert_tree(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int countLeaves(TreeNode root) {
+                <CodeColumn lang="java" code={`public int countLeaves(TreeNode root) {
     if (root == null) return 0;
     if (root.left == null && root.right == null) return 1;
     return countLeaves(root.left) + countLeaves(root.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def count_leaves(root):
+}`} />
+                <CodeColumn lang="py" code={`def count_leaves(root):
     if not root:
         return 0
     if not root.left and not root.right:
         return 1
-    return count_leaves(root.left) + count_leaves(root.right)`}</code>
-                  </pre>
-                </div>
+    return count_leaves(root.left) + count_leaves(root.right)`} />
               </div>
                 
               </div>
@@ -1186,10 +1048,7 @@ def invert_tree(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with no children
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int countLeaves(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int countLeaves(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -1204,13 +1063,8 @@ def invert_tree(root):
         }
     }
     return leaves;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def count_leaves(root):
     if not root:
@@ -1223,10 +1077,7 @@ def count_leaves(root):
         else:
             if node.left: q.append(node.left)
             if node.right: q.append(node.right)
-    return leaves`}</code>
-                      </pre>
-                    
-              </div>
+    return leaves`} />
                 </div>
               </div>
             </section>
@@ -1257,10 +1108,7 @@ def count_leaves(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack — collect nodes by passing depth level
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public List<List<Integer>> levelOrder(TreeNode root) {
+                    <CodeColumn lang="java" code={`public List<List<Integer>> levelOrder(TreeNode root) {
     List<List<Integer>> res = new ArrayList<>();
     dfs(root, 0, res);
     return res;
@@ -1272,13 +1120,8 @@ private void dfs(TreeNode node, int level, List<List<Integer>> res) {
     res.get(level).add(node.val);
     dfs(node.left, level + 1, res);
     dfs(node.right, level + 1, res);
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def level_order(root):
+}`} />
+                    <CodeColumn lang="py" code={`def level_order(root):
     res = []
     def dfs(node, level):
         if not node:
@@ -1289,9 +1132,7 @@ private void dfs(TreeNode node, int level, List<List<Integer>> res) {
         dfs(node.left, level + 1)
         dfs(node.right, level + 1)
     dfs(root, 0)
-    return res`}</code>
-                      </pre>
-                    </div>
+    return res`} />
                   </div>
                 
               </div>
@@ -1304,10 +1145,7 @@ private void dfs(TreeNode node, int level, List<List<Integer>> res) {
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public List<List<Integer>> levelOrder(TreeNode root) {
+                <CodeColumn lang="java" code={`public List<List<Integer>> levelOrder(TreeNode root) {
     List<List<Integer>> res = new ArrayList<>();
     if (root == null) return res;
     Queue<TreeNode> q = new LinkedList<>();
@@ -1324,13 +1162,8 @@ private void dfs(TreeNode node, int level, List<List<Integer>> res) {
         res.add(level);
     }
     return res;
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`from collections import deque
+}`} />
+                <CodeColumn lang="py" code={`from collections import deque
 
 def level_order(root):
     if not root:
@@ -1346,10 +1179,7 @@ def level_order(root):
             if node.right:
                 q.append(node.right)
         res.append(level)
-    return res`}</code>
-                  </pre>
-                
-              </div>
+    return res`} />
                 </div>
               </div>
             </section>
@@ -1370,7 +1200,8 @@ def level_order(root):
               <TreeVisualizer
                 title="Path Sum"
                 approaches={pathSumApproaches}
-                defaultInput={[5, 4, 8, 11, null, 13, 4, 7, 2]}
+                defaultInput={[5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1]}
+                targetFields={[{ label: "targetSum", defaultValue: 22 }]}
               />
                             <div className="approach-block" id="q10-rec" style={{ marginTop: 18 }}>
                 <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
@@ -1380,31 +1211,21 @@ def level_order(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public boolean hasPathSum(TreeNode root, int targetSum) {
+                <CodeColumn lang="java" code={`public boolean hasPathSum(TreeNode root, int targetSum) {
     if (root == null) return false;
     if (root.left == null && root.right == null) {
         return root.val == targetSum;
     }
     int rem = targetSum - root.val;
     return hasPathSum(root.left, rem) || hasPathSum(root.right, rem);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def has_path_sum(root, target_sum):
+}`} />
+                <CodeColumn lang="py" code={`def has_path_sum(root, target_sum):
     if not root:
         return False
     if not root.left and not root.right:
         return root.val == target_sum
     rem = target_sum - root.val
-    return has_path_sum(root.left, rem) or has_path_sum(root.right, rem)`}</code>
-                  </pre>
-                </div>
+    return has_path_sum(root.left, rem) or has_path_sum(root.right, rem)`} />
               </div>
                 
               </div>
@@ -1417,10 +1238,7 @@ def level_order(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> stack — track remaining sum
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public boolean hasPathSum(TreeNode root, int targetSum) {
+                    <CodeColumn lang="java" code={`public boolean hasPathSum(TreeNode root, int targetSum) {
     if (root == null) return false;
     Stack<TreeNode> nodes = new Stack<>();
     Stack<Integer> sums = new Stack<>();
@@ -1440,13 +1258,8 @@ def level_order(root):
         }
     }
     return false;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def has_path_sum(root, target_sum):
+}`} />
+                    <CodeColumn lang="py" code={`def has_path_sum(root, target_sum):
     if not root:
         return False
     stack = [(root, target_sum - root.val)]
@@ -1458,10 +1271,7 @@ def level_order(root):
             stack.append((node.right, rem - node.right.val))
         if node.left:
             stack.append((node.left, rem - node.left.val))
-    return False`}</code>
-                      </pre>
-                    
-              </div>
+    return False`} />
                 </div>
               </div>
             </section>
@@ -1492,10 +1302,7 @@ def level_order(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public boolean isSymmetric(TreeNode root) {
+                <CodeColumn lang="java" code={`public boolean isSymmetric(TreeNode root) {
     if (root == null) return true;
     return isMirror(root.left, root.right);
 }
@@ -1504,13 +1311,8 @@ private boolean isMirror(TreeNode a, TreeNode b) {
     if (a == null && b == null) return true;
     if (a == null || b == null || a.val != b.val) return false;
     return isMirror(a.left, b.right) && isMirror(a.right, b.left);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def is_symmetric(root):
+}`} />
+                <CodeColumn lang="py" code={`def is_symmetric(root):
     if not root:
         return True
     return is_mirror(root.left, root.right)
@@ -1520,9 +1322,7 @@ def is_mirror(a, b):
         return True
     if not a or not b or a.val != b.val:
         return False
-    return is_mirror(a.left, b.right) and is_mirror(a.right, b.left)`}</code>
-                  </pre>
-                </div>
+    return is_mirror(a.left, b.right) and is_mirror(a.right, b.left)`} />
               </div>
                 
               </div>
@@ -1535,10 +1335,7 @@ def is_mirror(a, b):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — compare mirror pairs
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public boolean isSymmetric(TreeNode root) {
+                    <CodeColumn lang="java" code={`public boolean isSymmetric(TreeNode root) {
     if (root == null) return true;
     Queue<TreeNode[]> q = new LinkedList<>();
     q.add(new TreeNode[]{root.left, root.right});
@@ -1551,13 +1348,8 @@ def is_mirror(a, b):
         q.add(new TreeNode[]{a.right, b.left});
     }
     return true;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def is_symmetric(root):
     if not root:
@@ -1571,10 +1363,7 @@ def is_symmetric(root):
             return False
         q.append((a.left, b.right))
         q.append((a.right, b.left))
-    return True`}</code>
-                      </pre>
-                    
-              </div>
+    return True`} />
                 </div>
               </div>
             </section>
@@ -1605,10 +1394,7 @@ def is_symmetric(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public boolean isBalanced(TreeNode root) {
+                <CodeColumn lang="java" code={`public boolean isBalanced(TreeNode root) {
     return checkHeight(root) != -1;
 }
 
@@ -1620,13 +1406,8 @@ private int checkHeight(TreeNode node) {
     if (right == -1) return -1;
     if (Math.abs(left - right) > 1) return -1;
     return 1 + Math.max(left, right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def is_balanced(root):
+}`} />
+                <CodeColumn lang="py" code={`def is_balanced(root):
     def check(node):
         if not node:
             return 0
@@ -1639,9 +1420,7 @@ private int checkHeight(TreeNode node) {
         if abs(left - right) > 1:
             return -1
         return 1 + max(left, right)
-    return check(root) != -1`}</code>
-                  </pre>
-                </div>
+    return check(root) != -1`} />
               </div>
                 
               </div>
@@ -1654,10 +1433,7 @@ private int checkHeight(TreeNode node) {
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> stack + map — postorder height check
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public boolean isBalanced(TreeNode root) {
+                    <CodeColumn lang="java" code={`public boolean isBalanced(TreeNode root) {
     if (root == null) return true;
     Map<TreeNode, Integer> height = new HashMap<>();
     Stack<TreeNode> stack = new Stack<>();
@@ -1677,13 +1453,8 @@ private int checkHeight(TreeNode node) {
         }
     }
     return true;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def is_balanced(root):
+}`} />
+                    <CodeColumn lang="py" code={`def is_balanced(root):
     if not root:
         return True
     height, stack = {}, [root]
@@ -1700,10 +1471,7 @@ private int checkHeight(TreeNode node) {
             if abs(lh - rh) > 1:
                 return False
             height[node] = 1 + max(lh, rh)
-    return True`}</code>
-                      </pre>
-                    
-              </div>
+    return True`} />
                 </div>
               </div>
             </section>
@@ -1734,10 +1502,7 @@ private int checkHeight(TreeNode node) {
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`private int best = 0;
+                <CodeColumn lang="java" code={`private int best = 0;
 
 public int diameterOfBinaryTree(TreeNode root) {
     best = 0;
@@ -1751,13 +1516,8 @@ private int height(TreeNode node) {
     int right = height(node.right);
     best = Math.max(best, left + right);
     return 1 + Math.max(left, right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def diameter_of_binary_tree(root):
+}`} />
+                <CodeColumn lang="py" code={`def diameter_of_binary_tree(root):
     best = 0
     def height(node):
         nonlocal best
@@ -1768,9 +1528,7 @@ private int height(TreeNode node) {
         best = max(best, left + right)
         return 1 + max(left, right)
     height(root)
-    return best`}</code>
-                  </pre>
-                </div>
+    return best`} />
               </div>
                 
               </div>
@@ -1783,10 +1541,7 @@ private int height(TreeNode node) {
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> stack + map — postorder height calculation
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int diameterOfBinaryTree(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int diameterOfBinaryTree(TreeNode root) {
     if (root == null) return 0;
     Map<TreeNode, Integer> height = new HashMap<>();
     Stack<TreeNode> stack = new Stack<>();
@@ -1807,13 +1562,8 @@ private int height(TreeNode node) {
         }
     }
     return best;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def diameter_of_binary_tree(root):
+}`} />
+                    <CodeColumn lang="py" code={`def diameter_of_binary_tree(root):
     if not root:
         return 0
     height, stack, best = {}, [root], 0
@@ -1829,10 +1579,7 @@ private int height(TreeNode node) {
             rh = height.get(node.right, 0)
             best = max(best, lh + rh)
             height[node] = 1 + max(lh, rh)
-    return best`}</code>
-                      </pre>
-                    
-              </div>
+    return best`} />
                 </div>
               </div>
             </section>
@@ -1863,10 +1610,7 @@ private int height(TreeNode node) {
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public boolean isValidBST(TreeNode root) {
+                <CodeColumn lang="java" code={`public boolean isValidBST(TreeNode root) {
     return valid(root, Long.MIN_VALUE, Long.MAX_VALUE);
 }
 
@@ -1874,22 +1618,15 @@ private boolean valid(TreeNode node, long min, long max) {
     if (node == null) return true;
     if (node.val <= min || node.val >= max) return false;
     return valid(node.left, min, node.val) && valid(node.right, node.val, max);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def is_valid_bst(root):
+}`} />
+                <CodeColumn lang="py" code={`def is_valid_bst(root):
     def valid(node, low, high):
         if not node:
             return True
         if not (low < node.val < high):
             return False
         return valid(node.left, low, node.val) and valid(node.right, node.val, high)
-    return valid(root, float("-inf"), float("inf"))`}</code>
-                  </pre>
-                </div>
+    return valid(root, float("-inf"), float("inf"))`} />
               </div>
                 
               </div>
@@ -1902,10 +1639,7 @@ private boolean valid(TreeNode node, long min, long max) {
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> stack — inorder traversal must be strictly increasing
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public boolean isValidBST(TreeNode root) {
+                    <CodeColumn lang="java" code={`public boolean isValidBST(TreeNode root) {
     Stack<TreeNode> stack = new Stack<>();
     TreeNode curr = root, prev = null;
     while (curr != null || !stack.isEmpty()) {
@@ -1919,13 +1653,8 @@ private boolean valid(TreeNode node, long min, long max) {
         curr = curr.right;
     }
     return true;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def is_valid_bst(root):
+}`} />
+                    <CodeColumn lang="py" code={`def is_valid_bst(root):
     stack, curr, prev = [], root, None
     while curr or stack:
         while curr:
@@ -1936,10 +1665,7 @@ private boolean valid(TreeNode node, long min, long max) {
             return False
         prev = curr
         curr = curr.right
-    return True`}</code>
-                      </pre>
-                    
-              </div>
+    return True`} />
                 </div>
               </div>
             </section>
@@ -1961,6 +1687,10 @@ private boolean valid(TreeNode node, long min, long max) {
                 title="Lowest Common Ancestor (BST)"
                 approaches={lcaApproaches}
                 defaultInput={[6, 2, 8, 0, 4, 7, 9]}
+                targetFields={[
+                  { label: "p", defaultValue: 2 },
+                  { label: "q", defaultValue: 8 },
+                ]}
               />
                             <div className="approach-block" id="q15-rec" style={{ marginTop: 18 }}>
                 <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
@@ -1970,10 +1700,7 @@ private boolean valid(TreeNode node, long min, long max) {
                     Time: <b>O(h)</b> · Space: <b>O(h)</b> recursion stack — step left or right using BST order
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+                    <CodeColumn lang="java" code={`public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
     if (root == null) return null;
     if (p.val < root.val && q.val < root.val) {
         return lowestCommonAncestor(root.left, p, q);
@@ -1982,22 +1709,15 @@ private boolean valid(TreeNode node, long min, long max) {
         return lowestCommonAncestor(root.right, p, q);
     }
     return root;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`def lowest_common_ancestor(root, p, q):
+}`} />
+                    <CodeColumn lang="py" code={`def lowest_common_ancestor(root, p, q):
     if not root:
         return None
     if p.val < root.val and q.val < root.val:
         return lowest_common_ancestor(root.left, p, q)
     if p.val > root.val and q.val > root.val:
         return lowest_common_ancestor(root.right, p, q)
-    return root`}</code>
-                      </pre>
-                    </div>
+    return root`} />
                   </div>
                 
               </div>
@@ -2010,10 +1730,7 @@ private boolean valid(TreeNode node, long min, long max) {
                     Time: <b>O(h)</b> · Space: <b>O(1)</b> iterative
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+                <CodeColumn lang="java" code={`public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
     TreeNode curr = root;
     while (curr != null) {
         if (p.val < curr.val && q.val < curr.val) {
@@ -2025,13 +1742,8 @@ private boolean valid(TreeNode node, long min, long max) {
         }
     }
     return null;
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def lowest_common_ancestor(root, p, q):
+}`} />
+                <CodeColumn lang="py" code={`def lowest_common_ancestor(root, p, q):
     curr = root
     while curr:
         if p.val < curr.val and q.val < curr.val:
@@ -2040,10 +1752,7 @@ private boolean valid(TreeNode node, long min, long max) {
             curr = curr.right
         else:
             return curr
-    return None`}</code>
-                  </pre>
-                
-              </div>
+    return None`} />
                 </div>
               </div>
             </section>
@@ -2074,10 +1783,7 @@ private boolean valid(TreeNode node, long min, long max) {
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int sumOfLeftLeaves(TreeNode root) {
+                <CodeColumn lang="java" code={`public int sumOfLeftLeaves(TreeNode root) {
     return dfs(root, false);
 }
 
@@ -2087,22 +1793,15 @@ private int dfs(TreeNode node, boolean isLeft) {
         return isLeft ? node.val : 0;
     }
     return dfs(node.left, true) + dfs(node.right, false);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def sum_of_left_leaves(root):
+}`} />
+                <CodeColumn lang="py" code={`def sum_of_left_leaves(root):
     def dfs(node, is_left):
         if not node:
             return 0
         if not node.left and not node.right:
             return node.val if is_left else 0
         return dfs(node.left, True) + dfs(node.right, False)
-    return dfs(root, False)`}</code>
-                  </pre>
-                </div>
+    return dfs(root, False)`} />
               </div>
                 
               </div>
@@ -2115,10 +1814,7 @@ private int dfs(TreeNode node, boolean isLeft) {
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — track whether each node is a left child
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int sumOfLeftLeaves(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int sumOfLeftLeaves(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2135,13 +1831,8 @@ private int dfs(TreeNode node, boolean isLeft) {
         if (node.right != null) q.add(node.right);
     }
     return sum;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def sum_of_left_leaves(root):
     if not root:
@@ -2156,10 +1847,7 @@ def sum_of_left_leaves(root):
                 q.append(node.left)
         if node.right:
             q.append(node.right)
-    return total`}</code>
-                      </pre>
-                    
-              </div>
+    return total`} />
                 </div>
               </div>
             </section>
@@ -2193,26 +1881,16 @@ def sum_of_left_leaves(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int countEmployees(TreeNode root) {
+                <CodeColumn lang="java" code={`public int countEmployees(TreeNode root) {
     if (root == null) return 0;
     // 1 for current employee + left team + right team
     return 1 + countEmployees(root.left) + countEmployees(root.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def count_employees(root):
+}`} />
+                <CodeColumn lang="py" code={`def count_employees(root):
     if not root:
         return 0
     # 1 for current employee + left team + right team
-    return 1 + count_employees(root.left) + count_employees(root.right)`}</code>
-                  </pre>
-                </div>
+    return 1 + count_employees(root.left) + count_employees(root.right)`} />
               </div>
                 
               </div>
@@ -2225,10 +1903,7 @@ def sum_of_left_leaves(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with BFS
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int countEmployees(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int countEmployees(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2240,13 +1915,8 @@ def sum_of_left_leaves(root):
         if (node.right != null) q.add(node.right);
     }
     return count;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def count_employees(root):
     if not root:
@@ -2257,10 +1927,7 @@ def count_employees(root):
         count += 1
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return count`}</code>
-                      </pre>
-                    
-              </div>
+    return count`} />
                 </div>
               </div>
             </section>
@@ -2293,29 +1960,19 @@ def count_employees(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int countLeafEmployees(TreeNode root) {
+                <CodeColumn lang="java" code={`public int countLeafEmployees(TreeNode root) {
     if (root == null) return 0;
     if (root.left == null && root.right == null) {
         return 1; // leaf node: no subordinates
     }
     return countLeafEmployees(root.left) + countLeafEmployees(root.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def count_leaf_employees(root):
+}`} />
+                <CodeColumn lang="py" code={`def count_leaf_employees(root):
     if not root:
         return 0
     if not root.left and not root.right:
         return 1  # leaf node: no subordinates
-    return count_leaf_employees(root.left) + count_leaf_employees(root.right)`}</code>
-                  </pre>
-                </div>
+    return count_leaf_employees(root.left) + count_leaf_employees(root.right)`} />
               </div>
                 
               </div>
@@ -2328,10 +1985,7 @@ def count_employees(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with no children
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int countLeafEmployees(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int countLeafEmployees(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2346,13 +2000,8 @@ def count_employees(root):
         }
     }
     return leaves;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def count_leaf_employees(root):
     if not root:
@@ -2365,10 +2014,7 @@ def count_leaf_employees(root):
         else:
             if node.left: q.append(node.left)
             if node.right: q.append(node.right)
-    return leaves`}</code>
-                      </pre>
-                    
-              </div>
+    return leaves`} />
                 </div>
               </div>
             </section>
@@ -2401,29 +2047,19 @@ def count_leaf_employees(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int countManagers(TreeNode root) {
+                <CodeColumn lang="java" code={`public int countManagers(TreeNode root) {
     if (root == null) return 0;
     // Leaf nodes are not managers
     if (root.left == null && root.right == null) return 0;
     return 1 + countManagers(root.left) + countManagers(root.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def count_managers(root):
+}`} />
+                <CodeColumn lang="py" code={`def count_managers(root):
     if not root:
         return 0
     # Leaf nodes are not managers
     if not root.left and not root.right:
         return 0
-    return 1 + count_managers(root.left) + count_managers(root.right)`}</code>
-                  </pre>
-                </div>
+    return 1 + count_managers(root.left) + count_managers(root.right)`} />
               </div>
                 
               </div>
@@ -2436,10 +2072,7 @@ def count_leaf_employees(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count nodes with at least one child
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int countManagers(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int countManagers(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2453,13 +2086,8 @@ def count_leaf_employees(root):
         if (node.right != null) q.add(node.right);
     }
     return managers;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def count_managers(root):
     if not root:
@@ -2471,10 +2099,7 @@ def count_managers(root):
             managers += 1
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return managers`}</code>
-                      </pre>
-                    
-              </div>
+    return managers`} />
                 </div>
               </div>
             </section>
@@ -2507,28 +2132,18 @@ def count_managers(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int maxReportingLevels(TreeNode root) {
+                <CodeColumn lang="java" code={`public int maxReportingLevels(TreeNode root) {
     if (root == null) return 0;
     int leftHeight = maxReportingLevels(root.left);
     int rightHeight = maxReportingLevels(root.right);
     return 1 + Math.max(leftHeight, rightHeight);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def max_reporting_levels(root):
+}`} />
+                <CodeColumn lang="py" code={`def max_reporting_levels(root):
     if not root:
         return 0
     left_height = max_reporting_levels(root.left)
     right_height = max_reporting_levels(root.right)
-    return 1 + max(left_height, right_height)`}</code>
-                  </pre>
-                </div>
+    return 1 + max(left_height, right_height)`} />
               </div>
                 
               </div>
@@ -2541,10 +2156,7 @@ def count_managers(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — count levels with BFS
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int maxReportingLevels(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int maxReportingLevels(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2559,13 +2171,8 @@ def count_managers(root):
         levels++;
     }
     return levels;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def max_reporting_levels(root):
     if not root:
@@ -2577,10 +2184,7 @@ def max_reporting_levels(root):
             if node.left: q.append(node.left)
             if node.right: q.append(node.right)
         levels += 1
-    return levels`}</code>
-                      </pre>
-                    
-              </div>
+    return levels`} />
                 </div>
               </div>
             </section>
@@ -2613,24 +2217,14 @@ def max_reporting_levels(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int totalSalary(TreeNode root) {
+                <CodeColumn lang="java" code={`public int totalSalary(TreeNode root) {
     if (root == null) return 0;
     return root.val + totalSalary(root.left) + totalSalary(root.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def total_salary(root):
+}`} />
+                <CodeColumn lang="py" code={`def total_salary(root):
     if not root:
         return 0
-    return root.val + total_salary(root.left) + total_salary(root.right)`}</code>
-                  </pre>
-                </div>
+    return root.val + total_salary(root.left) + total_salary(root.right)`} />
               </div>
                 
               </div>
@@ -2643,10 +2237,7 @@ def max_reporting_levels(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — sum values level by level
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int totalSalary(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int totalSalary(TreeNode root) {
     if (root == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2658,13 +2249,8 @@ def max_reporting_levels(root):
         if (node.right != null) q.add(node.right);
     }
     return total;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def total_salary(root):
     if not root:
@@ -2675,10 +2261,7 @@ def total_salary(root):
         total += node.val
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return total`}</code>
-                      </pre>
-                    
-              </div>
+    return total`} />
                 </div>
               </div>
             </section>
@@ -2710,28 +2293,18 @@ def total_salary(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int highestSalary(TreeNode root) {
+                <CodeColumn lang="java" code={`public int highestSalary(TreeNode root) {
     if (root == null) return Integer.MIN_VALUE;
     int leftMax = highestSalary(root.left);
     int rightMax = highestSalary(root.right);
     return Math.max(root.val, Math.max(leftMax, rightMax));
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def highest_salary(root):
+}`} />
+                <CodeColumn lang="py" code={`def highest_salary(root):
     if not root:
         return float('-inf')
     left_max = highest_salary(root.left)
     right_max = highest_salary(root.right)
-    return max(root.val, left_max, right_max)`}</code>
-                  </pre>
-                </div>
+    return max(root.val, left_max, right_max)`} />
               </div>
                 
               </div>
@@ -2744,10 +2317,7 @@ def total_salary(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — track maximum across BFS
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int highestSalary(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int highestSalary(TreeNode root) {
     if (root == null) return Integer.MIN_VALUE;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2759,13 +2329,8 @@ def total_salary(root):
         if (node.right != null) q.add(node.right);
     }
     return best;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def highest_salary(root):
     if not root:
@@ -2776,10 +2341,7 @@ def highest_salary(root):
         best = max(best, node.val)
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return best`}</code>
-                      </pre>
-                    
-              </div>
+    return best`} />
                 </div>
               </div>
             </section>
@@ -2803,6 +2365,7 @@ def highest_salary(root):
                 title="Employee ID Verification"
                 approaches={searchValueApproaches}
                 defaultInput={[10, 5, 15, 2, 7]}
+                targetFields={[{ label: "target", defaultValue: 7 }]}
               />
                             <div className="approach-block" id="q23-rec" style={{ marginTop: 18 }}>
                 <div className="code-label" style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}>
@@ -2812,27 +2375,17 @@ def highest_salary(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public boolean hasEmployeeId(TreeNode root, int target) {
+                <CodeColumn lang="java" code={`public boolean hasEmployeeId(TreeNode root, int target) {
     if (root == null) return false;
     if (root.val == target) return true;
     return hasEmployeeId(root.left, target) || hasEmployeeId(root.right, target);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def has_employee_id(root, target):
+}`} />
+                <CodeColumn lang="py" code={`def has_employee_id(root, target):
     if not root:
         return False
     if root.val == target:
         return True
-    return has_employee_id(root.left, target) or has_employee_id(root.right, target)`}</code>
-                  </pre>
-                </div>
+    return has_employee_id(root.left, target) or has_employee_id(root.right, target)`} />
               </div>
                 
               </div>
@@ -2845,10 +2398,7 @@ def highest_salary(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — scan nodes with BFS
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public boolean hasEmployeeId(TreeNode root, int target) {
+                    <CodeColumn lang="java" code={`public boolean hasEmployeeId(TreeNode root, int target) {
     if (root == null) return false;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -2859,13 +2409,8 @@ def highest_salary(root):
         if (node.right != null) q.add(node.right);
     }
     return false;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def has_employee_id(root, target):
     if not root:
@@ -2877,10 +2422,7 @@ def has_employee_id(root, target):
             return True
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return False`}</code>
-                      </pre>
-                    
-              </div>
+    return False`} />
                 </div>
               </div>
             </section>
@@ -2912,10 +2454,7 @@ def has_employee_id(root, target):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int countLeftDepartment(TreeNode root) {
+                <CodeColumn lang="java" code={`public int countLeftDepartment(TreeNode root) {
     if (root == null) return 0;
     return countNodes(root.left);
 }
@@ -2923,13 +2462,8 @@ def has_employee_id(root, target):
 private int countNodes(TreeNode node) {
     if (node == null) return 0;
     return 1 + countNodes(node.left) + countNodes(node.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def count_left_department(root):
+}`} />
+                <CodeColumn lang="py" code={`def count_left_department(root):
     if not root:
         return 0
     return count_nodes(root.left)
@@ -2937,9 +2471,7 @@ private int countNodes(TreeNode node) {
 def count_nodes(node):
     if not node:
         return 0
-    return 1 + count_nodes(node.left) + count_nodes(node.right)`}</code>
-                  </pre>
-                </div>
+    return 1 + count_nodes(node.left) + count_nodes(node.right)`} />
               </div>
                 
               </div>
@@ -2952,10 +2484,7 @@ def count_nodes(node):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — BFS starting from root.left
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int countLeftDepartment(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int countLeftDepartment(TreeNode root) {
     if (root == null || root.left == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root.left);
@@ -2967,13 +2496,8 @@ def count_nodes(node):
         if (node.right != null) q.add(node.right);
     }
     return count;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def count_left_department(root):
     if not root or not root.left:
@@ -2984,10 +2508,7 @@ def count_left_department(root):
         count += 1
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return count`}</code>
-                      </pre>
-                    
-              </div>
+    return count`} />
                 </div>
               </div>
             </section>
@@ -3019,10 +2540,7 @@ def count_left_department(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public int countRightDepartment(TreeNode root) {
+                <CodeColumn lang="java" code={`public int countRightDepartment(TreeNode root) {
     if (root == null) return 0;
     return countNodes(root.right);
 }
@@ -3030,13 +2548,8 @@ def count_left_department(root):
 private int countNodes(TreeNode node) {
     if (node == null) return 0;
     return 1 + countNodes(node.left) + countNodes(node.right);
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def count_right_department(root):
+}`} />
+                <CodeColumn lang="py" code={`def count_right_department(root):
     if not root:
         return 0
     return count_nodes(root.right)
@@ -3044,9 +2557,7 @@ private int countNodes(TreeNode node) {
 def count_nodes(node):
     if not node:
         return 0
-    return 1 + count_nodes(node.left) + count_nodes(node.right)`}</code>
-                  </pre>
-                </div>
+    return 1 + count_nodes(node.left) + count_nodes(node.right)`} />
               </div>
                 
               </div>
@@ -3059,10 +2570,7 @@ def count_nodes(node):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — BFS starting from root.right
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public int countRightDepartment(TreeNode root) {
+                    <CodeColumn lang="java" code={`public int countRightDepartment(TreeNode root) {
     if (root == null || root.right == null) return 0;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root.right);
@@ -3074,13 +2582,8 @@ def count_nodes(node):
         if (node.right != null) q.add(node.right);
     }
     return count;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def count_right_department(root):
     if not root or not root.right:
@@ -3091,10 +2594,7 @@ def count_right_department(root):
         count += 1
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return count`}</code>
-                      </pre>
-                    
-              </div>
+    return count`} />
                 </div>
               </div>
             </section>
@@ -3126,30 +2626,20 @@ def count_right_department(root):
                     Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack
                   </div>
 <div className="lang-wrapper code-split">
-                <div className="code-col col-java">
-                  <div className="code-label java">Java</div>
-                  <pre className="code-panel">
-                    <code>{`public TreeNode mirrorTree(TreeNode root) {
+                <CodeColumn lang="java" code={`public TreeNode mirrorTree(TreeNode root) {
     if (root == null) return null;
     // Swap left and right subtrees, then mirror each side
     TreeNode temp = root.left;
     root.left = mirrorTree(root.right);
     root.right = mirrorTree(temp);
     return root;
-}`}</code>
-                  </pre>
-                </div>
-                <div className="code-col col-py">
-                  <div className="code-label py">Python</div>
-                  <pre className="code-panel">
-                    <code>{`def mirror_tree(root):
+}`} />
+                <CodeColumn lang="py" code={`def mirror_tree(root):
     if not root:
         return None
     # Swap left and right subtrees, then mirror each side
     root.left, root.right = mirror_tree(root.right), mirror_tree(root.left)
-    return root`}</code>
-                  </pre>
-                </div>
+    return root`} />
               </div>
                 
               </div>
@@ -3162,10 +2652,7 @@ def count_right_department(root):
                     Time: <b>O(n)</b> · Space: <b>O(n)</b> queue — swap children level by level
                   </div>
                   <div className="lang-wrapper code-split">
-                    <div className="code-col col-java">
-                      <div className="code-label java">Java</div>
-                      <pre className="code-panel">
-                        <code>{`public TreeNode mirrorTree(TreeNode root) {
+                    <CodeColumn lang="java" code={`public TreeNode mirrorTree(TreeNode root) {
     if (root == null) return null;
     Queue<TreeNode> q = new LinkedList<>();
     q.add(root);
@@ -3178,13 +2665,8 @@ def count_right_department(root):
         if (node.right != null) q.add(node.right);
     }
     return root;
-}`}</code>
-                      </pre>
-                    </div>
-                    <div className="code-col col-py">
-                      <div className="code-label py">Python</div>
-                      <pre className="code-panel">
-                        <code>{`from collections import deque
+}`} />
+                    <CodeColumn lang="py" code={`from collections import deque
 
 def mirror_tree(root):
     if not root:
@@ -3195,10 +2677,7 @@ def mirror_tree(root):
         node.left, node.right = node.right, node.left
         if node.left: q.append(node.left)
         if node.right: q.append(node.right)
-    return root`}</code>
-                      </pre>
-                    
-              </div>
+    return root`} />
                 </div>
               </div>
             </section>

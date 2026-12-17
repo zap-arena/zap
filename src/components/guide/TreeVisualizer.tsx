@@ -130,12 +130,13 @@ function formatInput(values: TreeInput): string {
 }
 
 function parseInput(text: string): TreeInput {
-  return text
+  const cleaned = text.trim().replace(/^\[/, "").replace(/\]$/, "");
+  return cleaned
     .split(",")
     .map((token) => token.trim())
     .filter((token) => token.length > 0)
     .map((token) => {
-      if (/^(null|n|x|-)$/i.test(token)) return null;
+      if (/^(null|none|n|x|-)$/i.test(token)) return null;
       const num = Number(token);
       return Number.isNaN(num) ? null : num;
     });
@@ -163,6 +164,7 @@ export default function TreeVisualizer({
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showLog, setShowLog] = useState(false);
+  const [wrapCode, setWrapCode] = useState(true);
 
   const activeRunner = approaches[selectedApproach];
 
@@ -200,10 +202,13 @@ export default function TreeVisualizer({
 
   const handleApply = () => {
     const parsed = parseInput(inputText);
-    setParsedInput(parsed.length > 0 ? parsed : defaultInput);
+    const nextInput = parsed.length > 0 ? parsed : defaultInput;
+    setParsedInput(nextInput);
+    setInputText(formatInput(nextInput));
     setTargets(
       targetFields.map((field, idx) => {
-        const value = Number(targetTexts[idx]);
+        const raw = targetTexts[idx]?.trim() ?? "";
+        const value = raw === "" ? Number.NaN : Number(raw);
         return Number.isNaN(value) ? field.defaultValue : value;
       }),
     );
@@ -815,23 +820,58 @@ export default function TreeVisualizer({
                     fontWeight: 600,
                     display: "flex",
                     justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 8,
+                    flexWrap: "wrap",
                   }}
                 >
                   <span>algorithm.js</span>
-                  {currentStep.tag && (
-                    <span
-                      style={{ color: TAG_STYLE[currentStep.tag.tone].text }}
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    {currentStep.tag && (
+                      <span
+                        style={{ color: TAG_STYLE[currentStep.tag.tone].text }}
+                      >
+                        {currentStep.tag.label}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setWrapCode((w) => !w)}
+                      aria-pressed={wrapCode}
+                      title={
+                        wrapCode
+                          ? "Disable text wrapping"
+                          : "Wrap long code lines"
+                      }
+                      style={{
+                        border: "1px solid #30363d",
+                        background: wrapCode ? "#1f3a6e" : "transparent",
+                        color: wrapCode ? "#58a6ff" : "#8b949e",
+                        borderRadius: 999,
+                        padding: "3px 9px",
+                        fontSize: 10.5,
+                        fontWeight: 600,
+                        cursor: "pointer",
+                        fontFamily: "inherit",
+                        lineHeight: 1.2,
+                      }}
                     >
-                      {currentStep.tag.label}
-                    </span>
-                  )}
+                      {wrapCode ? "Wrap: On" : "Wrap: Off"}
+                    </button>
+                  </span>
                 </div>
                 <div
                   style={{
                     fontFamily: "'JetBrains Mono', 'Courier New', monospace",
                     fontSize: 12.5,
                     lineHeight: 1.9,
-                    overflowX: "auto",
+                    overflowX: wrapCode ? "hidden" : "auto",
                   }}
                 >
                   {activeRunner.code.map((line, idx) => {
@@ -842,7 +882,9 @@ export default function TreeVisualizer({
                         key={lineNo}
                         style={{
                           padding: "1px 16px",
-                          whiteSpace: "pre",
+                          whiteSpace: wrapCode ? "pre-wrap" : "pre",
+                          overflowWrap: wrapCode ? "anywhere" : "normal",
+                          wordBreak: wrapCode ? "break-word" : "normal",
                           color: active ? "#e6edf3" : "#8b949e",
                           background: active ? "#15294d" : "transparent",
                           borderLeft: active
