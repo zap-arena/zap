@@ -191,12 +191,12 @@ export default function TreeDsaGuidePage() {
                   href="/curriculum/dsa/trees-medium"
                   style={{ color: "hsl(var(--primary))", fontWeight: 700 }}
                 >
-                  Trees Medium Problem Set
+                  Trees - Medium Level Problem Set
                 </a>{" "}
-                — All Nodes Distance K in Binary Tree, Sum of Root To Leaf Binary
-                Numbers, House Robber III, Balanced Binary Tree and Longest
-                ZigZag Path in a Binary Tree, with step-by-step visualisers and
-                Java/Python solutions.
+                — Sum of Root To Leaf Binary Numbers, Balanced Binary Tree,
+                House Robber III, All Nodes Distance K in Binary Tree and
+                Longest ZigZag Path in a Binary Tree, with step-by-step
+                visualisers and Java/Python solutions.
               </p>
               <div className="legend">
                 <span className="legend-item">

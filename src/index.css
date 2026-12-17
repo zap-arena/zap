@@ -1103,6 +1103,38 @@ a {
   white-space: pre-wrap;
 }
 
+.concept-callout {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-left: 3px solid hsl(var(--primary));
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 18px 0 22px;
+  font-size: 14px;
+  color: hsl(var(--foreground));
+}
+
+.concept-callout strong {
+  color: hsl(var(--primary));
+  font-weight: 700;
+}
+
+.concept-callout ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 7px;
+}
+
+.concept-callout li {
+  line-height: 1.6;
+  color: hsl(var(--muted-foreground));
+}
+
+.concept-callout b {
+  color: hsl(var(--foreground));
+}
+
 /* approach tabs */
 .approach-tabs {
   display: flex;
