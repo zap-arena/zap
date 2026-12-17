@@ -27,6 +27,7 @@ import SlidingWindowDsaGuidePage from "./pages/guide/SlidingWindowDsaGuidePage";
 import SqlGuidePage from "./pages/guide/SqlGuidePage";
 import StackDsaGuidePage from "./pages/guide/StackDsaGuidePage";
 import TreeDsaGuidePage from "./pages/guide/TreeDsaGuidePage";
+import TreeMediumDsaGuidePage from "./pages/guide/TreeMediumDsaGuidePage";
 import TwoPointerDsaGuidePage from "./pages/guide/TwoPointerDsaGuidePage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -173,6 +174,14 @@ export default function App() {
             element={
               <RequireAuth>
                 <TreeDsaGuidePage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/curriculum/dsa/trees-medium"
+            element={
+              <RequireAuth>
+                <TreeMediumDsaGuidePage />
               </RequireAuth>
             }
           />
