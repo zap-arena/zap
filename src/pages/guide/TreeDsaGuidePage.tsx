@@ -191,7 +191,7 @@ export default function TreeDsaGuidePage() {
                   href="/curriculum/dsa/trees-medium"
                   style={{ color: "hsl(var(--primary))", fontWeight: 700 }}
                 >
-                  Trees - Medium Level Problem Set
+                  Trees - Medium Level Course Index
                 </a>{" "}
                 — Sum of Root To Leaf Binary Numbers, Balanced Binary Tree,
                 House Robber III, All Nodes Distance K in Binary Tree and

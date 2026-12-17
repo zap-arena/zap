@@ -19,6 +19,12 @@ export default function TreeMediumDsaGuidePage() {
 
       <div className="layout">
         <nav className="sidebar" aria-label="Question navigation">
+          <a
+            className="side-link side-link-overview"
+            href="/curriculum/dsa/trees-medium"
+          >
+            ← Course index
+          </a>
           <div className="sidebar-title">Trees - Medium Level</div>
           <div className="side-group">
             <div className="side-group-label">LeetCode Problem Set</div>
@@ -43,6 +49,9 @@ export default function TreeMediumDsaGuidePage() {
         <div className="main">
           <div className="topbar">
             <div className="brand">
+              <a className="guide-crumb" href="/curriculum/dsa/trees-medium">
+                ← Course index
+              </a>
               <span className="mark">Trees - Medium Level</span>
               <span className="sub">LeetCode practice · Java &amp; Python</span>
             </div>
@@ -82,63 +91,6 @@ export default function TreeMediumDsaGuidePage() {
           </div>
 
           <div className="content">
-            <div className="intro">
-              <h1>Trees - Medium Level</h1>
-              <p>
-                Five tree problems arranged from easy to medium. Start with
-                binary path prefixes and height checks, then move on to tree DP,
-                parent maps with multi-direction BFS, and directional state for
-                zigzag paths. Each problem is fully visualised step by step,
-                with Java and Python solutions for both approaches.
-              </p>
-              <p>
-                Each visualiser takes a level-order list where <code>null</code>{" "}
-                marks a missing child — the same format LeetCode uses — so you
-                can paste your own tree and watch the strategies diverge.
-              </p>
-              <div className="concept-callout">
-                <strong>Medium-level toolkit</strong>
-                <ul>
-                  <li>
-                    <b>Choose the traversal shape:</b> use recursion when the
-                    answer comes back up from children, and an explicit
-                    stack/queue when you need to control the order yourself.
-                  </li>
-                  <li>
-                    <b>Pass state down:</b> carry the current prefix, direction,
-                    remaining distance, or visited set as parameters instead of
-                    recomputing it.
-                  </li>
-                  <li>
-                    <b>Return aggregates up:</b> subtree height, the best
-                    rob/skip pair, or a boolean balance flag lets the parent
-                    reuse work already done.
-                  </li>
-                  <li>
-                    <b>State the invariant:</b> a parent pointer, a height
-                    difference of at most 1, or an alternating edge direction is
-                    what turns a plain traversal into the correct solution.
-                  </li>
-                </ul>
-              </div>
-              <div className="legend">
-                <span className="legend-item">
-                  <span
-                    className="legend-swatch"
-                    style={{ background: "hsl(var(--primary))" }}
-                  ></span>
-                  Approach 1 — recursive (call stack carries state)
-                </span>
-                <span className="legend-item">
-                  <span
-                    className="legend-swatch"
-                    style={{ background: "hsl(var(--primary))" }}
-                  ></span>
-                  Approach 2 — iterative (explicit stack or queue)
-                </span>
-              </div>
-            </div>
-
             {/* ---------------------------------------------- Q1: Sum of Root To Leaf Binary Numbers */}
             <section className="question" id="q1">
               <div className="q-head">
@@ -878,10 +830,35 @@ class Solution:
                 <span className="level-badge medium">Medium</span>
               </div>
               <p className="prompt">
-                <b>Longest ZigZag Path in a Binary Tree.</b> A zigzag path
-                starts at any node, takes one edge left or right, and then
-                alternates direction on every following edge. Return the number
-                of edges in the longest such path contained in the tree.
+                <b>Longest ZigZag Path in a Binary Tree.</b> You are given the
+                root of a binary tree.
+              </p>
+              <p className="prompt">
+                A ZigZag path for a binary tree is defined as follow:
+              </p>
+              <ol className="prompt-list">
+                <li>
+                  Choose any node in the binary tree and a direction (right or
+                  left).
+                </li>
+                <li>
+                  If the current direction is right, move to the right child of
+                  the current node; otherwise, move to the left child.
+                </li>
+                <li>
+                  Change the direction from right to left or from left to right.
+                </li>
+                <li>
+                  Repeat the second and third steps until you can&apos;t move in
+                  the tree.
+                </li>
+              </ol>
+              <p className="prompt">
+                Zigzag length is defined as the number of nodes visited - 1. (A
+                single node has a length of 0).
+              </p>
+              <p className="prompt">
+                Return the longest ZigZag path contained in that tree.
               </p>
               <p className="prompt">
                 <b>Core logic:</b> track the direction of the edge just used and

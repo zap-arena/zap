@@ -338,7 +338,7 @@ export default function CurriculumDSAPage() {
                   </ul>
                 </div>
                 <a href="/curriculum/dsa/trees-medium" className="btn-open">
-                  <span>Explore Trees - Medium Level</span>
+                  <span>View Trees - Medium Level</span>
                   <span>→</span>
                 </a>
               </div>
