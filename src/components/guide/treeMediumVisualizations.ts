@@ -881,6 +881,637 @@ export const houseRobberApproaches: Approaches = {
 };
 
 /* ------------------------------------------------------------------ */
+/* LeetCode 687 · Longest Univalue Path                                */
+/* ------------------------------------------------------------------ */
+
+function univaluePathNodes(
+  center: TreeModelNode,
+  leftArm: number,
+  rightArm: number,
+): TreeModelNode[] {
+  const path: TreeModelNode[] = [center];
+  let cursor = center;
+  for (let i = 0; i < leftArm && cursor.left; i++) {
+    cursor = cursor.left;
+    path.push(cursor);
+  }
+  cursor = center;
+  for (let i = 0; i < rightArm && cursor.right; i++) {
+    cursor = cursor.right;
+    path.push(cursor);
+  }
+  return path;
+}
+
+export const longestUnivaluePathApproaches: Approaches = {
+  brute: {
+    label: "Recursive Postorder DFS · O(n)",
+    complexity:
+      "Time: O(n) · Space: O(h) — each node returns one same-value arm, and the best path through a node joins its left and right arms",
+    explanation: [
+      "dfs(node) returns the length, in edges, of the longest same-value arm that starts at this node and goes straight down.",
+      "A child only contributes to that arm when its value equals the current node's value; otherwise its arm is cut to 0.",
+      "The answer through this node is leftArm + rightArm — a path that bends once at this node.",
+      "The parent may only continue one arm, so the function returns max(leftArm, rightArm), not the bent path.",
+    ],
+    code: [
+      "let best = 0;",
+      "function dfs(node) {",
+      "  if (!node) return 0;",
+      "  const left = dfs(node.left);",
+      "  const right = dfs(node.right);",
+      "  const leftArm =",
+      "    node.left && node.left.value === node.value ? left + 1 : 0;",
+      "  const rightArm =",
+      "    node.right && node.right.value === node.value ? right + 1 : 0;",
+      "  best = Math.max(best, leftArm + rightArm);",
+      "  return Math.max(leftArm, rightArm);",
+      "}",
+      "dfs(root);",
+      "return best;",
+    ],
+    run: (values): TreeStep[] => {
+      const { root, nodes } = buildTree(values);
+      if (!root) {
+        return emptyTreeStep(
+          "Empty tree: longest univalue path = 0",
+          "Longest = 0",
+          {
+            label: "Done",
+            tone: "success",
+          },
+        );
+      }
+
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      let best = 0;
+      let bestCenter: TreeModelNode = root;
+      let bestLeft = 0;
+      let bestRight = 0;
+
+      const dfs = (node: TreeModelNode | null): number => {
+        if (!node) return 0;
+
+        states.set(node.id, "active");
+        notes.set(node.id, "solve children");
+        steps.push({
+          description: `Enter ${node.value}: solve both children first, then decide which same-value arm can continue upward.`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { node: node.value },
+          headline: `visit ${node.value}`,
+          tag: { label: "Postorder", tone: "info" },
+          codeLine: 2,
+        });
+
+        const left = dfs(node.left);
+        const right = dfs(node.right);
+        const leftArm =
+          node.left && node.left.value === node.value ? left + 1 : 0;
+        const rightArm =
+          node.right && node.right.value === node.value ? right + 1 : 0;
+        const throughNode = leftArm + rightArm;
+
+        if (throughNode > best) {
+          best = throughNode;
+          bestCenter = node;
+          bestLeft = leftArm;
+          bestRight = rightArm;
+        }
+
+        states.set(node.id, "visited");
+        notes.set(node.id, `arm ${Math.max(leftArm, rightArm)}`);
+        steps.push({
+          description: `At ${node.value}: left arm ${leftArm}, right arm ${rightArm}. A path bending here has length ${throughNode}; return the longer single arm (${Math.max(leftArm, rightArm)}) to the parent.`,
+          nodes: snapshot(nodes, states, notes),
+          variables: {
+            node: node.value,
+            leftArm,
+            rightArm,
+            throughNode,
+            best,
+          },
+          headline: `bend ${throughNode} · best ${best}`,
+          tag: { label: "Combine arms", tone: "info" },
+          codeLine: 10,
+        });
+        return Math.max(leftArm, rightArm);
+      };
+
+      dfs(root);
+
+      const path = univaluePathNodes(bestCenter, bestLeft, bestRight);
+      const pathIds = new Set(path.map((node) => node.id));
+      const finalStates: StateMap = new Map();
+      for (const node of nodes) {
+        finalStates.set(node.id, pathIds.has(node.id) ? "result" : "visited");
+      }
+      steps.push({
+        description:
+          best > 0
+            ? `Longest univalue path is ${path.map((node) => node.value).join(" → ")} with ${best} edge${best === 1 ? "" : "s"}.`
+            : `No two adjacent nodes share a value, so the longest path is a single node with length 0.`,
+        nodes: snapshot(nodes, finalStates, notes),
+        output: path.map((node) => node.value),
+        outputLabel: "best path",
+        variables: { best, edges: best },
+        headline: `Longest = ${best}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+        codeLine: 13,
+      });
+      return steps;
+    },
+  },
+  optimal: {
+    label: "Iterative Postorder · O(n)",
+    complexity:
+      "Time: O(n) · Space: O(n) — build a postorder list with a stack, then store one arm length per node bottom-up",
+    explanation: [
+      "Collect every node in postorder with an explicit stack, then walk the list in reverse.",
+      "Children are processed before their parent, so the arm length of each child is already in a map.",
+      "For each node, extend a child's arm only when the child's value matches the node's value.",
+      "Record the best leftArm + rightArm and store max(leftArm, rightArm) as this node's arm for its parent.",
+    ],
+    code: [
+      "function longestUnivaluePath(root) {",
+      "  if (!root) return 0;",
+      "  const order = [], stack = [root];",
+      "  while (stack.length) {",
+      "    const node = stack.pop();",
+      "    order.push(node);",
+      "    if (node.left) stack.push(node.left);",
+      "    if (node.right) stack.push(node.right);",
+      "  }",
+      "  const arm = new Map();",
+      "  let best = 0;",
+      "  for (let i = order.length - 1; i >= 0; i--) {",
+      "    const node = order[i];",
+      "    const left =",
+      "      node.left && node.left.value === node.value",
+      "        ? (arm.get(node.left) ?? 0) + 1 : 0;",
+      "    const right =",
+      "      node.right && node.right.value === node.value",
+      "        ? (arm.get(node.right) ?? 0) + 1 : 0;",
+      "    best = Math.max(best, left + right);",
+      "    arm.set(node, Math.max(left, right));",
+      "  }",
+      "  return best;",
+      "}",
+    ],
+    run: (values): TreeStep[] => {
+      const { root, nodes } = buildTree(values);
+      if (!root) {
+        return emptyTreeStep(
+          "Empty tree: longest univalue path = 0",
+          "Longest = 0",
+          {
+            label: "Done",
+            tone: "success",
+          },
+        );
+      }
+
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      const nodeById = new Map(nodes.map((node) => [node.id, node]));
+      const order: TreeModelNode[] = [];
+      const stack: TreeModelNode[] = [root];
+
+      while (stack.length > 0) {
+        const node = stack.pop() as TreeModelNode;
+        order.push(node);
+        states.set(node.id, "active");
+        steps.push({
+          description: `Collect ${node.value} for the postorder list; its children are pushed next.`,
+          nodes: snapshot(nodes, states, notes),
+          structure: {
+            label: "collected order (reversed next)",
+            entries: order.map((entry) => entry.value),
+          },
+          variables: { node: node.value, collected: order.length },
+          headline: `collected ${order.length} / ${nodes.length}`,
+          tag: { label: "Build order", tone: "info" },
+          codeLine: 6,
+        });
+        states.set(node.id, "visited");
+        if (node.left) stack.push(node.left);
+        if (node.right) stack.push(node.right);
+      }
+
+      const arms = new Map<number, number>();
+      let best = 0;
+      let bestCenter: TreeModelNode = root;
+      let bestLeft = 0;
+      let bestRight = 0;
+
+      for (let i = order.length - 1; i >= 0; i--) {
+        const node = order[i];
+        const leftArm =
+          node.left && node.left.value === node.value
+            ? (arms.get(node.left.id) ?? 0) + 1
+            : 0;
+        const rightArm =
+          node.right && node.right.value === node.value
+            ? (arms.get(node.right.id) ?? 0) + 1
+            : 0;
+        const throughNode = leftArm + rightArm;
+
+        if (throughNode > best) {
+          best = throughNode;
+          bestCenter = node;
+          bestLeft = leftArm;
+          bestRight = rightArm;
+        }
+
+        arms.set(node.id, Math.max(leftArm, rightArm));
+        states.set(node.id, "active");
+        notes.set(node.id, `arm ${Math.max(leftArm, rightArm)}`);
+        steps.push({
+          description: `Process ${node.value} after its children: left arm ${leftArm}, right arm ${rightArm}. Path bending here has length ${throughNode}; store arm ${Math.max(leftArm, rightArm)} for the parent.`,
+          nodes: snapshot(nodes, states, notes),
+          structure: {
+            label: "arm map",
+            entries: Array.from(arms.entries()).map(([id, arm]) => {
+              const entry = nodeById.get(id);
+              return `${entry?.value ?? id}:${arm}`;
+            }),
+          },
+          variables: {
+            node: node.value,
+            leftArm,
+            rightArm,
+            throughNode,
+            best,
+          },
+          headline: `bend ${throughNode} · best ${best}`,
+          tag: { label: "Combine arms", tone: "info" },
+          codeLine: 20,
+        });
+        states.set(node.id, "visited");
+      }
+
+      const path = univaluePathNodes(bestCenter, bestLeft, bestRight);
+      const pathIds = new Set(path.map((node) => node.id));
+      const finalStates: StateMap = new Map();
+      for (const node of nodes) {
+        finalStates.set(node.id, pathIds.has(node.id) ? "result" : "visited");
+      }
+      steps.push({
+        description:
+          best > 0
+            ? `Bottom-up pass finished: longest univalue path is ${path.map((node) => node.value).join(" → ")} with ${best} edge${best === 1 ? "" : "s"}.`
+            : `No two adjacent nodes share a value, so the longest path is a single node with length 0.`,
+        nodes: snapshot(nodes, finalStates, notes),
+        output: path.map((node) => node.value),
+        outputLabel: "best path",
+        variables: { best, edges: best },
+        headline: `Longest = ${best}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+        codeLine: 22,
+      });
+      return steps;
+    },
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* LeetCode 437 · Path Sum III                                         */
+/* ------------------------------------------------------------------ */
+
+export const pathSumIIIAproaches: Approaches = {
+  brute: {
+    label: "Recursive Prefix-Sum DFS · O(n)",
+    complexity:
+      "Time: O(n) · Space: O(n) — one prefix-sum lookup per node counts every downward path ending there without re-walking the branch",
+    explanation: [
+      "A downward path ending at the current node has sum target exactly when an ancestor prefix equals runningSum - target.",
+      "Keep a map of how many times each prefix sum has appeared on the current root-to-node path, seeded with 0 → 1 for paths that start at the root.",
+      "Add the current running sum before descending, then remove it when backtracking so sibling subtrees cannot see it.",
+      "Each node contributes the number of matching prefixes, so the total is the number of valid paths.",
+    ],
+    code: [
+      "let count = 0;",
+      "const prefix = new Map([[0, 1]]);",
+      "function dfs(node, running) {",
+      "  if (!node) return;",
+      "  running += node.value;",
+      "  count += prefix.get(running - target) ?? 0;",
+      "  prefix.set(running, (prefix.get(running) ?? 0) + 1);",
+      "  dfs(node.left, running);",
+      "  dfs(node.right, running);",
+      "  prefix.set(running, prefix.get(running) - 1);",
+      "}",
+      "dfs(root, 0);",
+      "return count;",
+    ],
+    run: (values, targetA): TreeStep[] => {
+      const { root, nodes } = buildTree(values);
+      const target = targetA ?? 8;
+      if (!root) {
+        return emptyTreeStep(
+          `Empty tree: 0 paths sum to ${target}`,
+          "Paths = 0",
+          {
+            label: "Done",
+            tone: "success",
+          },
+        );
+      }
+
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      const prefix = new Map<number, number>([[0, 1]]);
+      const pathNodes: TreeModelNode[] = [];
+      const matchedIds = new Set<number>();
+      let count = 0;
+
+      const prefixEntries = () =>
+        Array.from(prefix.entries())
+          .filter(([, hits]) => hits > 0)
+          .map(([sum, hits]) => `${sum}×${hits}`);
+
+      const markMatch = (node: TreeModelNode) => {
+        let sum = 0;
+        for (let i = pathNodes.length - 1; i >= 0; i--) {
+          sum += pathNodes[i].value;
+          if (sum === target) {
+            for (let j = i; j < pathNodes.length; j++) {
+              matchedIds.add(pathNodes[j].id);
+            }
+          }
+        }
+        return node;
+      };
+
+      const dfs = (node: TreeModelNode | null, running: number): void => {
+        if (!node) return;
+
+        const nextRunning = running + node.value;
+        pathNodes.push(node);
+        const complement = nextRunning - target;
+        const hits = prefix.get(complement) ?? 0;
+        count += hits;
+        if (hits > 0) markMatch(node);
+        prefix.set(nextRunning, (prefix.get(nextRunning) ?? 0) + 1);
+
+        for (const pathNode of pathNodes) {
+          states.set(pathNode.id, "active");
+        }
+        notes.set(node.id, `sum ${nextRunning}`);
+        steps.push({
+          description:
+            hits > 0
+              ? `At ${node.value}: running sum ${nextRunning}; prefix ${complement} appears ${hits} time${hits === 1 ? "" : "s"}, so ${hits} new path${hits === 1 ? "" : "s"} end here. Total = ${count}.`
+              : `At ${node.value}: running sum ${nextRunning}; prefix ${complement} is absent, so no path ends here. Total = ${count}.`,
+          nodes: snapshot(nodes, states, notes),
+          structure: { label: "prefix map", entries: prefixEntries() },
+          variables: {
+            node: node.value,
+            running: nextRunning,
+            need: complement,
+            hits,
+            count,
+          },
+          headline: `running ${nextRunning} · count ${count}`,
+          tag:
+            hits > 0
+              ? {
+                  label: `${hits} path${hits === 1 ? "" : "s"} found`,
+                  tone: "success",
+                }
+              : { label: "No match", tone: "info" },
+          codeLine: 5,
+        });
+
+        dfs(node.left, nextRunning);
+        dfs(node.right, nextRunning);
+
+        prefix.set(nextRunning, (prefix.get(nextRunning) ?? 1) - 1);
+        pathNodes.pop();
+        if (pathNodes.length > 0) {
+          for (const pathNode of pathNodes) {
+            states.set(pathNode.id, "active");
+          }
+        }
+        states.set(node.id, "visited");
+        steps.push({
+          description: `Leave ${node.value}: remove prefix ${nextRunning} so the next sibling branch starts from the correct ancestor path.`,
+          nodes: snapshot(nodes, states, notes),
+          structure: { label: "prefix map", entries: prefixEntries() },
+          variables: { node: node.value, running: nextRunning, count },
+          headline: `backtrack · count ${count}`,
+          tag: { label: "Backtrack", tone: "info" },
+          codeLine: 9,
+        });
+      };
+
+      dfs(root, 0);
+
+      const finalStates: StateMap = new Map();
+      for (const node of nodes) {
+        finalStates.set(
+          node.id,
+          matchedIds.has(node.id) ? "result" : "visited",
+        );
+      }
+      steps.push({
+        description: `Every downward path was counted: ${count} path${count === 1 ? "" : "s"} sum to ${target}.`,
+        nodes: snapshot(nodes, finalStates, notes),
+        output: [count],
+        outputLabel: "paths found",
+        variables: { target, count },
+        headline: `Paths = ${count}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+        codeLine: 12,
+      });
+      return steps;
+    },
+  },
+  optimal: {
+    label: "Iterative Prefix-Sum DFS · O(n)",
+    complexity:
+      "Time: O(n) · Space: O(n) — an explicit enter/exit stack replaces recursion while the prefix map still removes sums on the way out",
+    explanation: [
+      "Each node gets two frames: an enter frame that adds its value and checks the complement, and an exit frame that removes the prefix.",
+      "The stack is pushed in reverse order (exit, right, left) so the traversal matches recursive preorder.",
+      "A path stack mirrors the active frames; it is used only to highlight the current root-to-node branch.",
+      "The prefix map must be decremented on exit, or paths from a finished sibling would be counted again.",
+    ],
+    code: [
+      "function pathSum(root, target) {",
+      "  if (!root) return 0;",
+      "  const prefix = new Map([[0, 1]]);",
+      "  const stack = [{ node: root, running: 0, exit: false }];",
+      "  const path = [];",
+      "  let count = 0;",
+      "  while (stack.length) {",
+      "    const frame = stack.pop();",
+      "    const node = frame.node;",
+      "    if (frame.exit) {",
+      "      prefix.set(frame.running, prefix.get(frame.running) - 1);",
+      "      path.pop();",
+      "      continue;",
+      "    }",
+      "    const running = frame.running + node.value;",
+      "    path.push(node);",
+      "    count += prefix.get(running - target) ?? 0;",
+      "    prefix.set(running, (prefix.get(running) ?? 0) + 1);",
+      "    stack.push({ node, running, exit: true });",
+      "    if (node.right) {",
+      "      stack.push({ node: node.right, running, exit: false });",
+      "    }",
+      "    if (node.left) {",
+      "      stack.push({ node: node.left, running, exit: false });",
+      "    }",
+      "  }",
+      "  return count;",
+      "}",
+    ],
+    run: (values, targetA): TreeStep[] => {
+      const { root, nodes } = buildTree(values);
+      const target = targetA ?? 8;
+      if (!root) {
+        return emptyTreeStep(
+          `Empty tree: 0 paths sum to ${target}`,
+          "Paths = 0",
+          {
+            label: "Done",
+            tone: "success",
+          },
+        );
+      }
+
+      interface Frame {
+        node: TreeModelNode;
+        running: number;
+        exit: boolean;
+      }
+
+      const steps: TreeStep[] = [];
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
+      const prefix = new Map<number, number>([[0, 1]]);
+      const pathNodes: TreeModelNode[] = [];
+      const matchedIds = new Set<number>();
+      const stack: Frame[] = [{ node: root, running: 0, exit: false }];
+      let count = 0;
+
+      const prefixEntries = () =>
+        Array.from(prefix.entries())
+          .filter(([, hits]) => hits > 0)
+          .map(([sum, hits]) => `${sum}×${hits}`);
+
+      const markMatch = () => {
+        let sum = 0;
+        for (let i = pathNodes.length - 1; i >= 0; i--) {
+          sum += pathNodes[i].value;
+          if (sum === target) {
+            for (let j = i; j < pathNodes.length; j++) {
+              matchedIds.add(pathNodes[j].id);
+            }
+          }
+        }
+      };
+
+      while (stack.length > 0) {
+        const frame = stack.pop() as Frame;
+        const node = frame.node;
+
+        if (frame.exit) {
+          prefix.set(frame.running, (prefix.get(frame.running) ?? 1) - 1);
+          pathNodes.pop();
+          for (const pathNode of pathNodes) {
+            states.set(pathNode.id, "active");
+          }
+          states.set(node.id, "visited");
+          steps.push({
+            description: `Leave ${node.value}: remove prefix ${frame.running} so finished branches no longer affect the count.`,
+            nodes: snapshot(nodes, states, notes),
+            structure: { label: "prefix map", entries: prefixEntries() },
+            variables: { node: node.value, running: frame.running, count },
+            headline: `backtrack · count ${count}`,
+            tag: { label: "Backtrack", tone: "info" },
+            codeLine: 11,
+          });
+          continue;
+        }
+
+        const running = frame.running + node.value;
+        pathNodes.push(node);
+        const complement = running - target;
+        const hits = prefix.get(complement) ?? 0;
+        count += hits;
+        if (hits > 0) markMatch();
+        prefix.set(running, (prefix.get(running) ?? 0) + 1);
+
+        for (const pathNode of pathNodes) {
+          states.set(pathNode.id, "active");
+        }
+        notes.set(node.id, `sum ${running}`);
+        steps.push({
+          description:
+            hits > 0
+              ? `Enter ${node.value}: running sum ${running}; prefix ${complement} appears ${hits} time${hits === 1 ? "" : "s"}, so ${hits} new path${hits === 1 ? "" : "s"} end here. Total = ${count}.`
+              : `Enter ${node.value}: running sum ${running}; prefix ${complement} is absent, so no path ends here. Total = ${count}.`,
+          nodes: snapshot(nodes, states, notes),
+          structure: { label: "prefix map", entries: prefixEntries() },
+          variables: {
+            node: node.value,
+            running,
+            need: complement,
+            hits,
+            count,
+          },
+          headline: `running ${running} · count ${count}`,
+          tag:
+            hits > 0
+              ? {
+                  label: `${hits} path${hits === 1 ? "" : "s"} found`,
+                  tone: "success",
+                }
+              : { label: "No match", tone: "info" },
+          codeLine: 17,
+        });
+
+        stack.push({ node, running, exit: true });
+        if (node.right) {
+          stack.push({ node: node.right, running, exit: false });
+        }
+        if (node.left) {
+          stack.push({ node: node.left, running, exit: false });
+        }
+      }
+
+      const finalStates: StateMap = new Map();
+      for (const node of nodes) {
+        finalStates.set(
+          node.id,
+          matchedIds.has(node.id) ? "result" : "visited",
+        );
+      }
+      steps.push({
+        description: `Iterative prefix-sum DFS finished: ${count} downward path${count === 1 ? "" : "s"} sum to ${target}.`,
+        nodes: snapshot(nodes, finalStates, notes),
+        output: [count],
+        outputLabel: "paths found",
+        variables: { target, count },
+        headline: `Paths = ${count}`,
+        tag: { label: "Done", tone: "success" },
+        done: true,
+        codeLine: 28,
+      });
+      return steps;
+    },
+  },
+};
+
+/* ------------------------------------------------------------------ */
 /* LeetCode 110 · Balanced Binary Tree                                 */
 /* ------------------------------------------------------------------ */
 
