@@ -1517,24 +1517,27 @@ export const pathSumIIIAproaches: Approaches = {
 
 export const balancedMediumApproaches: Approaches = {
   brute: {
-    label: "Recursive Brute Force (recompute heights) · O(n\u00b2)",
+    label: "Recursive Bottom-Up Height · O(n)",
     complexity:
-      "Time: O(n\u00b2) · Space: O(h) — every node calls height() on its subtrees, re-walking the same nodes over and over",
+      "Time: O(n) · Space: O(h) — checkHeight returns the subtree height, or -1 as soon as any child is unbalanced",
     explanation: [
-      "height(node) recomputes the height of a subtree from scratch every time it is called.",
-      "For every node, compare height(left) and height(right). A difference greater than 1 means the tree is not balanced.",
-      "Otherwise recurse into both children. The repeated height calls are why this version is O(n\u00b2) in the worst case.",
+      "checkHeight(node) returns the height of a subtree when it is balanced, and -1 when it is not.",
+      "First recurse into the left child. If it returns -1, propagate -1 immediately without visiting the rest.",
+      "Recurse into the right child with the same early exit, then compare the two heights.",
+      "If |left - right| > 1 return -1; otherwise return 1 + max(left, right) to the parent.",
     ],
     code: [
       "function isBalanced(root) {",
-      "  if (!root) return true;",
-      "  const lh = height(root.left), rh = height(root.right);",
-      "  if (Math.abs(lh - rh) > 1) return false;",
-      "  return isBalanced(root.left) && isBalanced(root.right);",
+      "  return checkHeight(root) !== -1;",
       "}",
-      "function height(node) {",
+      "function checkHeight(node) {",
       "  if (!node) return 0;",
-      "  return 1 + Math.max(height(node.left), height(node.right));",
+      "  const left = checkHeight(node.left);",
+      "  if (left === -1) return -1;",
+      "  const right = checkHeight(node.right);",
+      "  if (right === -1) return -1;",
+      "  if (Math.abs(left - right) > 1) return -1;",
+      "  return 1 + Math.max(left, right);",
       "}",
     ],
     run: (values): TreeStep[] => {
@@ -1547,90 +1550,110 @@ export const balancedMediumApproaches: Approaches = {
       }
 
       const steps: TreeStep[] = [];
-      let checked = 0;
+      const states: StateMap = new Map();
+      const notes: NoteMap = new Map();
 
-      const height = (
-        node: TreeModelNode | null,
-        scanned: Set<number>,
-      ): number => {
+      const checkHeight = (node: TreeModelNode | null): number => {
         if (!node) return 0;
-        scanned.add(node.id);
-        return (
-          1 + Math.max(height(node.left, scanned), height(node.right, scanned))
-        );
-      };
 
-      const check = (node: TreeModelNode | null): boolean => {
-        if (!node) return true;
-        const scanned = new Set<number>();
-        const lh = height(node.left, scanned);
-        const rh = height(node.right, scanned);
-        const diff = Math.abs(lh - rh);
-        checked++;
-        const unbalanced = diff > 1;
-        const stepStates: StateMap = new Map();
-        for (const id of scanned) stepStates.set(id, "visited");
-        stepStates.set(node.id, unbalanced ? "rejected" : "active");
-        const stepNotes: NoteMap = new Map([[node.id, `L${lh} R${rh}`]]);
+        states.set(node.id, "active");
+        notes.set(node.id, "check");
         steps.push({
-          description: `Check ${node.value}: height(left) = ${lh}, height(right) = ${rh} \u2192 difference ${diff}. height() re-walked ${scanned.size} node${scanned.size === 1 ? "" : "s"}.`,
-          nodes: snapshot(nodes, stepStates, stepNotes),
-          variables: { node: node.value, left: lh, right: rh, diff },
-          headline: `|${lh} - ${rh}| = ${diff}`,
-          tag: unbalanced
-            ? { label: "Unbalanced", tone: "danger" }
-            : { label: "Balanced here", tone: "info" },
-          done: unbalanced,
-          codeLine: unbalanced ? 4 : 3,
+          description: `Check ${node.value}: solve the left subtree first.`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { node: node.value },
+          headline: `check ${node.value}`,
+          tag: { label: "Postorder", tone: "info" },
+          codeLine: 6,
         });
-        if (unbalanced) return false;
-        return check(node.left) && check(node.right);
+
+        const left = checkHeight(node.left);
+        if (left === -1) {
+          states.set(node.id, "rejected");
+          return -1;
+        }
+
+        const right = checkHeight(node.right);
+        if (right === -1) {
+          states.set(node.id, "rejected");
+          return -1;
+        }
+
+        const diff = Math.abs(left - right);
+        if (diff > 1) {
+          states.set(node.id, "rejected");
+          notes.set(node.id, `L${left} R${right}`);
+          steps.push({
+            description: `Unbalanced at ${node.value}: |${left} - ${right}| = ${diff} > 1 → return -1.`,
+            nodes: snapshot(nodes, states, notes),
+            variables: { node: node.value, left, right, diff },
+            headline: "Unbalanced · return -1",
+            tag: { label: "False", tone: "danger" },
+            done: true,
+            codeLine: 10,
+          });
+          return -1;
+        }
+
+        const height = 1 + Math.max(left, right);
+        states.set(node.id, "result");
+        notes.set(node.id, `h=${height}`);
+        steps.push({
+          description: `At ${node.value}: left height ${left}, right height ${right}, difference ${diff} <= 1 → return height ${height}.`,
+          nodes: snapshot(nodes, states, notes),
+          variables: { node: node.value, left, right, diff, height },
+          headline: `h(${node.value}) = ${height}`,
+          tag: { label: "Balanced here", tone: "info" },
+          codeLine: 11,
+        });
+        return height;
       };
 
-      const ok = check(root);
-      if (ok) {
+      if (checkHeight(root) !== -1) {
         const finalStates: StateMap = new Map();
-        for (const n of nodes) finalStates.set(n.id, "result");
+        for (const node of nodes) finalStates.set(node.id, "result");
         steps.push({
-          description: `All ${checked} nodes passed the height check — the tree is height-balanced.`,
-          nodes: snapshot(nodes, finalStates),
-          variables: { balanced: true, nodesChecked: checked },
+          description:
+            "Every node's left and right subtree heights differ by at most 1 — the tree is height-balanced.",
+          nodes: snapshot(nodes, finalStates, notes),
+          variables: { balanced: true },
           headline: "Balanced",
           tag: { label: "True", tone: "success" },
           done: true,
-          codeLine: 5,
+          codeLine: 2,
         });
       }
       return steps;
     },
   },
   optimal: {
-    label: "Iterative Bottom-Up · O(n)",
+    label: "Iterative Stack + Height Map · O(n)",
     complexity:
-      "Time: O(n) · Space: O(n) — build a postorder sequence, then compute every height from its children without recursion",
+      "Time: O(n) · Space: O(n) — peek the top of a stack, descend until both children have heights, then store this node's height",
     explanation: [
-      "Process nodes in postorder so both children are solved before their parent.",
-      "For each node, height = 1 + max(height[left], height[right]).",
-      "Before storing that height, check |height[left] - height[right]| <= 1. If not, return false immediately.",
-      "An explicit stack builds the order, so the algorithm avoids the recursion stack.",
+      "Keep a stack whose top is the node currently being processed, plus a map of finished heights.",
+      "If the top node has a left child without a height, push the left child; else if the right child lacks a height, push it.",
+      "Once both children are in the map, pop the node, compare their heights, and return false immediately if they differ by more than 1.",
+      "Otherwise store 1 + max(left, right) for the node and continue until the stack is empty.",
     ],
     code: [
       "function isBalanced(root) {",
       "  if (!root) return true;",
-      "  const order = [], stack = [root];",
-      "  while (stack.length) {",
-      "    const node = stack.pop();",
-      "    order.push(node);",
-      "    if (node.left) stack.push(node.left);",
-      "    if (node.right) stack.push(node.right);",
-      "  }",
       "  const height = new Map();",
-      "  for (let i = order.length - 1; i >= 0; i--) {",
-      "    const node = order[i];",
-      "    const lh = node.left ? height.get(node.left) : 0;",
-      "    const rh = node.right ? height.get(node.right) : 0;",
-      "    if (Math.abs(lh - rh) > 1) return false;",
-      "    height.set(node, 1 + Math.max(lh, rh));",
+      "  const stack = [root];",
+      "  while (stack.length) {",
+      "    const node = stack[stack.length - 1];",
+      "    if (node.left && !height.has(node.left)) {",
+      "      stack.push(node.left);",
+      "    } else if (node.right && !height.has(node.right)) {",
+      "      stack.push(node.right);",
+      "    } else {",
+      "      stack.pop();",
+      "      const lh = height.get(node.left) ?? 0;",
+      "      const rh = height.get(node.right) ?? 0;",
+      "      if (Math.abs(lh - rh) > 1) return false;",
+      "      height.set(node, 1 + Math.max(lh, rh));",
+      "    }",
       "  }",
       "  return true;",
       "}",
@@ -1647,68 +1670,87 @@ export const balancedMediumApproaches: Approaches = {
       const steps: TreeStep[] = [];
       const states: StateMap = new Map();
       const notes: NoteMap = new Map();
-      const nodeById = new Map(nodes.map((n) => [n.id, n]));
-      const order: TreeModelNode[] = [];
+      const nodeById = new Map(nodes.map((node) => [node.id, node]));
+      const heights = new Map<number, number>();
       const stack: TreeModelNode[] = [root];
 
-      while (stack.length > 0) {
-        const node = stack.pop() as TreeModelNode;
-        order.push(node);
-        states.set(node.id, "active");
-        steps.push({
-          description: `Collect ${node.value} for the postorder list; its children are pushed next.`,
-          nodes: snapshot(nodes, states, notes),
-          structure: {
-            label: "collected order (reversed next)",
-            entries: order.map((n) => n.value),
-          },
-          variables: { node: node.value, collected: order.length },
-          headline: `collected ${order.length} / ${nodes.length}`,
-          tag: { label: "Build order", tone: "info" },
-          codeLine: 6,
+      const heightEntries = () =>
+        Array.from(heights.entries()).map(([id, height]) => {
+          const node = nodeById.get(id);
+          return `${node?.value ?? id}:${height}`;
         });
-        states.set(node.id, "visited");
-        if (node.left) stack.push(node.left);
-        if (node.right) stack.push(node.right);
-      }
+      const stackEntries = () => stack.map((node) => node.value);
 
-      const heights = new Map<number, number>();
-      for (let i = order.length - 1; i >= 0; i--) {
-        const node = order[i];
+      while (stack.length > 0) {
+        const node = stack[stack.length - 1];
+        states.set(node.id, "active");
+        notes.set(node.id, "visit");
+
+        if (node.left && !heights.has(node.left.id)) {
+          stack.push(node.left);
+          steps.push({
+            description: `Top is ${node.value}: its left child ${node.left.value} has no height yet → push left.`,
+            nodes: snapshot(nodes, states, notes),
+            structure: { label: "stack (top last)", entries: stackEntries() },
+            variables: { node: node.value, push: node.left.value },
+            headline: `push left ${node.left.value}`,
+            tag: { label: "Descend", tone: "info" },
+            codeLine: 8,
+          });
+          continue;
+        }
+
+        if (node.right && !heights.has(node.right.id)) {
+          stack.push(node.right);
+          steps.push({
+            description: `Top is ${node.value}: its left subtree is solved, but right child ${node.right.value} has no height yet → push right.`,
+            nodes: snapshot(nodes, states, notes),
+            structure: { label: "stack (top last)", entries: stackEntries() },
+            variables: { node: node.value, push: node.right.value },
+            headline: `push right ${node.right.value}`,
+            tag: { label: "Descend", tone: "info" },
+            codeLine: 10,
+          });
+          continue;
+        }
+
+        stack.pop();
         const lh = node.left ? (heights.get(node.left.id) ?? 0) : 0;
         const rh = node.right ? (heights.get(node.right.id) ?? 0) : 0;
         const diff = Math.abs(lh - rh);
-        states.set(node.id, diff > 1 ? "rejected" : "active");
-        notes.set(node.id, `L${lh} R${rh}`);
+        states.set(node.id, diff > 1 ? "rejected" : "result");
+
+        if (diff > 1) {
+          notes.set(node.id, `L${lh} R${rh}`);
+          steps.push({
+            description: `Both children of ${node.value} are solved: left height ${lh}, right height ${rh}, difference ${diff} > 1 → return false.`,
+            nodes: snapshot(nodes, states, notes),
+            structure: { label: "height map", entries: heightEntries() },
+            variables: { node: node.value, left: lh, right: rh, diff },
+            headline: `|${lh} - ${rh}| = ${diff} > 1`,
+            tag: { label: "False", tone: "danger" },
+            done: true,
+            codeLine: 15,
+          });
+          return steps;
+        }
+
+        const height = 1 + Math.max(lh, rh);
+        heights.set(node.id, height);
+        notes.set(node.id, `h=${height}`);
         steps.push({
-          description: `Process ${node.value} after its children: left height ${lh}, right height ${rh}, difference ${diff}.`,
+          description: `Both children of ${node.value} are solved: left height ${lh}, right height ${rh}, difference ${diff} <= 1 → store height ${height}.`,
           nodes: snapshot(nodes, states, notes),
-          structure: {
-            label: "height map",
-            entries: Array.from(heights.entries()).map(([id, h]) => {
-              const node = nodeById.get(id);
-              return `${node?.value ?? id}:${h}`;
-            }),
-          },
-          variables: { node: node.value, left: lh, right: rh, diff },
-          headline:
-            diff > 1
-              ? `|${lh} - ${rh}| = ${diff} > 1`
-              : `h(${node.value}) = ${1 + Math.max(lh, rh)}`,
-          tag:
-            diff > 1
-              ? { label: "Unbalanced", tone: "danger" }
-              : { label: "Height ready", tone: "info" },
-          done: diff > 1,
-          codeLine: diff > 1 ? 15 : 16,
+          structure: { label: "height map", entries: heightEntries() },
+          variables: { node: node.value, left: lh, right: rh, diff, height },
+          headline: `h(${node.value}) = ${height}`,
+          tag: { label: "Height ready", tone: "info" },
+          codeLine: 16,
         });
-        if (diff > 1) return steps;
-        heights.set(node.id, 1 + Math.max(lh, rh));
-        states.set(node.id, "result");
       }
 
       const finalStates: StateMap = new Map();
-      for (const n of nodes) finalStates.set(n.id, "result");
+      for (const node of nodes) finalStates.set(node.id, "result");
       steps.push({
         description:
           "Every node passed the height check — the tree is height-balanced.",
@@ -1717,7 +1759,7 @@ export const balancedMediumApproaches: Approaches = {
         headline: "Balanced",
         tag: { label: "True", tone: "success" },
         done: true,
-        codeLine: 18,
+        codeLine: 19,
       });
       return steps;
     },

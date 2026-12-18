@@ -273,10 +273,11 @@ export default function TreeMediumDsaGuidePage() {
                 height-balanced.
               </p>
               <p className="prompt">
-                <b>Core logic:</b> balance is a local invariant at every node:
-                the left and right subtree heights may differ by at most 1. The
-                recursive version recomputes heights; the iterative version
-                stores them bottom-up in a map.
+                <b>Core logic:</b> return the height of each subtree from a
+                bottom-up check, and return <code>-1</code> as soon as any
+                subtree is unbalanced. The recursive version uses the call
+                stack; the iterative version simulates the same postorder with
+                an explicit stack and a height map.
               </p>
               <div className="example">
                 Input: root = [3,9,20,null,null,15,7] → Output: true
@@ -297,27 +298,29 @@ export default function TreeMediumDsaGuidePage() {
                   className="code-label"
                   style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
                 >
-                  Approach 1 · Recursive Naive Height Check
+                  Approach 1 · Recursive Height Check
                 </div>
                 <div className="complexity">
-                  Time: <b>O(n²)</b> · Space: <b>O(h)</b> recursion stack —{" "}
-                  <code>height()</code> is recomputed from scratch at every node
+                  Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack — each
+                  node returns its height, or <code>-1</code> to signal an
+                  imbalance early
                 </div>
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
                     code={`class Solution {
     public boolean isBalanced(TreeNode root) {
-        if (root == null) return true;
-        int left = height(root.left);
-        int right = height(root.right);
-        if (Math.abs(left - right) > 1) return false;
-        return isBalanced(root.left) && isBalanced(root.right);
+        return checkHeight(root) != -1;
     }
 
-    private int height(TreeNode node) {
+    private int checkHeight(TreeNode node) {
         if (node == null) return 0;
-        return 1 + Math.max(height(node.left), height(node.right));
+        int left = checkHeight(node.left);
+        if (left == -1) return -1;
+        int right = checkHeight(node.right);
+        if (right == -1) return -1;
+        if (Math.abs(left - right) > 1) return -1;
+        return 1 + Math.max(left, right);
     }
 }`}
                   />
@@ -325,18 +328,20 @@ export default function TreeMediumDsaGuidePage() {
                     lang="py"
                     code={`class Solution:
     def isBalanced(self, root):
-        if not root:
-            return True
-        left = self.height(root.left)
-        right = self.height(root.right)
-        if abs(left - right) > 1:
-            return False
-        return self.isBalanced(root.left) and self.isBalanced(root.right)
+        def check(node):
+            if not node:
+                return 0
+            left = check(node.left)
+            if left == -1:
+                return -1
+            right = check(node.right)
+            if right == -1:
+                return -1
+            if abs(left - right) > 1:
+                return -1
+            return 1 + max(left, right)
 
-    def height(self, node):
-        if not node:
-            return 0
-        return 1 + max(self.height(node.left), self.height(node.right))`}
+        return check(root) != -1`}
                   />
                 </div>
               </div>
@@ -350,12 +355,12 @@ export default function TreeMediumDsaGuidePage() {
                   className="code-label"
                   style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
                 >
-                  Approach 2 · Iterative Bottom-Up
+                  Approach 2 · Iterative Stack + Height Map
                 </div>
                 <div className="complexity">
-                  Time: <b>O(n)</b> · Space: <b>O(n)</b> — build a postorder
-                  order, then compute each height from its children with an
-                  explicit stack and a height map
+                  Time: <b>O(n)</b> · Space: <b>O(n)</b> — peek the top of an
+                  explicit stack, descend until both children have heights, then
+                  store the node's own height
                 </div>
                 <div className="lang-wrapper code-split">
                   <CodeColumn
@@ -363,24 +368,22 @@ export default function TreeMediumDsaGuidePage() {
                     code={`class Solution {
     public boolean isBalanced(TreeNode root) {
         if (root == null) return true;
-
-        List<TreeNode> order = new ArrayList<>();
-        Deque<TreeNode> stack = new ArrayDeque<>();
+        Map<TreeNode, Integer> height = new HashMap<>();
+        Stack<TreeNode> stack = new Stack<>();
         stack.push(root);
         while (!stack.isEmpty()) {
-            TreeNode node = stack.pop();
-            order.add(node);
-            if (node.left != null) stack.push(node.left);
-            if (node.right != null) stack.push(node.right);
-        }
-
-        Map<TreeNode, Integer> height = new HashMap<>();
-        for (int i = order.size() - 1; i >= 0; i--) {
-            TreeNode node = order.get(i);
-            int left = node.left == null ? 0 : height.get(node.left);
-            int right = node.right == null ? 0 : height.get(node.right);
-            if (Math.abs(left - right) > 1) return false;
-            height.put(node, 1 + Math.max(left, right));
+            TreeNode node = stack.peek();
+            if (node.left != null && !height.containsKey(node.left)) {
+                stack.push(node.left);
+            } else if (node.right != null && !height.containsKey(node.right)) {
+                stack.push(node.right);
+            } else {
+                stack.pop();
+                int lh = height.getOrDefault(node.left, 0);
+                int rh = height.getOrDefault(node.right, 0);
+                if (Math.abs(lh - rh) > 1) return false;
+                height.put(node, 1 + Math.max(lh, rh));
+            }
         }
         return true;
     }
@@ -392,24 +395,20 @@ export default function TreeMediumDsaGuidePage() {
     def isBalanced(self, root):
         if not root:
             return True
-
-        order = []
-        stack = [root]
+        height, stack = {}, [root]
         while stack:
-            node = stack.pop()
-            order.append(node)
-            if node.left:
+            node = stack[-1]
+            if node.left and node.left not in height:
                 stack.append(node.left)
-            if node.right:
+            elif node.right and node.right not in height:
                 stack.append(node.right)
-
-        height = {}
-        for node in reversed(order):
-            left = height.get(node.left, 0)
-            right = height.get(node.right, 0)
-            if abs(left - right) > 1:
-                return False
-            height[node] = 1 + max(left, right)
+            else:
+                stack.pop()
+                lh = height.get(node.left, 0)
+                rh = height.get(node.right, 0)
+                if abs(lh - rh) > 1:
+                    return False
+                height[node] = 1 + max(lh, rh)
         return True`}
                   />
                 </div>

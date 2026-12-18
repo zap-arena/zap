@@ -23,10 +23,10 @@ const problems: CourseProblem[] = [
     id: "q2",
     title: "Balanced Binary Tree",
     difficulty: "Easy",
-    concepts: ["Height bottom-up", "Balance invariant", "Postorder"],
+    concepts: ["Height bottom-up", "Early -1 exit", "Postorder"],
     summary:
-      "Check that every node's left and right subtree heights differ by at most one — first by recomputing heights, then in a single bottom-up pass.",
-    approaches: ["Recursive Naive Height Check", "Iterative Bottom-Up"],
+      "Check that every node's left and right subtree heights differ by at most one — returning -1 early during recursion, then with an explicit stack and height map.",
+    approaches: ["Recursive Height Check", "Iterative Stack + Height Map"],
   },
   {
     id: "q3",
