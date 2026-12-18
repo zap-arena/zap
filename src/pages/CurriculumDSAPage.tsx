@@ -353,6 +353,45 @@ export default function CurriculumDSAPage() {
               >
                 <div>
                   <div className="card-header">
+                    <div className="module-icon">🔤</div>
+                    <span className="module-badge">10 LeetCode Problems</span>
+                  </div>
+                  <h3 className="module-title">Tries - Basics</h3>
+                  <p className="module-desc">
+                    Build the prefix tree from scratch, then apply it to string
+                    problems: inserts, exact search, prefixes, counting,
+                    deletion, LCP, autocomplete, wildcard dictionaries, and
+                    root replacement.
+                  </p>
+                  <ul className="topic-list">
+                    <li className="topic-tag">Implement Trie</li>
+                    <li className="topic-tag">Search a Word</li>
+                    <li className="topic-tag">Check Prefix Exists</li>
+                    <li className="topic-tag">Count Words with Prefix</li>
+                    <li className="topic-tag">Delete a Word</li>
+                    <li className="topic-tag">Longest Common Prefix</li>
+                    <li className="topic-tag">Print Words with Prefix</li>
+                    <li className="topic-tag">Implement Autocomplete</li>
+                    <li className="topic-tag">Wildcard Word Dictionary</li>
+                    <li className="topic-tag">Replace Words Using Trie</li>
+                  </ul>
+                </div>
+                <a href="/curriculum/dsa/tries" className="btn-open">
+                  <span>View Tries - Basics</span>
+                  <span>→</span>
+                </a>
+              </div>
+
+              <div
+                className="module-card"
+                style={
+                  {
+                    "--card-accent": "hsl(var(--primary))",
+                  } as React.CSSProperties
+                }
+              >
+                <div>
+                  <div className="card-header">
                     <div className="module-icon">🕸️</div>
                     <span className="module-badge">7 Core Topics</span>
                   </div>

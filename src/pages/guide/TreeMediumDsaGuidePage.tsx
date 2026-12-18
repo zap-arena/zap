@@ -4,7 +4,9 @@ import {
   balancedMediumApproaches,
   distanceKApproaches,
   houseRobberApproaches,
+  longestUnivaluePathApproaches,
   longestZigZagApproaches,
+  pathSumIIIAproaches,
   sumRootToLeafApproaches,
 } from "../../components/guide/treeMediumVisualizations";
 import Navbar from "../../components/Navbar";
@@ -38,10 +40,16 @@ export default function TreeMediumDsaGuidePage() {
               03 · House Robber III
             </a>
             <a className="side-link" href="#q4">
-              04 · All Nodes Distance K in Binary Tree
+              04 · Longest Univalue Path
             </a>
             <a className="side-link" href="#q5">
-              05 · Longest ZigZag Path in a Binary Tree
+              05 · Path Sum III
+            </a>
+            <a className="side-link" href="#q6">
+              06 · All Nodes Distance K in Binary Tree
+            </a>
+            <a className="side-link" href="#q7">
+              07 · Longest ZigZag Path in a Binary Tree
             </a>
           </div>
         </nav>
@@ -265,10 +273,11 @@ export default function TreeMediumDsaGuidePage() {
                 height-balanced.
               </p>
               <p className="prompt">
-                <b>Core logic:</b> balance is a local invariant at every node:
-                the left and right subtree heights may differ by at most 1. The
-                recursive version recomputes heights; the iterative version
-                stores them bottom-up in a map.
+                <b>Core logic:</b> return the height of each subtree from a
+                bottom-up check, and return <code>-1</code> as soon as any
+                subtree is unbalanced. The recursive version uses the call
+                stack; the iterative version simulates the same postorder with
+                an explicit stack and a height map.
               </p>
               <div className="example">
                 Input: root = [3,9,20,null,null,15,7] → Output: true
@@ -289,27 +298,29 @@ export default function TreeMediumDsaGuidePage() {
                   className="code-label"
                   style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
                 >
-                  Approach 1 · Recursive Naive Height Check
+                  Approach 1 · Recursive Height Check
                 </div>
                 <div className="complexity">
-                  Time: <b>O(n²)</b> · Space: <b>O(h)</b> recursion stack —{" "}
-                  <code>height()</code> is recomputed from scratch at every node
+                  Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack — each
+                  node returns its height, or <code>-1</code> to signal an
+                  imbalance early
                 </div>
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
                     code={`class Solution {
     public boolean isBalanced(TreeNode root) {
-        if (root == null) return true;
-        int left = height(root.left);
-        int right = height(root.right);
-        if (Math.abs(left - right) > 1) return false;
-        return isBalanced(root.left) && isBalanced(root.right);
+        return checkHeight(root) != -1;
     }
 
-    private int height(TreeNode node) {
+    private int checkHeight(TreeNode node) {
         if (node == null) return 0;
-        return 1 + Math.max(height(node.left), height(node.right));
+        int left = checkHeight(node.left);
+        if (left == -1) return -1;
+        int right = checkHeight(node.right);
+        if (right == -1) return -1;
+        if (Math.abs(left - right) > 1) return -1;
+        return 1 + Math.max(left, right);
     }
 }`}
                   />
@@ -317,18 +328,20 @@ export default function TreeMediumDsaGuidePage() {
                     lang="py"
                     code={`class Solution:
     def isBalanced(self, root):
-        if not root:
-            return True
-        left = self.height(root.left)
-        right = self.height(root.right)
-        if abs(left - right) > 1:
-            return False
-        return self.isBalanced(root.left) and self.isBalanced(root.right)
+        def check(node):
+            if not node:
+                return 0
+            left = check(node.left)
+            if left == -1:
+                return -1
+            right = check(node.right)
+            if right == -1:
+                return -1
+            if abs(left - right) > 1:
+                return -1
+            return 1 + max(left, right)
 
-    def height(self, node):
-        if not node:
-            return 0
-        return 1 + max(self.height(node.left), self.height(node.right))`}
+        return check(root) != -1`}
                   />
                 </div>
               </div>
@@ -342,12 +355,12 @@ export default function TreeMediumDsaGuidePage() {
                   className="code-label"
                   style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
                 >
-                  Approach 2 · Iterative Bottom-Up
+                  Approach 2 · Iterative Stack + Height Map
                 </div>
                 <div className="complexity">
-                  Time: <b>O(n)</b> · Space: <b>O(n)</b> — build a postorder
-                  order, then compute each height from its children with an
-                  explicit stack and a height map
+                  Time: <b>O(n)</b> · Space: <b>O(n)</b> — peek the top of an
+                  explicit stack, descend until both children have heights, then
+                  store the node's own height
                 </div>
                 <div className="lang-wrapper code-split">
                   <CodeColumn
@@ -355,24 +368,22 @@ export default function TreeMediumDsaGuidePage() {
                     code={`class Solution {
     public boolean isBalanced(TreeNode root) {
         if (root == null) return true;
-
-        List<TreeNode> order = new ArrayList<>();
-        Deque<TreeNode> stack = new ArrayDeque<>();
+        Map<TreeNode, Integer> height = new HashMap<>();
+        Stack<TreeNode> stack = new Stack<>();
         stack.push(root);
         while (!stack.isEmpty()) {
-            TreeNode node = stack.pop();
-            order.add(node);
-            if (node.left != null) stack.push(node.left);
-            if (node.right != null) stack.push(node.right);
-        }
-
-        Map<TreeNode, Integer> height = new HashMap<>();
-        for (int i = order.size() - 1; i >= 0; i--) {
-            TreeNode node = order.get(i);
-            int left = node.left == null ? 0 : height.get(node.left);
-            int right = node.right == null ? 0 : height.get(node.right);
-            if (Math.abs(left - right) > 1) return false;
-            height.put(node, 1 + Math.max(left, right));
+            TreeNode node = stack.peek();
+            if (node.left != null && !height.containsKey(node.left)) {
+                stack.push(node.left);
+            } else if (node.right != null && !height.containsKey(node.right)) {
+                stack.push(node.right);
+            } else {
+                stack.pop();
+                int lh = height.getOrDefault(node.left, 0);
+                int rh = height.getOrDefault(node.right, 0);
+                if (Math.abs(lh - rh) > 1) return false;
+                height.put(node, 1 + Math.max(lh, rh));
+            }
         }
         return true;
     }
@@ -384,24 +395,20 @@ export default function TreeMediumDsaGuidePage() {
     def isBalanced(self, root):
         if not root:
             return True
-
-        order = []
-        stack = [root]
+        height, stack = {}, [root]
         while stack:
-            node = stack.pop()
-            order.append(node)
-            if node.left:
+            node = stack[-1]
+            if node.left and node.left not in height:
                 stack.append(node.left)
-            if node.right:
+            elif node.right and node.right not in height:
                 stack.append(node.right)
-
-        height = {}
-        for node in reversed(order):
-            left = height.get(node.left, 0)
-            right = height.get(node.right, 0)
-            if abs(left - right) > 1:
-                return False
-            height[node] = 1 + max(left, right)
+            else:
+                stack.pop()
+                lh = height.get(node.left, 0)
+                rh = height.get(node.right, 0)
+                if abs(lh - rh) > 1:
+                    return False
+                height[node] = 1 + max(lh, rh)
         return True`}
                   />
                 </div>
@@ -581,10 +588,408 @@ export default function TreeMediumDsaGuidePage() {
               </div>
             </section>
 
-            {/* ---------------------------------------------- Q4: All Nodes Distance K in Binary Tree */}
+            {/* ---------------------------------------------- Q4: Longest Univalue Path */}
             <section className="question" id="q4">
               <div className="q-head">
                 <span className="q-index">04</span>
+                <h2>Longest Univalue Path</h2>
+                <span className="level-badge medium">Medium</span>
+              </div>
+              <p className="prompt">
+                <b>Longest Univalue Path.</b> Given the root of a binary tree,
+                return the length of the longest path where every node on the
+                path has the same value. This path may or may not pass through
+                the root, and its length is the number of edges between the
+                first and last node.
+              </p>
+              <p className="prompt">
+                <b>Core logic:</b> each node returns the longest same-value arm
+                going straight down from it. A path that bends at the current
+                node is <code>leftArm + rightArm</code>, but only one of those
+                arms can continue to the parent.
+              </p>
+              <div className="example">
+                Input: root = [5,4,5,1,1,null,5] → Output: 2 (the chain 5 → 5 →
+                5 on the right)
+              </div>
+
+              <TreeVisualizer
+                title="Longest Univalue Path"
+                approaches={longestUnivaluePathApproaches}
+                defaultInput={[5, 4, 5, 1, 1, null, 5]}
+              />
+
+              <div
+                className="approach-block"
+                id="q4-rec"
+                style={{ marginTop: 18 }}
+              >
+                <div
+                  className="code-label"
+                  style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
+                >
+                  Approach 1 · Recursive Postorder DFS
+                </div>
+                <div className="complexity">
+                  Time: <b>O(n)</b> · Space: <b>O(h)</b> recursion stack — every
+                  node returns one arm, and the best bent path is recorded on
+                  the way back up
+                </div>
+                <div className="lang-wrapper code-split">
+                  <CodeColumn
+                    lang="java"
+                    code={`class Solution {
+    private int best = 0;
+
+    public int longestUnivaluePath(TreeNode root) {
+        best = 0;
+        dfs(root);
+        return best;
+    }
+
+    private int dfs(TreeNode node) {
+        if (node == null) return 0;
+        int left = dfs(node.left);
+        int right = dfs(node.right);
+
+        int leftArm = (node.left != null && node.left.val == node.val)
+            ? left + 1 : 0;
+        int rightArm = (node.right != null && node.right.val == node.val)
+            ? right + 1 : 0;
+
+        best = Math.max(best, leftArm + rightArm);
+        return Math.max(leftArm, rightArm);
+    }
+}`}
+                  />
+                  <CodeColumn
+                    lang="py"
+                    code={`class Solution:
+    def longestUnivaluePath(self, root):
+        self.best = 0
+
+        def dfs(node):
+            if not node:
+                return 0
+            left = dfs(node.left)
+            right = dfs(node.right)
+            left_arm = (
+                left + 1
+                if node.left and node.left.val == node.val
+                else 0
+            )
+            right_arm = (
+                right + 1
+                if node.right and node.right.val == node.val
+                else 0
+            )
+            self.best = max(self.best, left_arm + right_arm)
+            return max(left_arm, right_arm)
+
+        dfs(root)
+        return self.best`}
+                  />
+                </div>
+              </div>
+
+              <div
+                className="approach-block"
+                id="q4-iter"
+                style={{ marginTop: 22 }}
+              >
+                <div
+                  className="code-label"
+                  style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
+                >
+                  Approach 2 · Iterative Postorder
+                </div>
+                <div className="complexity">
+                  Time: <b>O(n)</b> · Space: <b>O(n)</b> — build a postorder
+                  list, then fill one arm length per node in a map
+                </div>
+                <div className="lang-wrapper code-split">
+                  <CodeColumn
+                    lang="java"
+                    code={`class Solution {
+    public int longestUnivaluePath(TreeNode root) {
+        if (root == null) return 0;
+        List<TreeNode> order = new ArrayList<>();
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        stack.push(root);
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.pop();
+            order.add(node);
+            if (node.left != null) stack.push(node.left);
+            if (node.right != null) stack.push(node.right);
+        }
+
+        Map<TreeNode, Integer> arm = new HashMap<>();
+        int best = 0;
+        for (int i = order.size() - 1; i >= 0; i--) {
+            TreeNode node = order.get(i);
+            int left = node.left != null && node.left.val == node.val
+                ? arm.getOrDefault(node.left, 0) + 1 : 0;
+            int right = node.right != null && node.right.val == node.val
+                ? arm.getOrDefault(node.right, 0) + 1 : 0;
+            best = Math.max(best, left + right);
+            arm.put(node, Math.max(left, right));
+        }
+        return best;
+    }
+}`}
+                  />
+                  <CodeColumn
+                    lang="py"
+                    code={`class Solution:
+    def longestUnivaluePath(self, root):
+        if not root:
+            return 0
+        order = []
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            order.append(node)
+            if node.left:
+                stack.append(node.left)
+            if node.right:
+                stack.append(node.right)
+
+        arm = {}
+        best = 0
+        for node in reversed(order):
+            left = (
+                arm.get(node.left, 0) + 1
+                if node.left and node.left.val == node.val
+                else 0
+            )
+            right = (
+                arm.get(node.right, 0) + 1
+                if node.right and node.right.val == node.val
+                else 0
+            )
+            best = max(best, left + right)
+            arm[node] = max(left, right)
+        return best`}
+                  />
+                </div>
+              </div>
+
+              <div className="twist">
+                <strong>One step further:</strong> Why does <code>dfs</code>{" "}
+                return <code>max(leftArm, rightArm)</code> instead of{" "}
+                <code>leftArm + rightArm</code>? Draw the path a parent would
+                create if it tried to use both arms at once.
+              </div>
+            </section>
+
+            {/* ---------------------------------------------- Q5: Path Sum III */}
+            <section className="question" id="q5">
+              <div className="q-head">
+                <span className="q-index">05</span>
+                <h2>Path Sum III</h2>
+                <span className="level-badge medium">Medium</span>
+              </div>
+              <p className="prompt">
+                <b>Path Sum III.</b> Given the root of a binary tree and an
+                integer <code>targetSum</code>, return the number of paths where
+                the sum of the values along the path equals{" "}
+                <code>targetSum</code>. The path does not need to start or end
+                at the root or a leaf, but it must go downwards — travelling
+                only from parent nodes to child nodes.
+              </p>
+              <p className="prompt">
+                <b>Core logic:</b> keep prefix sums for the current root-to-node
+                path. A downward path ending here sums to the target exactly
+                when an earlier prefix equals{" "}
+                <code>runningSum - targetSum</code>; remove the prefix again
+                when backtracking.
+              </p>
+              <div className="example">
+                Input: root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8 →
+                Output: 3
+              </div>
+
+              <TreeVisualizer
+                title="Path Sum III"
+                approaches={pathSumIIIAproaches}
+                defaultInput={[10, 5, -3, 3, 2, null, 11, 3, -2, null, 1]}
+                targetFields={[{ label: "targetSum", defaultValue: 8 }]}
+              />
+
+              <div
+                className="approach-block"
+                id="q5-rec"
+                style={{ marginTop: 18 }}
+              >
+                <div
+                  className="code-label"
+                  style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
+                >
+                  Approach 1 · Recursive Prefix-Sum DFS
+                </div>
+                <div className="complexity">
+                  Time: <b>O(n)</b> · Space: <b>O(n)</b> — one hash-map lookup
+                  per node counts every downward path ending there
+                </div>
+                <div className="lang-wrapper code-split">
+                  <CodeColumn
+                    lang="java"
+                    code={`class Solution {
+    public int pathSum(TreeNode root, int targetSum) {
+        Map<Long, Integer> prefix = new HashMap<>();
+        prefix.put(0L, 1);
+        return dfs(root, 0L, targetSum, prefix);
+    }
+
+    private int dfs(
+        TreeNode node, long running, int target, Map<Long, Integer> prefix
+    ) {
+        if (node == null) return 0;
+        running += node.val;
+        int count = prefix.getOrDefault(running - target, 0);
+        prefix.merge(running, 1, Integer::sum);
+
+        count += dfs(node.left, running, target, prefix);
+        count += dfs(node.right, running, target, prefix);
+
+        prefix.merge(running, -1, Integer::sum);
+        return count;
+    }
+}`}
+                  />
+                  <CodeColumn
+                    lang="py"
+                    code={`class Solution:
+    def pathSum(self, root, targetSum):
+        prefix = {0: 1}
+
+        def dfs(node, running):
+            if not node:
+                return 0
+            running += node.val
+            count = prefix.get(running - targetSum, 0)
+            prefix[running] = prefix.get(running, 0) + 1
+
+            count += dfs(node.left, running)
+            count += dfs(node.right, running)
+
+            prefix[running] -= 1
+            return count
+
+        return dfs(root, 0)`}
+                  />
+                </div>
+              </div>
+
+              <div
+                className="approach-block"
+                id="q5-iter"
+                style={{ marginTop: 22 }}
+              >
+                <div
+                  className="code-label"
+                  style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
+                >
+                  Approach 2 · Iterative Prefix-Sum DFS
+                </div>
+                <div className="complexity">
+                  Time: <b>O(n)</b> · Space: <b>O(n)</b> — an explicit
+                  enter/exit stack replaces recursion, and the prefix map is
+                  still decremented on exit
+                </div>
+                <div className="lang-wrapper code-split">
+                  <CodeColumn
+                    lang="java"
+                    code={`class Solution {
+    private static class Frame {
+        TreeNode node;
+        long running;
+        boolean exit;
+
+        Frame(TreeNode node, long running, boolean exit) {
+            this.node = node;
+            this.running = running;
+            this.exit = exit;
+        }
+    }
+
+    public int pathSum(TreeNode root, int targetSum) {
+        if (root == null) return 0;
+        Map<Long, Integer> prefix = new HashMap<>();
+        prefix.put(0L, 1);
+        Deque<Frame> stack = new ArrayDeque<>();
+        stack.push(new Frame(root, 0L, false));
+        int count = 0;
+
+        while (!stack.isEmpty()) {
+            Frame frame = stack.pop();
+            TreeNode node = frame.node;
+
+            if (frame.exit) {
+                prefix.merge(frame.running, -1, Integer::sum);
+                continue;
+            }
+
+            long running = frame.running + node.val;
+            count += prefix.getOrDefault(running - targetSum, 0);
+            prefix.merge(running, 1, Integer::sum);
+
+            stack.push(new Frame(node, running, true));
+            if (node.right != null) {
+                stack.push(new Frame(node.right, running, false));
+            }
+            if (node.left != null) {
+                stack.push(new Frame(node.left, running, false));
+            }
+        }
+        return count;
+    }
+}`}
+                  />
+                  <CodeColumn
+                    lang="py"
+                    code={`class Solution:
+    def pathSum(self, root, targetSum):
+        if not root:
+            return 0
+        prefix = {0: 1}
+        stack = [(root, 0, False)]
+        count = 0
+
+        while stack:
+            node, running, exit_frame = stack.pop()
+
+            if exit_frame:
+                prefix[running] -= 1
+                continue
+
+            running += node.val
+            count += prefix.get(running - targetSum, 0)
+            prefix[running] = prefix.get(running, 0) + 1
+
+            stack.append((node, running, True))
+            if node.right:
+                stack.append((node.right, running, False))
+            if node.left:
+                stack.append((node.left, running, False))
+
+        return count`}
+                  />
+                </div>
+              </div>
+
+              <div className="twist">
+                <strong>One step further:</strong> Why can&apos;t a sliding
+                window handle negative node values here? And what would go wrong
+                if you forgot to decrement <code>prefix[running]</code> when
+                leaving a node?
+              </div>
+            </section>
+
+            {/* ---------------------------------------------- Q6: All Nodes Distance K in Binary Tree */}
+            <section className="question" id="q6">
+              <div className="q-head">
+                <span className="q-index">06</span>
                 <h2>All Nodes Distance K in Binary Tree</h2>
                 <span className="level-badge medium">Medium</span>
               </div>
@@ -618,7 +1023,7 @@ export default function TreeMediumDsaGuidePage() {
 
               <div
                 className="approach-block"
-                id="q4-dfs"
+                id="q6-dfs"
                 style={{ marginTop: 18 }}
               >
                 <div
@@ -713,7 +1118,7 @@ export default function TreeMediumDsaGuidePage() {
 
               <div
                 className="approach-block"
-                id="q4-bfs"
+                id="q6-bfs"
                 style={{ marginTop: 22 }}
               >
                 <div
@@ -822,10 +1227,10 @@ class Solution:
               </div>
             </section>
 
-            {/* ---------------------------------------------- Q5: Longest ZigZag Path in a Binary Tree */}
-            <section className="question" id="q5">
+            {/* ---------------------------------------------- Q7: Longest ZigZag Path in a Binary Tree */}
+            <section className="question" id="q7">
               <div className="q-head">
-                <span className="q-index">05</span>
+                <span className="q-index">07</span>
                 <h2>Longest ZigZag Path in a Binary Tree</h2>
                 <span className="level-badge medium">Medium</span>
               </div>
@@ -878,7 +1283,7 @@ class Solution:
 
               <div
                 className="approach-block"
-                id="q5-topdown"
+                id="q7-topdown"
                 style={{ marginTop: 18 }}
               >
                 <div
@@ -933,7 +1338,7 @@ class Solution:
 
               <div
                 className="approach-block"
-                id="q5-bottomup"
+                id="q7-bottomup"
                 style={{ marginTop: 22 }}
               >
                 <div

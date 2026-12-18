@@ -23,10 +23,10 @@ const problems: CourseProblem[] = [
     id: "q2",
     title: "Balanced Binary Tree",
     difficulty: "Easy",
-    concepts: ["Height bottom-up", "Balance invariant", "Postorder"],
+    concepts: ["Height bottom-up", "Early -1 exit", "Postorder"],
     summary:
-      "Check that every node's left and right subtree heights differ by at most one — first by recomputing heights, then in a single bottom-up pass.",
-    approaches: ["Recursive Naive Height Check", "Iterative Bottom-Up"],
+      "Check that every node's left and right subtree heights differ by at most one — returning -1 early during recursion, then with an explicit stack and height map.",
+    approaches: ["Recursive Height Check", "Iterative Stack + Height Map"],
   },
   {
     id: "q3",
@@ -39,6 +39,24 @@ const problems: CourseProblem[] = [
   },
   {
     id: "q4",
+    title: "Longest Univalue Path",
+    difficulty: "Medium",
+    concepts: ["Same-value arms", "Postorder DFS", "Bent path vs one arm"],
+    summary:
+      "Return the longest path whose nodes all share one value. Each node sends one arm upward, while the answer may bend through it using both arms.",
+    approaches: ["Recursive Postorder DFS", "Iterative Postorder"],
+  },
+  {
+    id: "q5",
+    title: "Path Sum III",
+    difficulty: "Medium",
+    concepts: ["Prefix sums", "Backtracking", "Downward path counting"],
+    summary:
+      "Count downward paths that sum to a target. A prefix-sum map turns each node into one lookup, and removing prefixes on exit keeps sibling branches separate.",
+    approaches: ["Recursive Prefix-Sum DFS", "Iterative Prefix-Sum DFS"],
+  },
+  {
+    id: "q6",
     title: "All Nodes Distance K in Binary Tree",
     difficulty: "Medium",
     concepts: ["Parent map", "Multi-direction traversal", "Visited guard"],
@@ -47,7 +65,7 @@ const problems: CourseProblem[] = [
     approaches: ["Parent Map + Recursive DFS", "Parent Map + Iterative BFS"],
   },
   {
-    id: "q5",
+    id: "q7",
     title: "Longest ZigZag Path in a Binary Tree",
     difficulty: "Medium",
     concepts: ["Directional state", "Top-down DFS", "Path reset rule"],
@@ -100,12 +118,12 @@ export default function TreeMediumCourseIndexPage() {
           </span>
           <h1>Trees - Medium Level</h1>
           <p className="course-index-lead">
-            Five binary tree problems arranged from easy to medium. Start with
+            Seven binary tree problems arranged from easy to medium. Start with
             binary path prefixes and height checks, then move on to tree DP,
-            parent maps with multi-direction traversal, and directional state
-            for zigzag paths. Every problem has step-by-step visualizers, Java
-            and Python solutions, and a recursive-then-iterative pair of
-            approaches.
+            same-value arms, prefix-sum path counting, parent maps with
+            multi-direction traversal, and directional state for zigzag paths.
+            Every problem has step-by-step visualizers, Java and Python
+            solutions, and a recursive-then-iterative pair of approaches.
           </p>
 
           <div className="course-index-hero-actions">
@@ -125,7 +143,7 @@ export default function TreeMediumCourseIndexPage() {
 
           <div className="course-index-stats">
             <div className="course-index-stat">
-              <strong>5</strong>
+              <strong>7</strong>
               <span>Problems</span>
             </div>
             <div className="course-index-stat">
@@ -137,7 +155,7 @@ export default function TreeMediumCourseIndexPage() {
               <span>Side-by-side code</span>
             </div>
             <div className="course-index-stat">
-              <strong>5</strong>
+              <strong>7</strong>
               <span>Interactive visualizers</span>
             </div>
           </div>
@@ -180,8 +198,8 @@ export default function TreeMediumCourseIndexPage() {
             <div>
               <h2>What you&apos;ll solve</h2>
               <p>
-                Five problems in order, from easiest to hardest. Each card opens
-                directly at that problem in the interactive guide.
+                Seven problems in order, from easiest to hardest. Each card
+                opens directly at that problem in the interactive guide.
               </p>
             </div>
           </div>

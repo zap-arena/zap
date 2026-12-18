@@ -1,5 +1,6 @@
 import { Snowflake } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useChristmasSeason } from "../lib/christmas";
 import { useSnow } from "../store/snow";
 import { Button } from "./ui/button";
 
@@ -9,7 +10,10 @@ export default function SnowfallToggle({
   size?: "sm" | "xs";
 }) {
   const { enabled, toggle } = useSnow();
+  const seasonal = useChristmasSeason();
   const label = enabled ? "Turn snowfall off" : "Turn snowfall on";
+
+  if (!seasonal) return null;
 
   return (
     <Button

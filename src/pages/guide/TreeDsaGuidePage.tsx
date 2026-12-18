@@ -194,9 +194,9 @@ export default function TreeDsaGuidePage() {
                   Trees - Medium Level Course Index
                 </a>{" "}
                 — Sum of Root To Leaf Binary Numbers, Balanced Binary Tree,
-                House Robber III, All Nodes Distance K in Binary Tree and
-                Longest ZigZag Path in a Binary Tree, with step-by-step
-                visualisers and Java/Python solutions.
+                House Robber III, Longest Univalue Path, Path Sum III, All Nodes
+                Distance K in Binary Tree and Longest ZigZag Path in a Binary
+                Tree, with step-by-step visualisers and Java/Python solutions.
               </p>
               <div className="legend">
                 <span className="legend-item">
