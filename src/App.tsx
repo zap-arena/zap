@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import RouteTransitionLoader from "./components/RouteTransitionLoader";
+import Snowfall from "./components/Snowfall";
 import { Toaster } from "./components/ui/sonner";
 import CodeWarPage from "./pages/CodeWarPage";
 import ContestEntryPage from "./pages/ContestEntryPage";
@@ -100,6 +101,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <RouteTransitionLoader />
+      <Snowfall />
       <Toaster position="top-right" closeButton duration={4000} />
       <Analytics />
       <Suspense fallback={<PageFallback />}>

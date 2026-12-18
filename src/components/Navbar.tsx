@@ -2,6 +2,7 @@ import { LayoutDashboard, LogOut, Menu, User } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../store/auth";
+import SnowfallToggle from "./SnowfallToggle";
 import ThemeColorPicker from "./ThemeColorPicker";
 import ThemeToggle from "./ThemeToggle";
 import { ThunderLogo } from "./ThunderLogo";
@@ -80,6 +81,7 @@ export default function Navbar() {
       <div className="hidden md:block flex-1" />
 
       <div className="hidden md:flex items-center gap-3">
+        <SnowfallToggle />
         <ThemeColorPicker />
         <ThemeToggle />
 
@@ -193,8 +195,11 @@ export default function Navbar() {
             </div>
 
             <div className="flex items-center justify-between px-3">
-              <ThemeColorPicker />
-              <ThemeToggle />
+              <div className="flex items-center gap-1">
+                <SnowfallToggle size="xs" />
+                <ThemeColorPicker size="xs" />
+              </div>
+              <ThemeToggle size="xs" />
             </div>
 
             <div className="flex flex-col gap-2 px-3">
