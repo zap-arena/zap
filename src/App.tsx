@@ -30,6 +30,8 @@ import StackDsaGuidePage from "./pages/guide/StackDsaGuidePage";
 import TreeDsaGuidePage from "./pages/guide/TreeDsaGuidePage";
 import TreeMediumCourseIndexPage from "./pages/guide/TreeMediumCourseIndexPage";
 import TreeMediumDsaGuidePage from "./pages/guide/TreeMediumDsaGuidePage";
+import TrieBasicsCourseIndexPage from "./pages/guide/TrieBasicsCourseIndexPage";
+import TrieBasicsDsaGuidePage from "./pages/guide/TrieBasicsDsaGuidePage";
 import TwoPointerDsaGuidePage from "./pages/guide/TwoPointerDsaGuidePage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -193,6 +195,22 @@ export default function App() {
             element={
               <RequireAuth>
                 <TreeMediumDsaGuidePage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/curriculum/dsa/tries"
+            element={
+              <RequireAuth>
+                <TrieBasicsCourseIndexPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/curriculum/dsa/tries/guide"
+            element={
+              <RequireAuth>
+                <TrieBasicsDsaGuidePage />
               </RequireAuth>
             }
           />

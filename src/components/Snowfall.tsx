@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useChristmasSeason } from "../lib/christmas";
 import { useSnow } from "../store/snow";
 
 interface Flake {
@@ -15,27 +16,28 @@ interface Flake {
 }
 
 function createFlake(width: number, height: number, randomY = true): Flake {
-  const radius = 0.7 + Math.random() * 1.5;
-  const star = radius > 1.7 && Math.random() < 0.35;
+  const radius = 0.55 + Math.random() * 1.4;
+  const star = radius > 1.6 && Math.random() < 0.32;
   return {
     x: Math.random() * width,
     y: randomY ? Math.random() * height : -10,
     radius,
-    speed: 11 + Math.random() * 22,
+    speed: 10 + Math.random() * 22,
     drift: -6 + Math.random() * 12,
     sway: 8 + Math.random() * 16,
     phase: Math.random() * Math.PI * 2,
-    alpha: 0.16 + Math.random() * 0.28,
+    alpha: 0.1 + Math.random() * 0.2,
     star,
   };
 }
 
 export default function Snowfall() {
   const { enabled } = useSnow();
+  const seasonal = useChristmasSeason();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !seasonal) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -60,7 +62,7 @@ export default function Snowfall() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(26, Math.min(64, Math.round(width / 30)));
+      const count = Math.max(44, Math.min(110, Math.round(width / 18)));
       flakes = Array.from({ length: count }, () => createFlake(width, height));
     };
 
@@ -122,9 +124,9 @@ export default function Snowfall() {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(rafId);
     };
-  }, [enabled]);
+  }, [enabled, seasonal]);
 
-  if (!enabled) return null;
+  if (!enabled || !seasonal) return null;
 
   return createPortal(
     <canvas ref={canvasRef} className="snowfall-canvas" />,

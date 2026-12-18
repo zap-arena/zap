@@ -2493,6 +2493,46 @@ body[data-lang="py"] .code-split {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
+.code-label-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card) / 0.6);
+  color: hsl(var(--muted-foreground));
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.code-copy-btn:hover {
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--primary));
+}
+.code-copy-btn.copied {
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.45);
+}
+.code-copy-btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.code-copy-btn svg {
+  flex-shrink: 0;
+}
 .code-col pre.code-panel {
   overflow-x: hidden;
 }
@@ -3760,4 +3800,251 @@ body[data-lang="py"] .code-split {
   .tree-viz.is-fullscreen .tree-viz-shell {
     padding: 0 0 20px;
   }
+}
+
+/* ---------- Christmas season (Dec 18 – Dec 25) ---------- */
+.christmas-banner {
+  position: relative;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px clamp(16px, 3vw, 28px);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(90deg, #064e3b 0%, #166534 34%, #991b1b 100%);
+  color: #f0fdf4;
+  box-shadow: 0 12px 30px -24px rgba(2, 6, 23, 0.95);
+}
+.christmas-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      420px 120px at 12% 0%,
+      rgba(250, 204, 21, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      380px 120px at 88% 100%,
+      rgba(248, 113, 113, 0.18),
+      transparent 70%
+    );
+}
+.christmas-banner-tree {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: #86efac;
+  filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.5));
+}
+.christmas-banner-star {
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  color: #fde047;
+  animation: christmas-twinkle 2.2s ease-in-out infinite;
+}
+.christmas-banner-copy {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.christmas-banner-copy strong {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.christmas-banner-icons {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: #fde68a;
+}
+.christmas-banner-icons svg:nth-child(2) {
+  color: #bae6fd;
+}
+.christmas-banner-icons svg:nth-child(3) {
+  color: #fca5a5;
+}
+
+.christmas-logo-tree {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  color: #16a34a;
+  transform-origin: 50% 90%;
+  animation: christmas-tree-sway 3.4s ease-in-out infinite;
+}
+.dark .christmas-logo-tree {
+  color: #4ade80;
+}
+.christmas-logo-star {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  color: #f59e0b;
+  animation: christmas-twinkle 2.1s ease-in-out infinite;
+}
+
+.christmas-nav-active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0.55;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 14px,
+    rgba(248, 113, 113, 0.9) 14px 18px,
+    transparent 18px 32px,
+    rgba(74, 222, 128, 0.9) 32px 36px,
+    transparent 36px 50px
+  );
+}
+
+.christmas-sheet-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 12px 0;
+  padding: 12px;
+  border: 1px solid hsl(142 70% 45% / 0.3);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    hsl(142 70% 45% / 0.12),
+    hsl(0 84% 60% / 0.12)
+  );
+}
+.christmas-sheet-tree {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: #16a34a;
+}
+.dark .christmas-sheet-tree {
+  color: #4ade80;
+}
+.christmas-sheet-tree svg:last-child {
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  color: #f59e0b;
+}
+.christmas-sheet-banner > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.christmas-sheet-banner strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: hsl(var(--foreground));
+}
+.christmas-sheet-banner span {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+.christmas-sheet-banner > svg {
+  flex: 0 0 auto;
+  color: #dc2626;
+}
+.dark .christmas-sheet-banner > svg {
+  color: #f87171;
+}
+
+@keyframes christmas-tree-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes christmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 640px) {
+  .christmas-banner {
+    gap: 8px;
+    padding: 7px 12px;
+  }
+  .christmas-banner-icons {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-logo-tree,
+  .christmas-logo-star,
+  .christmas-banner-star {
+    animation: none;
+  }
+}
+
+/* ---------- Tries course level groups ---------- */
+.course-index-level-group + .course-index-level-group {
+  margin-top: 38px;
+}
+.course-index-level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.course-index-level-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--primary) / 0.25);
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.course-index-level-head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.course-index-level-head p {
+  flex-basis: 100%;
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+  line-height: 1.55;
 }
