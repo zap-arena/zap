@@ -1000,7 +1000,7 @@ export default function DebuggingWarPage() {
               }}
               options={{
                 fontSize: 13,
-                fontFamily: "JetBrains Mono, Menlo, Monaco, 'Courier New', monospace",
+                fontFamily: "Geist Mono, Menlo, Monaco, 'Courier New', monospace",
                 minimap: { enabled: false },
                 scrollBeyondLastLine: false,
                 lineNumbers: "on",

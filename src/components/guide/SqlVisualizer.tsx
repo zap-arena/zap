@@ -96,7 +96,7 @@ function StageTable({ stage }: Readonly<{ stage: TraceStage }>) {
           width: "100%",
           borderCollapse: "collapse",
           fontSize: 12.5,
-          fontFamily: "'JetBrains Mono', monospace",
+          fontFamily: "'Geist Mono', monospace",
         }}
       >
         <thead>
@@ -366,7 +366,7 @@ export default function SqlVisualizer({
                     fontSize: 12.5,
                     fontWeight: 700,
                     color: "#58a6ff",
-                    fontFamily: "'JetBrains Mono', monospace",
+                    fontFamily: "'Geist Mono', monospace",
                   }}
                 >
                   {entry.table}
@@ -376,7 +376,7 @@ export default function SqlVisualizer({
                     fontSize: 11,
                     color: "#8b949e",
                     marginTop: 3,
-                    fontFamily: "'JetBrains Mono', monospace",
+                    fontFamily: "'Geist Mono', monospace",
                   }}
                 >
                   {entry.columns}
@@ -412,7 +412,7 @@ export default function SqlVisualizer({
             color: "#e6edf3",
             fontSize: 13,
             lineHeight: 1.6,
-            fontFamily: "'JetBrains Mono', monospace",
+            fontFamily: "'Geist Mono', monospace",
           }}
         />
         <div
@@ -460,7 +460,7 @@ export default function SqlVisualizer({
               fontSize: 12.5,
               color: "#ffa198",
               marginTop: 5,
-              fontFamily: "'JetBrains Mono', monospace",
+              fontFamily: "'Geist Mono', monospace",
             }}
           >
             {outcome.message}
@@ -505,7 +505,7 @@ export default function SqlVisualizer({
                   fontSize: 11,
                   fontWeight: 700,
                   letterSpacing: 0.4,
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "'Geist Mono', monospace",
                 }}
               >
                 {index + 1}. {item.clause}
@@ -578,7 +578,7 @@ export default function SqlVisualizer({
                   fontWeight: 800,
                   letterSpacing: 0.6,
                   color: CLAUSE_COLOR[stage.clause] ?? "#58a6ff",
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "'Geist Mono', monospace",
                 }}
               >
                 {stage.clause}
@@ -591,7 +591,7 @@ export default function SqlVisualizer({
                   marginLeft: "auto",
                   fontSize: 11.5,
                   color: "#3fb950",
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "'Geist Mono', monospace",
                 }}
               >
                 {stage.summary}

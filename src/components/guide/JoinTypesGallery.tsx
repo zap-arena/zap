@@ -254,7 +254,7 @@ export default function JoinTypesGallery() {
                 fontSize: 13,
                 fontWeight: 800,
                 color: card.accent,
-                fontFamily: "'JetBrains Mono', monospace",
+                fontFamily: "'Geist Mono', monospace",
               }}
             >
               {card.name}
@@ -269,7 +269,7 @@ export default function JoinTypesGallery() {
                 border: "1px solid #238636",
                 borderRadius: 20,
                 padding: "2px 8px",
-                fontFamily: "'JetBrains Mono', monospace",
+                fontFamily: "'Geist Mono', monospace",
               }}
             >
               {counts[card.name]}
@@ -306,7 +306,7 @@ export default function JoinTypesGallery() {
               lineHeight: 1.55,
               color: "#c9d1d9",
               overflowX: "auto",
-              fontFamily: "'JetBrains Mono', monospace",
+              fontFamily: "'Geist Mono', monospace",
             }}
           >
             <code>{card.sql}</code>

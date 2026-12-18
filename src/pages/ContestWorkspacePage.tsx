@@ -228,7 +228,7 @@ function CodeEditor({
           }}
           options={{
             fontSize,
-            fontFamily: "'JetBrains Mono', monospace",
+            fontFamily: "'Geist Mono', monospace",
             minimap: { enabled: false },
             scrollBeyondLastLine: false,
             tabSize: 2,

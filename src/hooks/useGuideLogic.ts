@@ -1,5 +1,32 @@
 import { useEffect } from "react";
 
+const LANG_STORAGE_KEY = "zap-guide-lang";
+
+function readStoredLang(): "both" | "java" | "py" {
+  try {
+    const value = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (value === "java" || value === "py" || value === "both") return value;
+  } catch {
+    // Ignore storage access failures (private mode, embedded views, etc.).
+  }
+  return "both";
+}
+
+function applyLang(lang: string) {
+  if (lang === "both") {
+    document.body.removeAttribute("data-lang");
+  } else {
+    document.body.setAttribute("data-lang", lang);
+  }
+  document.querySelectorAll<HTMLElement>("[data-lang]").forEach((btn) => {
+    const active = btn.getAttribute("data-lang") === lang;
+    if (btn.tagName === "BUTTON") {
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    }
+  });
+}
+
 function setupFocusMode() {
   const contentEl = document.querySelector(".content");
   const questionEls = Array.from(
@@ -23,6 +50,11 @@ function setupFocusMode() {
     if (progress) {
       progress.textContent =
         idx >= 0 ? `${idx + 1} / ${questionIds.length}` : "";
+    }
+    const fill = document.getElementById("questionProgressFill");
+    if (fill) {
+      fill.style.width =
+        idx >= 0 ? `${((idx + 1) / questionIds.length) * 100}%` : "0%";
     }
   };
 
@@ -58,6 +90,8 @@ function setupFocusMode() {
 
 export function useGuideLogic() {
   useEffect(() => {
+    const initialLang = readStoredLang();
+    applyLang(initialLang);
     const focusMode = setupFocusMode();
 
     const handleClick = (e: MouseEvent) => {
@@ -88,9 +122,9 @@ export function useGuideLogic() {
       if (tabBtn) {
         const group = tabBtn.closest(".approach-tabs");
         if (group) {
-          group
-            .querySelectorAll(".tab-btn")
-            .forEach((b) => b.classList.remove("active"));
+          group.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.remove("active");
+          });
           tabBtn.classList.add("active");
 
           const targetId = tabBtn.getAttribute("data-target");
@@ -108,29 +142,23 @@ export function useGuideLogic() {
         }
       }
 
-      // Language tabs
+      // Language tabs (global topbar + per-question quick switches)
       const langBtn = target.closest("[data-lang]");
       if (langBtn) {
-        const lang = langBtn.getAttribute("data-lang");
-        document
-          .querySelectorAll("[data-lang]")
-          .forEach((b) => b.classList.remove("active"));
-        document
-          .querySelectorAll(`[data-lang="${lang}"]`)
-          .forEach((b) => b.classList.add("active"));
-
-        if (lang === "both") {
-          document.body.removeAttribute("data-lang");
-        } else {
-          document.body.setAttribute("data-lang", lang || "both");
+        const lang = langBtn.getAttribute("data-lang") || "both";
+        applyLang(lang);
+        try {
+          window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+        } catch {
+          // Ignore storage access failures.
         }
       }
 
       // TOC active state
       if (target.closest(".toc a")) {
-        document
-          .querySelectorAll(".toc a")
-          .forEach((a) => a.classList.remove("active"));
+        document.querySelectorAll(".toc a").forEach((a) => {
+          a.classList.remove("active");
+        });
         target.closest("a")?.classList.add("active");
       }
     };
@@ -142,9 +170,9 @@ export function useGuideLogic() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            document
-              .querySelectorAll(".toc a")
-              .forEach((l) => l.classList.remove("active"));
+            document.querySelectorAll(".toc a").forEach((l) => {
+              l.classList.remove("active");
+            });
             const match = document.querySelector(
               `.toc a[href="#${entry.target.id}"]`,
             );
@@ -158,7 +186,9 @@ export function useGuideLogic() {
     setTimeout(() => {
       document
         .querySelectorAll("h2[id], h3[id], .approach-wrapper[id]")
-        .forEach((s) => observer.observe(s));
+        .forEach((s) => {
+          observer.observe(s);
+        });
     }, 500);
 
     return () => {

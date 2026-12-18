@@ -296,7 +296,7 @@ export default function HomeMouseFX({
         const a = p.life / p.maxLife;
         ctx.save();
         ctx.globalAlpha = a * 0.85;
-        ctx.font = `${p.size}px 'JetBrains Mono', monospace`;
+        ctx.font = `${p.size}px 'Geist Mono', monospace`;
         ctx.fillStyle = a > 0.6 ? "hsl(158,84%,65%)" : "hsl(200,100%,70%)";
         ctx.shadowBlur = 6 * a;
         ctx.shadowColor = "hsl(158,84%,50%)";
