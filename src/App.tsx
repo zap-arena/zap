@@ -36,6 +36,7 @@ import LoginPage from "./pages/LoginPage";
 import QuizListPage from "./pages/QuizListPage";
 import QuizTakingPage from "./pages/QuizTakingPage";
 import RegisterPage from "./pages/RegisterPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import SqlWorkflowPage from "./pages/SqlWorkflowPage";
 import WorkflowPuzzlePage from "./pages/WorkflowPuzzlePage";
 import { useAuth } from "./store/auth";
@@ -113,6 +114,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/contest/:slug" element={<ContestEntryPage />} />
 
           {/* Authenticated user */}

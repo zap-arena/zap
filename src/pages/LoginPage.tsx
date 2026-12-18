@@ -129,15 +129,17 @@ export default function LoginPage() {
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center justify-between pl-1">
-                <label className="text-sm font-medium text-muted-foreground">
-                  Password
-                </label>
-                {/* <Link
-                  to="/forgot-password"
-                  className="text-xs text-primary hover:underline"
-                >
-                  Forgot password?
-                </Link> */}
+                <div className="flex items-center justify-between pl-1">
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Password
+                  </label>
+                  <Link
+                    to="/forgot-password"
+                    className="text-xs text-primary hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
               </div>
               <div className="relative">
                 <Input
