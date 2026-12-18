@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Plus Jakarta Sans", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        mono: ["Geist Mono", "monospace"],
         display: ["Plus Jakarta Sans", "sans-serif"],
       },
       colors: {

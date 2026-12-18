@@ -506,7 +506,7 @@ export default function RecursionVisualizer<TInput = number[]>({
                               y={node.y + fontSize * 0.35}
                               textAnchor="middle"
                               fontSize={fontSize}
-                              fontFamily="'JetBrains Mono', monospace"
+                              fontFamily="'Geist Mono', monospace"
                               fill={style.text}
                             >
                               {node.label}
@@ -527,7 +527,7 @@ export default function RecursionVisualizer<TInput = number[]>({
                                 textAnchor="middle"
                                 fontSize={fontSize}
                                 fontWeight={700}
-                                fontFamily="'JetBrains Mono', monospace"
+                                fontFamily="'Geist Mono', monospace"
                                 fill={style.text}
                               >
                                 {node.value}
@@ -714,7 +714,7 @@ export default function RecursionVisualizer<TInput = number[]>({
                 </div>
                 <div
                   style={{
-                    fontFamily: "'JetBrains Mono', 'Courier New', monospace",
+                    fontFamily: "'Geist Mono', 'Courier New', monospace",
                     fontSize: 12.5,
                     lineHeight: 1.9,
                   }}

@@ -1182,7 +1182,7 @@ export default function AlgoVisualizer<TInput = number[]>({
                 </div>
                 <div
                   style={{
-                    fontFamily: "'JetBrains Mono', 'Courier New', monospace",
+                    fontFamily: "'Geist Mono', 'Courier New', monospace",
                     fontSize: 12.5,
                     lineHeight: 1.9,
                   }}

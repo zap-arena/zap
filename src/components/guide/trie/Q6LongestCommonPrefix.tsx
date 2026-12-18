@@ -1,4 +1,5 @@
 import CodeColumn from "../CodeColumn";
+import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { longestCommonPrefixApproaches } from "../trieVisualizations";
 
@@ -9,6 +10,7 @@ export default function Q6LongestCommonPrefix() {
         <span className="q-index">06</span>
         <h2>Longest Common Prefix</h2>
         <span className="level-badge basic">Easy</span>
+        <QuickLangSwitch />
       </div>
       <p className="prompt">
         <b>Longest Common Prefix.</b> Given an array of strings, return the
@@ -34,12 +36,11 @@ export default function Q6LongestCommonPrefix() {
         inputLabel="Words"
       />
 
-      <div className="approach-block" id="q6-trie" style={{ marginTop: 18 }}>
-        <div
-          className="code-label"
-          style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
-        >
-          Approach 1 · Trie Walk · Count Children
+      <div className="approach-block" id="q6-trie">
+        <div className="approach-title">
+          <span className="approach-badge">Approach 1</span>
+          <span className="approach-name">Trie Walk · Count Children</span>
+          <QuickLangSwitch compact />
         </div>
         <div className="complexity">
           Time: <b>O(total characters)</b> to build + <b>O(L)</b> to walk ·
@@ -49,83 +50,82 @@ export default function Q6LongestCommonPrefix() {
           <CodeColumn
             lang="java"
             code={`class TrieNode {
-        Map<Character, TrieNode> children = new HashMap<>();
-        boolean isEndOfWord = false;
+    Map<Character, TrieNode> children = new HashMap<>();
+    boolean isEndOfWord = false;
+}
+
+class Solution {
+    public String longestCommonPrefix(String[] words) {
+        TrieNode root = new TrieNode();
+        for (String word : words) {
+            TrieNode current = root;
+            for (char ch : word.toCharArray()) {
+                if (!current.children.containsKey(ch)) {
+                    current.children.put(ch, new TrieNode());
+                }
+                current = current.children.get(ch);
+            }
+            current.isEndOfWord = true;
+        }
+
+        StringBuilder prefix = new StringBuilder();
+        TrieNode current = root;
+        while (!current.isEndOfWord && current.children.size() == 1) {
+            Map.Entry<Character, TrieNode> edge =
+                current.children.entrySet().iterator().next();
+            prefix.append(edge.getKey());
+            current = edge.getValue();
+        }
+        return prefix.toString();
     }
 
-    class Solution {
-        public String longestCommonPrefix(String[] words) {
-            TrieNode root = new TrieNode();
-            for (String word : words) {
-                TrieNode current = root;
-                for (char ch : word.toCharArray()) {
-                    if (!current.children.containsKey(ch)) {
-                        current.children.put(ch, new TrieNode());
-                    }
-                    current = current.children.get(ch);
-                }
-                current.isEndOfWord = true;
-            }
-
-            StringBuilder prefix = new StringBuilder();
-            TrieNode current = root;
-            while (!current.isEndOfWord && current.children.size() == 1) {
-                Map.Entry<Character, TrieNode> edge =
-                    current.children.entrySet().iterator().next();
-                prefix.append(edge.getKey());
-                current = edge.getValue();
-            }
-            return prefix.toString();
-        }
-
-        public static void main(String[] args) {
-            Solution solution = new Solution();
-            String[] words = {"flower", "flow", "flight"};
-            System.out.println(solution.longestCommonPrefix(words)); // fl
-        }
-    }`}
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        String[] words = {"flower", "flow", "flight"};
+        System.out.println(solution.longestCommonPrefix(words)); // fl
+    }
+}`}
           />
           <CodeColumn
             lang="py"
             code={`class TrieNode:
-        def __init__(self):
-            self.children = {}
-            self.is_end_of_word = False
+    def __init__(self):
+        self.children = {}
+        self.is_end_of_word = False
 
 
-    class Solution:
-        def longestCommonPrefix(self, words):
-            root = TrieNode()
-            for word in words:
-                current = root
-                for char in word:
-                    if char not in current.children:
-                        current.children[char] = TrieNode()
-                    current = current.children[char]
-                current.is_end_of_word = True
-
-            prefix = ""
+class Solution:
+    def longestCommonPrefix(self, words):
+        root = TrieNode()
+        for word in words:
             current = root
-            while not current.is_end_of_word and len(current.children) == 1:
-                char, child = next(iter(current.children.items()))
-                prefix += char
-                current = child
-            return prefix
+            for char in word:
+                if char not in current.children:
+                    current.children[char] = TrieNode()
+                current = current.children[char]
+            current.is_end_of_word = True
+
+        prefix = ""
+        current = root
+        while not current.is_end_of_word and len(current.children) == 1:
+            char, child = next(iter(current.children.items()))
+            prefix += char
+            current = child
+        return prefix
 
 
-    if __name__ == "__main__":
-        solution = Solution()
-        print(solution.longestCommonPrefix(["flower", "flow", "flight"]))  # fl`}
+if __name__ == "__main__":
+    solution = Solution()
+    print(solution.longestCommonPrefix(["flower", "flow", "flight"]))  # fl`}
           />
         </div>
       </div>
 
-      <div className="approach-block" id="q6-scan" style={{ marginTop: 22 }}>
-        <div
-          className="code-label"
-          style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
-        >
-          Approach 2 · Vertical Scanning
+      <div className="approach-block" id="q6-scan">
+        <div className="approach-title">
+          <span className="approach-badge">Approach 2</span>
+          <span className="approach-name">Vertical Scanning</span>
+          <QuickLangSwitch compact />
         </div>
         <div className="complexity">
           Time: <b>O(n × L)</b> worst case, early exit on first mismatch ·
@@ -135,44 +135,44 @@ export default function Q6LongestCommonPrefix() {
           <CodeColumn
             lang="java"
             code={`class Solution {
-        public String longestCommonPrefix(String[] words) {
-            if (words == null || words.length == 0) return "";
-            String first = words[0];
-            for (int i = 0; i < first.length(); i++) {
-                char ch = first.charAt(i);
-                for (int j = 1; j < words.length; j++) {
-                    if (i >= words[j].length() || words[j].charAt(i) != ch) {
-                        return first.substring(0, i);
-                    }
+    public String longestCommonPrefix(String[] words) {
+        if (words == null || words.length == 0) return "";
+        String first = words[0];
+        for (int i = 0; i < first.length(); i++) {
+            char ch = first.charAt(i);
+            for (int j = 1; j < words.length; j++) {
+                if (i >= words[j].length() || words[j].charAt(i) != ch) {
+                    return first.substring(0, i);
                 }
             }
-            return first;
         }
+        return first;
+    }
 
-        public static void main(String[] args) {
-            Solution solution = new Solution();
-            String[] words = {"flower", "flow", "flight"};
-            System.out.println(solution.longestCommonPrefix(words)); // fl
-        }
-    }`}
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        String[] words = {"flower", "flow", "flight"};
+        System.out.println(solution.longestCommonPrefix(words)); // fl
+    }
+}`}
           />
           <CodeColumn
             lang="py"
             code={`class Solution:
-        def longestCommonPrefix(self, words):
-            if not words:
-                return ""
-            first = words[0]
-            for index, char in enumerate(first):
-                for word in words[1:]:
-                    if index >= len(word) or word[index] != char:
-                        return first[:index]
-            return first
+    def longestCommonPrefix(self, words):
+        if not words:
+            return ""
+        first = words[0]
+        for index, char in enumerate(first):
+            for word in words[1:]:
+                if index >= len(word) or word[index] != char:
+                    return first[:index]
+        return first
 
 
-    if __name__ == "__main__":
-        solution = Solution()
-        print(solution.longestCommonPrefix(["flower", "flow", "flight"]))  # fl`}
+if __name__ == "__main__":
+    solution = Solution()
+    print(solution.longestCommonPrefix(["flower", "flow", "flight"]))  # fl`}
           />
         </div>
       </div>

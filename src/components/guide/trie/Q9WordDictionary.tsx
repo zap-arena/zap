@@ -1,4 +1,5 @@
 import CodeColumn from "../CodeColumn";
+import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { addAndSearchApproaches } from "../trieVisualizations";
 
@@ -9,6 +10,7 @@ export default function Q9WordDictionary() {
         <span className="q-index">09</span>
         <h2>Word Dictionary with Wildcard Support</h2>
         <span className="level-badge medium">Medium</span>
+        <QuickLangSwitch />
       </div>
       <p className="prompt">
         <b>Word Dictionary with Wildcard Support.</b> Design a data structure
@@ -38,12 +40,11 @@ export default function Q9WordDictionary() {
         queryLabel="Search pattern"
       />
 
-      <div className="approach-block" id="q9-rec" style={{ marginTop: 18 }}>
-        <div
-          className="code-label"
-          style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
-        >
-          Approach 1 · Recursive Wildcard DFS
+      <div className="approach-block" id="q9-rec">
+        <div className="approach-title">
+          <span className="approach-badge">Approach 1</span>
+          <span className="approach-name">Recursive Wildcard DFS</span>
+          <QuickLangSwitch compact />
         </div>
         <div className="complexity">
           Time: <b>O(26^wildcards × L)</b> worst case · Space: <b>O(L)</b>{" "}
@@ -53,106 +54,105 @@ export default function Q9WordDictionary() {
           <CodeColumn
             lang="java"
             code={`class TrieNode {
-        Map<Character, TrieNode> children = new HashMap<>();
-        boolean isEndOfWord = false;
+    Map<Character, TrieNode> children = new HashMap<>();
+    boolean isEndOfWord = false;
+}
+
+class WordDictionary {
+    private final TrieNode root = new TrieNode();
+
+    public void addWord(String word) {
+        TrieNode current = root;
+        for (char ch : word.toCharArray()) {
+            if (!current.children.containsKey(ch)) {
+                current.children.put(ch, new TrieNode());
+            }
+            current = current.children.get(ch);
+        }
+        current.isEndOfWord = true;
     }
 
-    class WordDictionary {
-        private final TrieNode root = new TrieNode();
+    public boolean search(String word) {
+        return matches(root, word, 0);
+    }
 
-        public void addWord(String word) {
-            TrieNode current = root;
-            for (char ch : word.toCharArray()) {
-                if (!current.children.containsKey(ch)) {
-                    current.children.put(ch, new TrieNode());
-                }
-                current = current.children.get(ch);
+    private boolean matches(TrieNode current, String word, int index) {
+        if (index == word.length()) return current.isEndOfWord;
+        char ch = word.charAt(index);
+        if (ch == '.') {
+            for (TrieNode child : current.children.values()) {
+                if (matches(child, word, index + 1)) return true;
             }
-            current.isEndOfWord = true;
+            return false;
         }
+        TrieNode child = current.children.get(ch);
+        return child != null && matches(child, word, index + 1);
+    }
 
-        public boolean search(String word) {
-            return matches(root, word, 0);
-        }
-
-        private boolean matches(TrieNode current, String word, int index) {
-            if (index == word.length()) return current.isEndOfWord;
-            char ch = word.charAt(index);
-            if (ch == '.') {
-                for (TrieNode child : current.children.values()) {
-                    if (matches(child, word, index + 1)) return true;
-                }
-                return false;
-            }
-            TrieNode child = current.children.get(ch);
-            return child != null && matches(child, word, index + 1);
-        }
-
-        public static void main(String[] args) {
-            WordDictionary dictionary = new WordDictionary();
-            dictionary.addWord("bad");
-            dictionary.addWord("dad");
-            dictionary.addWord("mad");
-            System.out.println(dictionary.search(".ad"));  // true
-            System.out.println(dictionary.search("b.."));  // true
-            System.out.println(dictionary.search("bad.")); // false
-        }
-    }`}
+    public static void main(String[] args) {
+        WordDictionary dictionary = new WordDictionary();
+        dictionary.addWord("bad");
+        dictionary.addWord("dad");
+        dictionary.addWord("mad");
+        System.out.println(dictionary.search(".ad"));  // true
+        System.out.println(dictionary.search("b.."));  // true
+        System.out.println(dictionary.search("bad.")); // false
+    }
+}`}
           />
           <CodeColumn
             lang="py"
             code={`class TrieNode:
-        def __init__(self):
-            self.children = {}
-            self.is_end_of_word = False
+    def __init__(self):
+        self.children = {}
+        self.is_end_of_word = False
 
 
-    class WordDictionary:
-        def __init__(self):
-            self.root = TrieNode()
+class WordDictionary:
+    def __init__(self):
+        self.root = TrieNode()
 
-        def addWord(self, word):
-            current = self.root
-            for char in word:
-                if char not in current.children:
-                    current.children[char] = TrieNode()
-                current = current.children[char]
-            current.is_end_of_word = True
+    def addWord(self, word):
+        current = self.root
+        for char in word:
+            if char not in current.children:
+                current.children[char] = TrieNode()
+            current = current.children[char]
+        current.is_end_of_word = True
 
-        def search(self, word):
-            def matches(current, index):
-                if index == len(word):
-                    return current.is_end_of_word
-                char = word[index]
-                if char == ".":
-                    return any(
-                        matches(child, index + 1)
-                        for child in current.children.values()
-                    )
-                child = current.children.get(char)
-                return child is not None and matches(child, index + 1)
+    def search(self, word):
+        def matches(current, index):
+            if index == len(word):
+                return current.is_end_of_word
+            char = word[index]
+            if char == ".":
+                return any(
+                    matches(child, index + 1)
+                    for child in current.children.values()
+                )
+            child = current.children.get(char)
+            return child is not None and matches(child, index + 1)
 
-            return matches(self.root, 0)
+        return matches(self.root, 0)
 
 
-    if __name__ == "__main__":
-        dictionary = WordDictionary()
-        dictionary.addWord("bad")
-        dictionary.addWord("dad")
-        dictionary.addWord("mad")
-        print(dictionary.search(".ad"))   # True
-        print(dictionary.search("b.."))   # True
-        print(dictionary.search("bad."))  # False`}
+if __name__ == "__main__":
+    dictionary = WordDictionary()
+    dictionary.addWord("bad")
+    dictionary.addWord("dad")
+    dictionary.addWord("mad")
+    print(dictionary.search(".ad"))   # True
+    print(dictionary.search("b.."))   # True
+    print(dictionary.search("bad."))  # False`}
           />
         </div>
       </div>
 
-      <div className="approach-block" id="q9-iter" style={{ marginTop: 22 }}>
-        <div
-          className="code-label"
-          style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
-        >
-          Approach 2 · Iterative Stack Wildcard Search
+      <div className="approach-block" id="q9-iter">
+        <div className="approach-title">
+          <span className="approach-badge">Approach 2</span>
+          <span className="approach-name">Iterative Stack Wildcard Search</span>
+          <QuickLangSwitch compact />
         </div>
         <div className="complexity">
           Time: <b>O(26^wildcards × L)</b> worst case · Space:{" "}
@@ -162,112 +162,112 @@ export default function Q9WordDictionary() {
           <CodeColumn
             lang="java"
             code={`class TrieNode {
-        Map<Character, TrieNode> children = new HashMap<>();
-        boolean isEndOfWord = false;
+    Map<Character, TrieNode> children = new HashMap<>();
+    boolean isEndOfWord = false;
+}
+
+class WordDictionary {
+    private final TrieNode root = new TrieNode();
+
+    public void addWord(String word) {
+        TrieNode current = root;
+        for (char ch : word.toCharArray()) {
+            if (!current.children.containsKey(ch)) {
+                current.children.put(ch, new TrieNode());
+            }
+            current = current.children.get(ch);
+        }
+        current.isEndOfWord = true;
     }
 
-    class WordDictionary {
-        private final TrieNode root = new TrieNode();
+    public boolean search(String word) {
+        Deque<TrieNode> nodes = new ArrayDeque<>();
+        Deque<Integer> indices = new ArrayDeque<>();
+        nodes.push(root);
+        indices.push(0);
 
-        public void addWord(String word) {
-            TrieNode current = root;
-            for (char ch : word.toCharArray()) {
-                if (!current.children.containsKey(ch)) {
-                    current.children.put(ch, new TrieNode());
-                }
-                current = current.children.get(ch);
+        while (!nodes.isEmpty()) {
+            TrieNode current = nodes.pop();
+            int index = indices.pop();
+            if (index == word.length()) {
+                if (current.isEndOfWord) return true;
+                continue;
             }
-            current.isEndOfWord = true;
-        }
-
-        public boolean search(String word) {
-            Deque<TrieNode> nodes = new ArrayDeque<>();
-            Deque<Integer> indices = new ArrayDeque<>();
-            nodes.push(root);
-            indices.push(0);
-
-            while (!nodes.isEmpty()) {
-                TrieNode current = nodes.pop();
-                int index = indices.pop();
-                if (index == word.length()) {
-                    if (current.isEndOfWord) return true;
-                    continue;
+            char ch = word.charAt(index);
+            if (ch == '.') {
+                for (TrieNode child : current.children.values()) {
+                    nodes.push(child);
+                    indices.push(index + 1);
                 }
-                char ch = word.charAt(index);
-                if (ch == '.') {
-                    for (TrieNode child : current.children.values()) {
-                        nodes.push(child);
-                        indices.push(index + 1);
-                    }
-                } else {
-                    TrieNode child = current.children.get(ch);
-                    if (child != null) {
-                        nodes.push(child);
-                        indices.push(index + 1);
-                    }
+            } else {
+                TrieNode child = current.children.get(ch);
+                if (child != null) {
+                    nodes.push(child);
+                    indices.push(index + 1);
                 }
             }
-            return false;
         }
+        return false;
+    }
 
-        public static void main(String[] args) {
-            WordDictionary dictionary = new WordDictionary();
-            dictionary.addWord("bad");
-            dictionary.addWord("dad");
-            dictionary.addWord("mad");
-            System.out.println(dictionary.search(".ad"));  // true
-            System.out.println(dictionary.search("b.."));  // true
-            System.out.println(dictionary.search("bad.")); // false
-        }
-    }`}
+    public static void main(String[] args) {
+        WordDictionary dictionary = new WordDictionary();
+        dictionary.addWord("bad");
+        dictionary.addWord("dad");
+        dictionary.addWord("mad");
+        System.out.println(dictionary.search(".ad"));  // true
+        System.out.println(dictionary.search("b.."));  // true
+        System.out.println(dictionary.search("bad.")); // false
+    }
+}`}
           />
           <CodeColumn
             lang="py"
             code={`class TrieNode:
-        def __init__(self):
-            self.children = {}
-            self.is_end_of_word = False
+    def __init__(self):
+        self.children = {}
+        self.is_end_of_word = False
 
 
-    class WordDictionary:
-        def __init__(self):
-            self.root = TrieNode()
+class WordDictionary:
+    def __init__(self):
+        self.root = TrieNode()
 
-        def addWord(self, word):
-            current = self.root
-            for char in word:
-                if char not in current.children:
-                    current.children[char] = TrieNode()
-                current = current.children[char]
-            current.is_end_of_word = True
+    def addWord(self, word):
+        current = self.root
+        for char in word:
+            if char not in current.children:
+                current.children[char] = TrieNode()
+            current = current.children[char]
+        current.is_end_of_word = True
 
-        def search(self, word):
-            stack = [(self.root, 0)]
-            while stack:
-                current, index = stack.pop()
-                if index == len(word):
-                    if current.is_end_of_word:
-                        return True
-                    continue
-                char = word[index]
-                if char == ".":
-                    for child in current.children.values():
-                        stack.append((child, index + 1))
-                else:
-                    child = current.children.get(char)
-                    if child is not None:
-                        stack.append((child, index + 1))
-            return False
+    def search(self, word):
+        stack = [(self.root, 0)]
+        while stack:
+            current, index = stack.pop()
+            if index == len(word):
+                if current.is_end_of_word:
+                    return True
+                continue
+            char = word[index]
+            if char == ".":
+                for child in current.children.values():
+                    stack.append((child, index + 1))
+            else:
+                child = current.children.get(char)
+                if child is not None:
+                    stack.append((child, index + 1))
+        return False
 
 
-    if __name__ == "__main__":
-        dictionary = WordDictionary()
-        dictionary.addWord("bad")
-        dictionary.addWord("dad")
-        dictionary.addWord("mad")
-        print(dictionary.search(".ad"))   # True
-        print(dictionary.search("b.."))   # True
-        print(dictionary.search("bad."))  # False`}
+if __name__ == "__main__":
+    dictionary = WordDictionary()
+    dictionary.addWord("bad")
+    dictionary.addWord("dad")
+    dictionary.addWord("mad")
+    print(dictionary.search(".ad"))   # True
+    print(dictionary.search("b.."))   # True
+    print(dictionary.search("bad."))  # False`}
           />
         </div>
       </div>

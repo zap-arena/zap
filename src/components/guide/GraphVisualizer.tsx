@@ -441,7 +441,7 @@ export default function GraphVisualizer({
               color: "#e6edf3",
               width: "min(300px, 55vw)",
               fontSize: 13,
-              fontFamily: "'JetBrains Mono', monospace",
+              fontFamily: "'Geist Mono', monospace",
             }}
           />
         </label>
@@ -691,7 +691,7 @@ export default function GraphVisualizer({
                               textAnchor="middle"
                               fontSize={11}
                               fontWeight={700}
-                              fontFamily="'JetBrains Mono', monospace"
+                              fontFamily="'Geist Mono', monospace"
                               fill={
                                 edge.state === "idle" ? "#8b949e" : style.stroke
                               }
@@ -722,7 +722,7 @@ export default function GraphVisualizer({
                           textAnchor="middle"
                           fontSize={14}
                           fontWeight={700}
-                          fontFamily="'JetBrains Mono', monospace"
+                          fontFamily="'Geist Mono', monospace"
                           fill={style.text}
                         >
                           {node.label}
@@ -734,7 +734,7 @@ export default function GraphVisualizer({
                             textAnchor="middle"
                             fontSize={11}
                             fontWeight={600}
-                            fontFamily="'JetBrains Mono', monospace"
+                            fontFamily="'Geist Mono', monospace"
                             fill="#8b949e"
                           >
                             {node.note}
@@ -784,7 +784,7 @@ export default function GraphVisualizer({
                         color: "#c9d1d9",
                         fontSize: 12,
                         fontWeight: 600,
-                        fontFamily: "'JetBrains Mono', monospace",
+                        fontFamily: "'Geist Mono', monospace",
                       }}
                     >
                       {entry}
@@ -831,7 +831,7 @@ export default function GraphVisualizer({
                         color: "#a7f3d0",
                         fontSize: 12,
                         fontWeight: 700,
-                        fontFamily: "'JetBrains Mono', monospace",
+                        fontFamily: "'Geist Mono', monospace",
                       }}
                     >
                       {value}
@@ -962,7 +962,7 @@ export default function GraphVisualizer({
                 </div>
                 <div
                   style={{
-                    fontFamily: "'JetBrains Mono', 'Courier New', monospace",
+                    fontFamily: "'Geist Mono', 'Courier New', monospace",
                     fontSize: 12.5,
                     lineHeight: 1.9,
                     overflowX: "auto",

@@ -162,7 +162,7 @@ function WaterfallCanvas() {
         col.opacity = col.baseOpacity + col.glow * 0.28;
         const opacityBoost = isLight ? 2.4 : 1;
 
-        ctx.font = `${col.fontSize}px 'JetBrains Mono', monospace`;
+        ctx.font = `${col.fontSize}px 'Geist Mono', monospace`;
         col.fragments.forEach((frag, idx) => {
           const fy = col.y + idx * col.gap;
           if (fy < -20 || fy > canvas.height + 20) return;

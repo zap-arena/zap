@@ -26,10 +26,15 @@ export default function TrieBasicsDsaGuidePage() {
           >
             ← Course index
           </a>
-          <div className="sidebar-title">Tries - Basics</div>
+          <div className="sidebar-head">
+            <span className="sidebar-eyebrow">Interactive Course</span>
+            <div className="sidebar-title">Tries - Basics</div>
+            <p className="sidebar-meta">10 problems · 2 levels</p>
+          </div>
           <div className="side-group">
             <div className="side-group-label">
-              Level 1 · Basic Implementation
+              <span className="side-level">Level 1</span>
+              <span className="side-level-name">Basic Implementation</span>
             </div>
             <a className="side-link" href="#q1">
               01 · Implement Trie
@@ -49,7 +54,8 @@ export default function TrieBasicsDsaGuidePage() {
           </div>
           <div className="side-group">
             <div className="side-group-label">
-              Level 2 · String Trie Applications
+              <span className="side-level">Level 2</span>
+              <span className="side-level-name">String Trie Applications</span>
             </div>
             <a className="side-link" href="#q6">
               06 · Longest Common Prefix
@@ -79,6 +85,10 @@ export default function TrieBasicsDsaGuidePage() {
               <span className="sub">LeetCode practice · Java &amp; Python</span>
             </div>
             <div className="top-actions">
+              <span className="study-pill">
+                <span className="study-pill-dot" aria-hidden="true" />
+                Interactive guide
+              </span>
               <div
                 className="lang-switch"
                 id="langSwitch"
@@ -107,7 +117,12 @@ export default function TrieBasicsDsaGuidePage() {
             <button type="button" id="prevQuestionBtn">
               ← Previous
             </button>
-            <span className="question-nav-progress" id="questionProgress" />
+            <div className="question-nav-progress-wrap">
+              <span className="question-nav-progress" id="questionProgress" />
+              <div className="question-nav-track" aria-hidden="true">
+                <span id="questionProgressFill" />
+              </div>
+            </div>
             <button type="button" id="nextQuestionBtn">
               Next →
             </button>

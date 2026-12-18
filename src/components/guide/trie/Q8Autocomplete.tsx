@@ -1,4 +1,5 @@
 import CodeColumn from "../CodeColumn";
+import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { searchSuggestionsApproaches } from "../trieVisualizations";
 
@@ -9,6 +10,7 @@ export default function Q8Autocomplete() {
         <span className="q-index">08</span>
         <h2>Implement Autocomplete</h2>
         <span className="level-badge medium">Medium</span>
+        <QuickLangSwitch />
       </div>
       <p className="prompt">
         <b>Implement Autocomplete.</b> Given a list of known products and the
@@ -40,12 +42,11 @@ export default function Q8Autocomplete() {
         queryLabel="Typed text"
       />
 
-      <div className="approach-block" id="q8-trie" style={{ marginTop: 18 }}>
-        <div
-          className="code-label"
-          style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
-        >
-          Approach 1 · Trie + Lexicographic DFS
+      <div className="approach-block" id="q8-trie">
+        <div className="approach-title">
+          <span className="approach-badge">Approach 1</span>
+          <span className="approach-name">Trie + Lexicographic DFS</span>
+          <QuickLangSwitch compact />
         </div>
         <div className="complexity">
           Time: <b>O(total product characters + typed characters + 3 × L)</b> ·
@@ -55,122 +56,121 @@ export default function Q8Autocomplete() {
           <CodeColumn
             lang="java"
             code={`class TrieNode {
-        Map<Character, TrieNode> children = new HashMap<>();
-        boolean isEndOfWord = false;
+    Map<Character, TrieNode> children = new HashMap<>();
+    boolean isEndOfWord = false;
+}
+
+class Solution {
+    public List<List<String>> suggestedProducts(
+            String[] products, String searchWord) {
+        TrieNode root = new TrieNode();
+        for (String product : products) {
+            TrieNode current = root;
+            for (char ch : product.toCharArray()) {
+                if (!current.children.containsKey(ch)) {
+                    current.children.put(ch, new TrieNode());
+                }
+                current = current.children.get(ch);
+            }
+            current.isEndOfWord = true;
+        }
+
+        List<List<String>> answer = new ArrayList<>();
+        TrieNode current = root;
+        StringBuilder prefix = new StringBuilder();
+        for (char ch : searchWord.toCharArray()) {
+            prefix.append(ch);
+            current = current == null ? null : current.children.get(ch);
+            List<String> suggestions = new ArrayList<>();
+            if (current != null) {
+                collect(current, new StringBuilder(prefix), suggestions);
+            }
+            answer.add(suggestions);
+        }
+        return answer;
     }
 
-    class Solution {
-        public List<List<String>> suggestedProducts(
-                String[] products, String searchWord) {
-            TrieNode root = new TrieNode();
-            for (String product : products) {
-                TrieNode current = root;
-                for (char ch : product.toCharArray()) {
-                    if (!current.children.containsKey(ch)) {
-                        current.children.put(ch, new TrieNode());
-                    }
-                    current = current.children.get(ch);
-                }
-                current.isEndOfWord = true;
-            }
-
-            List<List<String>> answer = new ArrayList<>();
-            TrieNode current = root;
-            StringBuilder prefix = new StringBuilder();
-            for (char ch : searchWord.toCharArray()) {
-                prefix.append(ch);
-                current = current == null ? null : current.children.get(ch);
-                List<String> suggestions = new ArrayList<>();
-                if (current != null) {
-                    collect(current, new StringBuilder(prefix), suggestions);
-                }
-                answer.add(suggestions);
-            }
-            return answer;
+    private void collect(TrieNode current, StringBuilder prefix,
+                         List<String> result) {
+        if (result.size() == 3) return;
+        if (current.isEndOfWord) result.add(prefix.toString());
+        List<Character> keys = new ArrayList<>(current.children.keySet());
+        Collections.sort(keys);
+        for (char ch : keys) {
+            prefix.append(ch);
+            collect(current.children.get(ch), prefix, result);
+            prefix.deleteCharAt(prefix.length() - 1);
         }
+    }
 
-        private void collect(TrieNode current, StringBuilder prefix,
-                             List<String> result) {
-            if (result.size() == 3) return;
-            if (current.isEndOfWord) result.add(prefix.toString());
-            List<Character> keys = new ArrayList<>(current.children.keySet());
-            Collections.sort(keys);
-            for (char ch : keys) {
-                prefix.append(ch);
-                collect(current.children.get(ch), prefix, result);
-                prefix.deleteCharAt(prefix.length() - 1);
-            }
-        }
-
-        public static void main(String[] args) {
-            Solution solution = new Solution();
-            String[] products = {
-                "mobile", "mouse", "moneypot", "monitor", "mousepad"
-            };
-            System.out.println(
-                solution.suggestedProducts(products, "mouse")
-            );
-            // [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-            //  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]
-        }
-    }`}
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        String[] products = {
+            "mobile", "mouse", "moneypot", "monitor", "mousepad"
+        };
+        System.out.println(
+            solution.suggestedProducts(products, "mouse")
+        );
+        // [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
+        //  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]
+    }
+}`}
           />
           <CodeColumn
             lang="py"
             code={`class TrieNode:
-        def __init__(self):
-            self.children = {}
-            self.is_end_of_word = False
+    def __init__(self):
+        self.children = {}
+        self.is_end_of_word = False
 
 
-    class Solution:
-        def suggestedProducts(self, products, searchWord):
-            root = TrieNode()
-            for product in products:
-                current = root
-                for char in product:
-                    if char not in current.children:
-                        current.children[char] = TrieNode()
-                    current = current.children[char]
-                current.is_end_of_word = True
-
-            def collect(current, prefix, result):
-                if len(result) == 3:
-                    return
-                if current.is_end_of_word:
-                    result.append(prefix)
-                for char in sorted(current.children):
-                    collect(current.children[char], prefix + char, result)
-
-            answer = []
+class Solution:
+    def suggestedProducts(self, products, searchWord):
+        root = TrieNode()
+        for product in products:
             current = root
-            prefix = ""
-            for char in searchWord:
-                prefix += char
-                current = current.children.get(char) if current else None
-                suggestions = []
-                if current is not None:
-                    collect(current, prefix, suggestions)
-                answer.append(suggestions)
-            return answer
+            for char in product:
+                if char not in current.children:
+                    current.children[char] = TrieNode()
+                current = current.children[char]
+            current.is_end_of_word = True
+
+        def collect(current, prefix, result):
+            if len(result) == 3:
+                return
+            if current.is_end_of_word:
+                result.append(prefix)
+            for char in sorted(current.children):
+                collect(current.children[char], prefix + char, result)
+
+        answer = []
+        current = root
+        prefix = ""
+        for char in searchWord:
+            prefix += char
+            current = current.children.get(char) if current else None
+            suggestions = []
+            if current is not None:
+                collect(current, prefix, suggestions)
+            answer.append(suggestions)
+        return answer
 
 
-    if __name__ == "__main__":
-        solution = Solution()
-        products = ["mobile", "mouse", "moneypot", "monitor", "mousepad"]
-        print(solution.suggestedProducts(products, "mouse"))
-        # [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-        #  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]`}
+if __name__ == "__main__":
+    solution = Solution()
+    products = ["mobile", "mouse", "moneypot", "monitor", "mousepad"]
+    print(solution.suggestedProducts(products, "mouse"))
+    # [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
+    #  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]`}
           />
         </div>
       </div>
 
-      <div className="approach-block" id="q8-binary" style={{ marginTop: 22 }}>
-        <div
-          className="code-label"
-          style={{ marginBottom: 6, fontWeight: 700, fontSize: 13 }}
-        >
-          Approach 2 · Sorted Products + Binary Search
+      <div className="approach-block" id="q8-binary">
+        <div className="approach-title">
+          <span className="approach-badge">Approach 2</span>
+          <span className="approach-name">Sorted Products + Binary Search</span>
+          <QuickLangSwitch compact />
         </div>
         <div className="complexity">
           Time: <b>O(P log P + Q log P + 3Q × L)</b> · Space: <b>O(P)</b> for
@@ -180,79 +180,79 @@ export default function Q8Autocomplete() {
           <CodeColumn
             lang="java"
             code={`class Solution {
-        public List<List<String>> suggestedProducts(
-                String[] products, String searchWord) {
-            Arrays.sort(products);
-            List<List<String>> answer = new ArrayList<>();
-            StringBuilder prefix = new StringBuilder();
-            for (char ch : searchWord.toCharArray()) {
-                prefix.append(ch);
-                String key = prefix.toString();
-                int low = 0;
-                int high = products.length;
-                while (low < high) {
-                    int mid = (low + high) / 2;
-                    if (products[mid].compareTo(key) < 0) {
-                        low = mid + 1;
-                    } else {
-                        high = mid;
-                    }
+    public List<List<String>> suggestedProducts(
+            String[] products, String searchWord) {
+        Arrays.sort(products);
+        List<List<String>> answer = new ArrayList<>();
+        StringBuilder prefix = new StringBuilder();
+        for (char ch : searchWord.toCharArray()) {
+            prefix.append(ch);
+            String key = prefix.toString();
+            int low = 0;
+            int high = products.length;
+            while (low < high) {
+                int mid = (low + high) / 2;
+                if (products[mid].compareTo(key) < 0) {
+                    low = mid + 1;
+                } else {
+                    high = mid;
                 }
-                List<String> suggestions = new ArrayList<>();
-                for (int i = low;
-                        i < products.length && suggestions.size() < 3; i++) {
-                    if (!products[i].startsWith(key)) break;
-                    suggestions.add(products[i]);
-                }
-                answer.add(suggestions);
             }
-            return answer;
+            List<String> suggestions = new ArrayList<>();
+            for (int i = low;
+                    i < products.length && suggestions.size() < 3; i++) {
+                if (!products[i].startsWith(key)) break;
+                suggestions.add(products[i]);
+            }
+            answer.add(suggestions);
         }
+        return answer;
+    }
 
-        public static void main(String[] args) {
-            Solution solution = new Solution();
-            String[] products = {
-                "mobile", "mouse", "moneypot", "monitor", "mousepad"
-            };
-            System.out.println(
-                solution.suggestedProducts(products, "mouse")
-            );
-            // [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-            //  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]
-        }
-    }`}
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        String[] products = {
+            "mobile", "mouse", "moneypot", "monitor", "mousepad"
+        };
+        System.out.println(
+            solution.suggestedProducts(products, "mouse")
+        );
+        // [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
+        //  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]
+    }
+}`}
           />
           <CodeColumn
             lang="py"
             code={`class Solution:
-        def suggestedProducts(self, products, searchWord):
-            products = sorted(products)
-            answer = []
-            prefix = ""
-            for char in searchWord:
-                prefix += char
-                low, high = 0, len(products)
-                while low < high:
-                    mid = (low + high) // 2
-                    if products[mid] < prefix:
-                        low = mid + 1
-                    else:
-                        high = mid
-                suggestions = []
-                for product in products[low:]:
-                    if not product.startswith(prefix) or len(suggestions) == 3:
-                        break
-                    suggestions.append(product)
-                answer.append(suggestions)
-            return answer
+    def suggestedProducts(self, products, searchWord):
+        products = sorted(products)
+        answer = []
+        prefix = ""
+        for char in searchWord:
+            prefix += char
+            low, high = 0, len(products)
+            while low < high:
+                mid = (low + high) // 2
+                if products[mid] < prefix:
+                    low = mid + 1
+                else:
+                    high = mid
+            suggestions = []
+            for product in products[low:]:
+                if not product.startswith(prefix) or len(suggestions) == 3:
+                    break
+                suggestions.append(product)
+            answer.append(suggestions)
+        return answer
 
 
-    if __name__ == "__main__":
-        solution = Solution()
-        products = ["mobile", "mouse", "moneypot", "monitor", "mousepad"]
-        print(solution.suggestedProducts(products, "mouse"))
-        # [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-        #  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]`}
+if __name__ == "__main__":
+    solution = Solution()
+    products = ["mobile", "mouse", "moneypot", "monitor", "mousepad"]
+    print(solution.suggestedProducts(products, "mouse"))
+    # [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
+    #  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]`}
           />
         </div>
       </div>

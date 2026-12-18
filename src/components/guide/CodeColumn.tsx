@@ -1,3 +1,4 @@
+import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 async function copyText(text: string): Promise<boolean> {
@@ -25,6 +26,159 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
+const JAVA_KEYWORDS = new Set([
+  "abstract",
+  "boolean",
+  "break",
+  "byte",
+  "case",
+  "catch",
+  "char",
+  "class",
+  "continue",
+  "default",
+  "do",
+  "double",
+  "else",
+  "enum",
+  "extends",
+  "final",
+  "finally",
+  "float",
+  "for",
+  "if",
+  "implements",
+  "import",
+  "instanceof",
+  "int",
+  "interface",
+  "long",
+  "native",
+  "new",
+  "null",
+  "package",
+  "private",
+  "protected",
+  "public",
+  "record",
+  "return",
+  "short",
+  "static",
+  "super",
+  "switch",
+  "synchronized",
+  "this",
+  "throw",
+  "throws",
+  "transient",
+  "true",
+  "false",
+  "try",
+  "var",
+  "void",
+  "volatile",
+  "while",
+]);
+
+const PY_KEYWORDS = new Set([
+  "False",
+  "None",
+  "True",
+  "and",
+  "as",
+  "assert",
+  "async",
+  "await",
+  "break",
+  "class",
+  "continue",
+  "def",
+  "del",
+  "elif",
+  "else",
+  "except",
+  "finally",
+  "for",
+  "from",
+  "global",
+  "if",
+  "import",
+  "in",
+  "is",
+  "lambda",
+  "nonlocal",
+  "not",
+  "or",
+  "pass",
+  "raise",
+  "return",
+  "self",
+  "try",
+  "while",
+  "with",
+  "yield",
+]);
+
+const TOKEN_RE =
+  /(\/\/[^\n]*|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+
+function classify(token: string, lang: "java" | "py", rest: string) {
+  if (token.startsWith("//") || token.startsWith("#")) return "comment";
+  if (token.startsWith('"') || token.startsWith("'")) return "string";
+  if (token.startsWith("@")) return "annotation";
+  if (/^\d/.test(token)) return "number";
+  if ((lang === "java" ? JAVA_KEYWORDS : PY_KEYWORDS).has(token)) {
+    return "keyword";
+  }
+  if (/^[A-Z]/.test(token)) return "type";
+  if (rest.trimStart().startsWith("(")) return "function";
+  return "plain";
+}
+
+function highlightLine(line: string, lang: "java" | "py"): ReactNode[] {
+  const out: ReactNode[] = [];
+  let lastIndex = 0;
+  let key = 0;
+
+  for (const match of line.matchAll(TOKEN_RE)) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      out.push(line.slice(lastIndex, index));
+    }
+    const token = match[0];
+    const rest = line.slice(index + token.length);
+    const kind = classify(token, lang, rest);
+    out.push(
+      <span key={`tok-${key++}`} className={`code-tok ${kind}`}>
+        {token}
+      </span>,
+    );
+    lastIndex = index + token.length;
+  }
+  if (lastIndex < line.length) {
+    out.push(line.slice(lastIndex));
+  }
+  return out;
+}
+
+function renderCodeLines(code: string, lang: "java" | "py"): ReactNode[] {
+  return code.split("\n").map((line, index) => {
+    const leading = line.match(/^\s*/)?.[0] ?? "";
+    const trimmed = line.slice(leading.length);
+    const indent = leading.replace(/\t/g, "    ").length;
+    return (
+      <span
+        // Lines are static per snippet; index is stable.
+        key={`line-${index}`}
+        className="code-line"
+        style={{ "--indent": indent } as CSSProperties}
+      >
+        {trimmed ? highlightLine(trimmed, lang) : "\u00a0"}
+      </span>
+    );
+  });
+}
+
 export default function CodeColumn({
   lang,
   code,
@@ -36,6 +190,7 @@ export default function CodeColumn({
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef<number | null>(null);
   const label = lang === "java" ? "Java" : "Python";
+  const lineCount = code.trimEnd().split("\n").length;
 
   useEffect(() => {
     return () => {
@@ -61,7 +216,11 @@ export default function CodeColumn({
   return (
     <div className={`code-col col-${lang}${wrap ? "" : " no-wrap"}`}>
       <div className={`code-label ${lang}`}>
-        <span>{label}</span>
+        <div className="code-lang-id">
+          <span className="code-lang-orb" aria-hidden="true" />
+          <span className="code-lang-name">{label}</span>
+          <span className="code-lang-meta">{lineCount} lines</span>
+        </div>
         <div className="code-label-actions">
           <button
             type="button"
@@ -114,7 +273,7 @@ export default function CodeColumn({
         </div>
       </div>
       <pre className="code-panel">
-        <code>{code}</code>
+        <code>{renderCodeLines(code, lang)}</code>
       </pre>
     </div>
   );

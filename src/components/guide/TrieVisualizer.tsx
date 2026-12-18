@@ -318,7 +318,7 @@ export default function TrieVisualizer({
                 textAnchor="middle"
                 fontSize={fontSize}
                 fontWeight={700}
-                fontFamily="'JetBrains Mono', monospace"
+                fontFamily="'Geist Mono', monospace"
                 fill={style.text}
               >
                 {node.label}
@@ -329,7 +329,7 @@ export default function TrieVisualizer({
                   y={node.y + radius + noteFont + 6}
                   textAnchor="middle"
                   fontSize={noteFont}
-                  fontFamily="'JetBrains Mono', monospace"
+                  fontFamily="'Geist Mono', monospace"
                   fill="#9db2cf"
                 >
                   {node.note}
