@@ -1,0 +1,133 @@
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { useSnow } from "../store/snow";
+
+interface Flake {
+  x: number;
+  y: number;
+  radius: number;
+  speed: number;
+  drift: number;
+  sway: number;
+  phase: number;
+  alpha: number;
+  star: boolean;
+}
+
+function createFlake(width: number, height: number, randomY = true): Flake {
+  const radius = 0.7 + Math.random() * 1.5;
+  const star = radius > 1.7 && Math.random() < 0.35;
+  return {
+    x: Math.random() * width,
+    y: randomY ? Math.random() * height : -10,
+    radius,
+    speed: 11 + Math.random() * 22,
+    drift: -6 + Math.random() * 12,
+    sway: 8 + Math.random() * 16,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.16 + Math.random() * 0.28,
+    star,
+  };
+}
+
+export default function Snowfall() {
+  const { enabled } = useSnow();
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let flakes: Flake[] = [];
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.max(26, Math.min(64, Math.round(width / 30)));
+      flakes = Array.from({ length: count }, () => createFlake(width, height));
+    };
+
+    const draw = (dt: number) => {
+      const dark = document.documentElement.classList.contains("dark");
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = dark ? "#ffffff" : "#64748b";
+
+      for (const flake of flakes) {
+        if (!reduceMotion) {
+          flake.phase += dt * (0.55 + flake.radius * 0.12);
+          flake.y += flake.speed * dt;
+          flake.x +=
+            (flake.drift + Math.sin(flake.phase) * flake.sway * 0.35) * dt;
+          if (flake.y > height + 8) {
+            flake.y = -8;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x < -10) flake.x = width + 10;
+          if (flake.x > width + 10) flake.x = -10;
+        }
+
+        ctx.globalAlpha = flake.alpha * (dark ? 1 : 0.72);
+        if (flake.star) {
+          const arm = flake.radius * 2.1;
+          ctx.strokeStyle = dark ? "#ffffff" : "#64748b";
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(flake.x - arm, flake.y);
+          ctx.lineTo(flake.x + arm, flake.y);
+          ctx.moveTo(flake.x, flake.y - arm);
+          ctx.lineTo(flake.x, flake.y + arm);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      draw(dt);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    resize();
+    if (reduceMotion) {
+      draw(0);
+    } else {
+      rafId = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", resize);
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(rafId);
+    };
+  }, [enabled]);
+
+  if (!enabled) return null;
+
+  return createPortal(
+    <canvas ref={canvasRef} className="snowfall-canvas" />,
+    document.body,
+  );
+}

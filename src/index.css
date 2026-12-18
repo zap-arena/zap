@@ -3007,6 +3007,17 @@ body[data-lang="py"] .code-split {
   line-height: 1.55;
 }
 
+/* ---------- Christmas snowfall overlay ---------- */
+.snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  user-select: none;
+}
+
 @media (max-width: 720px) {
   .course-index-container {
     padding: 18px 16px 80px;
