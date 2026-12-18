@@ -1,5 +1,15 @@
-import type React from "react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  RotateCcw,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 
 export interface TreeVizNode {
   /** heap index of the node in the conceptual complete tree (root = 0) */
@@ -68,9 +78,9 @@ interface TreeVisualizerProps {
 }
 
 const TAG_STYLE: Record<TreeTag["tone"], { bg: string; text: string }> = {
-  info: { bg: "#1f3a6e", text: "#58a6ff" },
-  success: { bg: "#1a3a2a", text: "#3fb950" },
-  danger: { bg: "#3a2a1f", text: "#f0883e" },
+  info: { bg: "#1f3a6e", text: "#7cc4ff" },
+  success: { bg: "#143d24", text: "#4ade80" },
+  danger: { bg: "#3d2318", text: "#fbbf24" },
 };
 
 const NODE_STYLE: Record<
@@ -78,33 +88,33 @@ const NODE_STYLE: Record<
   { border: string; bg: string; text: string; legend: string }
 > = {
   idle: {
-    border: "#30363d",
-    bg: "#161b22",
-    text: "#8b949e",
+    border: "#334155",
+    bg: "#111c2e",
+    text: "#94a3b8",
     legend: "not reached",
   },
   active: {
-    border: "#58a6ff",
-    bg: "#0d1f38",
-    text: "#93c5fd",
+    border: "#60a5fa",
+    bg: "#12294a",
+    text: "#dbeafe",
     legend: "current node",
   },
   visited: {
-    border: "#3fb950",
-    bg: "#0d2818",
-    text: "#a7f3d0",
+    border: "#34d399",
+    bg: "#0e2f28",
+    text: "#d1fae5",
     legend: "processed",
   },
   result: {
-    border: "#bc8cff",
-    bg: "#241c38",
-    text: "#d2b3ff",
+    border: "#c084fc",
+    bg: "#2a1b45",
+    text: "#f3e8ff",
     legend: "answer",
   },
   rejected: {
-    border: "#f85149",
-    bg: "#3a1d1d",
-    text: "#ffa198",
+    border: "#fb7185",
+    bg: "#3b1c26",
+    text: "#ffe4e6",
     legend: "violates rule",
   },
 };
@@ -168,6 +178,7 @@ export default function TreeVisualizer({
   const [showLog, setShowLog] = useState(false);
   const [wrapCode, setWrapCode] = useState(true);
   const [panelTab, setPanelTab] = useState<"code" | "explanation">("code");
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const activeRunner = approaches[selectedApproach];
 
@@ -203,6 +214,20 @@ export default function TreeVisualizer({
     return () => clearInterval(timer);
   }, [isPlaying, currentStepIndex, steps.length]);
 
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFullscreen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isFullscreen]);
+
   const handleApply = () => {
     const parsed = parseInput(inputText);
     const nextInput = parsed.length > 0 ? parsed : defaultInput;
@@ -223,35 +248,7 @@ export default function TreeVisualizer({
       ? Math.round((currentStepIndex / (steps.length - 1)) * 100)
       : 0;
 
-  const pillButtonStyle = (
-    variant: "primary" | "secondary",
-    disabled?: boolean,
-  ): React.CSSProperties => ({
-    padding: "8px 18px",
-    borderRadius: 8,
-    border: variant === "secondary" ? "1px solid #30363d" : "none",
-    cursor: disabled ? "not-allowed" : "pointer",
-    fontSize: 13,
-    fontWeight: 600,
-    opacity: disabled ? 0.35 : 1,
-    background: variant === "primary" ? "#1f6feb" : "#21262d",
-    color: variant === "primary" ? "#fff" : "#e6edf3",
-  });
-
   const usedStates = new Set(currentStep?.nodes.map((n) => n.state) ?? []);
-
-  const panelTabStyle = (active: boolean): React.CSSProperties => ({
-    border: `1px solid ${active ? "#1f6feb" : "#30363d"}`,
-    background: active ? "#1f3a6e" : "transparent",
-    color: active ? "#58a6ff" : "#8b949e",
-    borderRadius: 999,
-    padding: "4px 11px",
-    fontSize: 11,
-    fontWeight: 600,
-    cursor: "pointer",
-    fontFamily: "inherit",
-    lineHeight: 1.3,
-  });
 
   const explanationLines = activeRunner?.explanation?.length
     ? activeRunner.explanation
@@ -262,813 +259,550 @@ export default function TreeVisualizer({
         ]
       : [];
 
-  return (
-    <div
-      style={{
-        border: "1px solid #30363d",
-        borderRadius: 14,
-        marginTop: 20,
-        marginBottom: 20,
-        background: "#0d1117",
-        color: "#e6edf3",
-        overflow: "hidden",
-      }}
-    >
-      {/* Header */}
-      <div
-        style={{
-          padding: "16px clamp(12px, 4vw, 22px)",
-          borderBottom: "1px solid #21262d",
-          background: "#161b22",
-        }}
+  const treeCanvas = (() => {
+    if (!currentStep) return null;
+    const nodes = currentStep.nodes;
+    if (nodes.length === 0) {
+      return <div className="tree-viz-empty">Empty tree</div>;
+    }
+
+    const xs = nodes.map((n) => n.x);
+    const ys = nodes.map((n) => n.y);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+
+    const byLevel = new Map<number, number[]>();
+    for (const node of nodes) {
+      const level = Math.round(node.y / ROW_HEIGHT);
+      const bucket = byLevel.get(level) ?? [];
+      bucket.push(node.x);
+      byLevel.set(level, bucket);
+    }
+    let minGap = Number.POSITIVE_INFINITY;
+    for (const rowXs of byLevel.values()) {
+      rowXs.sort((a, b) => a - b);
+      for (let i = 1; i < rowXs.length; i++) {
+        minGap = Math.min(minGap, rowXs[i] - rowXs[i - 1]);
+      }
+    }
+
+    const radius = Number.isFinite(minGap)
+      ? Math.max(9, Math.min(26, minGap * 0.34))
+      : 26;
+    const fontSize = Math.max(11, Math.min(16, radius * 0.62));
+    const noteFont = Math.max(10, Math.min(13.5, radius * 0.48));
+    const padX = Math.max(46, radius * 2.15);
+    const top = minY - radius - 18;
+    const bottom = maxY + radius + (noteFont + 26);
+    const viewX = minX - padX;
+    const viewWidth = Math.max(maxX - minX + padX * 2, radius * 4.2);
+    const viewHeight = bottom - top;
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+
+    return (
+      <svg
+        viewBox={`${viewX} ${top} ${viewWidth} ${viewHeight}`}
+        preserveAspectRatio="xMidYMid meet"
+        className="tree-viz-svg"
+        role="img"
+        aria-label={`Binary tree state: ${currentStep.description}`}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            flexWrap: "wrap",
-            marginBottom: 10,
-          }}
-        >
-          <span style={{ fontSize: 16, fontWeight: 700 }}>🌲 {title}</span>
-          <span
-            style={{
-              fontSize: 11,
-              fontWeight: 700,
-              color: "#58a6ff",
-              background: "#1f3a6e",
-              padding: "3px 10px",
-              borderRadius: 20,
-              textTransform: "uppercase",
-              letterSpacing: 0.5,
-            }}
-          >
-            Binary Tree Walkthrough
-          </span>
-        </div>
-
-        {availableApproaches.length > 0 && (
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            {availableApproaches.map((id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setSelectedApproach(id)}
-                style={{
-                  padding: "7px 16px",
-                  borderRadius: 8,
-                  border:
-                    selectedApproach === id
-                      ? "1px solid #58a6ff"
-                      : "1px solid #30363d",
-                  background: selectedApproach === id ? "#1f3a6e" : "#0d1117",
-                  color: selectedApproach === id ? "#58a6ff" : "#8b949e",
-                  cursor: "pointer",
-                  fontSize: 13,
-                  fontWeight: 600,
-                }}
-              >
-                {approaches[id]?.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {activeRunner && (
-          <div style={{ fontSize: 12.5, color: "#8b949e", marginTop: 10 }}>
-            {activeRunner.complexity}
-          </div>
-        )}
-      </div>
-
-      {/* Controls */}
-      <div
-        style={{
-          padding: "16px clamp(12px, 4vw, 22px)",
-          borderBottom: "1px solid #21262d",
-          display: "flex",
-          gap: 10,
-          flexWrap: "wrap",
-          alignItems: "center",
-        }}
-      >
-        <label
-          style={{
-            fontSize: 12,
-            color: "#8b949e",
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-          }}
-        >
-          Level order
-          <input
-            type="text"
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
-            style={{
-              padding: "6px 10px",
-              borderRadius: 6,
-              border: "1px solid #30363d",
-              background: "#0d1117",
-              color: "#e6edf3",
-              width: "min(260px, 55vw)",
-              fontSize: 13,
-            }}
-          />
-        </label>
-        {targetFields.map((field, idx) => (
-          <label
-            key={field.label}
-            style={{
-              fontSize: 12,
-              color: "#8b949e",
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-            }}
-          >
-            {field.label}
-            <input
-              type="text"
-              value={targetTexts[idx] ?? ""}
-              onChange={(e) =>
-                setTargetTexts((prev) => {
-                  const next = [...prev];
-                  next[idx] = e.target.value;
-                  return next;
-                })
-              }
-              style={{
-                padding: "6px 10px",
-                borderRadius: 6,
-                border: "1px solid #30363d",
-                background: "#0d1117",
-                color: "#e6edf3",
-                width: "min(70px, 20vw)",
-                fontSize: 13,
-              }}
+        {nodes.map((node) => {
+          if (node.parentId === null) return null;
+          const parent = nodeById.get(node.parentId);
+          if (!parent) return null;
+          const lit = node.state !== "idle" && parent.state !== "idle";
+          return (
+            <line
+              key={`edge-${node.id}`}
+              x1={parent.x}
+              y1={parent.y}
+              x2={node.x}
+              y2={node.y}
+              stroke={lit ? "#4b6285" : "#263449"}
+              strokeWidth={lit ? 2.6 : 2}
+              strokeLinecap="round"
             />
-          </label>
-        ))}
-        <button
-          type="button"
-          onClick={handleApply}
-          style={pillButtonStyle("secondary")}
-        >
-          Apply
-        </button>
-
-        <span style={{ flex: 1 }} />
-
-        <button
-          type="button"
-          onClick={() => setIsPlaying((p) => !p)}
-          disabled={steps.length === 0}
-          style={pillButtonStyle("primary", steps.length === 0)}
-        >
-          {isPlaying ? "\u23f8 Pause" : "\u25b6 Play"}
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setIsPlaying(false);
-            setCurrentStepIndex((i) => Math.max(0, i - 1));
-          }}
-          disabled={currentStepIndex === 0}
-          style={pillButtonStyle("secondary", currentStepIndex === 0)}
-        >
-          ◀ Prev
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setIsPlaying(false);
-            setCurrentStepIndex((i) => Math.min(steps.length - 1, i + 1));
-          }}
-          disabled={steps.length === 0 || currentStepIndex >= steps.length - 1}
-          style={pillButtonStyle(
-            "secondary",
-            steps.length === 0 || currentStepIndex >= steps.length - 1,
-          )}
-        >
-          Next ▶
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setIsPlaying(false);
-            setCurrentStepIndex(0);
-          }}
-          style={pillButtonStyle("secondary")}
-        >
-          ↺ Reset
-        </button>
-        <span style={{ fontSize: 12, color: "#8b949e" }}>
-          Step {steps.length === 0 ? 0 : currentStepIndex + 1} / {steps.length}
-        </span>
-      </div>
-
-      {/* Stage */}
-      <div style={{ padding: "20px clamp(12px, 4vw, 22px)" }}>
-        <div
-          style={{
-            height: 4,
-            background: "#21262d",
-            borderRadius: 2,
-            overflow: "hidden",
-            marginBottom: 18,
-          }}
-        >
-          <div
-            style={{
-              height: "100%",
-              width: `${progressPct}%`,
-              background: "linear-gradient(90deg, #1f6feb, #bc8cff)",
-              borderRadius: 2,
-              transition: "width 0.3s ease",
-            }}
-          />
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            gap: 14,
-            flexWrap: "wrap",
-            marginBottom: 18,
-          }}
-        >
-          {LEGEND_ORDER.filter((state) => usedStates.has(state)).map(
-            (state) => (
-              <span
-                key={state}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  fontSize: 12,
-                  color: "#8b949e",
-                }}
+          );
+        })}
+        {nodes.map((node) => {
+          const style = NODE_STYLE[node.state];
+          return (
+            <g key={node.id}>
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={radius}
+                fill={style.bg}
+                stroke={style.border}
+                strokeWidth={node.state === "idle" ? 2 : 3}
+              />
+              <text
+                x={node.x}
+                y={node.y + fontSize * 0.35}
+                textAnchor="middle"
+                fontSize={fontSize}
+                fontWeight={700}
+                fontFamily="'JetBrains Mono', monospace"
+                fill={style.text}
               >
-                <span
-                  style={{
-                    width: 12,
-                    height: 12,
-                    borderRadius: "50%",
-                    background: NODE_STYLE[state].bg,
-                    border: `2px solid ${NODE_STYLE[state].border}`,
-                    display: "inline-block",
-                  }}
-                />
-                {NODE_STYLE[state].legend}
-              </span>
-            ),
-          )}
-        </div>
+                {node.label}
+              </text>
+              {node.note && (
+                <text
+                  x={node.x}
+                  y={node.y + radius + noteFont + 6}
+                  textAnchor="middle"
+                  fontSize={noteFont}
+                  fontFamily="'JetBrains Mono', monospace"
+                  fill="#9db2cf"
+                >
+                  {node.note}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    );
+  })();
 
-        {currentStep && (
-          <>
-            {/* tree canvas */}
-            <div
-              style={{
-                background: "#0d1117",
-                border: "1px solid #21262d",
-                borderRadius: 12,
-                padding: "20px 16px",
-                marginBottom: 14,
-                overflowX: "auto",
-              }}
+  const visualizer = (
+    <div className={`tree-viz${isFullscreen ? " is-fullscreen" : ""}`}>
+      <div className="tree-viz-shell">
+        {/* Header */}
+        <header className="tree-viz-header">
+          <div className="tree-viz-title-row">
+            <div>
+              <div className="tree-viz-eyebrow">Binary Tree Walkthrough</div>
+              <h3 className="tree-viz-title">🌲 {title}</h3>
+            </div>
+            <button
+              type="button"
+              className="tree-viz-fs-btn"
+              onClick={() => setIsFullscreen((value) => !value)}
+              aria-pressed={isFullscreen}
+              title={
+                isFullscreen
+                  ? "Exit fullscreen (Esc)"
+                  : "Open visualizer in fullscreen"
+              }
             >
-              {(() => {
-                const nodes = currentStep.nodes;
-                if (nodes.length === 0) {
-                  return (
-                    <div
-                      style={{
-                        textAlign: "center",
-                        color: "#8b949e",
-                        fontSize: 13,
-                      }}
-                    >
-                      Empty tree
-                    </div>
-                  );
-                }
-                const maxY = Math.max(...nodes.map((n) => n.y));
-                const viewHeight = maxY + ROW_HEIGHT * 0.75;
-                const nodeById = new Map(nodes.map((n) => [n.id, n]));
-                const depth = Math.max(
-                  1,
-                  Math.round(maxY / ROW_HEIGHT - 0.5) + 1,
-                );
-                const radius = Math.max(
-                  11,
-                  Math.min(26, VIEW_WIDTH / 2 ** depth / 2.4),
-                );
-                const fontSize = Math.max(9, Math.min(15, radius * 0.62));
+              {isFullscreen ? (
+                <Minimize2 size={16} aria-hidden="true" />
+              ) : (
+                <Maximize2 size={16} aria-hidden="true" />
+              )}
+              {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            </button>
+          </div>
 
+          {availableApproaches.length > 0 && (
+            <div
+              className="tree-viz-approaches"
+              role="tablist"
+              aria-label="Solution approach"
+            >
+              {availableApproaches.map((id) => {
+                const active = selectedApproach === id;
                 return (
-                  <svg
-                    viewBox={`0 0 ${VIEW_WIDTH} ${viewHeight}`}
-                    style={{
-                      width: "100%",
-                      minWidth: depth > 4 ? 620 : undefined,
-                      height: "auto",
-                      display: "block",
-                    }}
-                    role="img"
-                    aria-label={`Binary tree state: ${currentStep.description}`}
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedApproach(id)}
+                    className={`tree-viz-approach${active ? " active" : ""}`}
                   >
-                    {nodes.map((node) => {
-                      if (node.parentId === null) return null;
-                      const parent = nodeById.get(node.parentId);
-                      if (!parent) return null;
-                      const lit =
-                        node.state !== "idle" && parent.state !== "idle";
-                      return (
-                        <line
-                          key={`edge-${node.id}`}
-                          x1={parent.x}
-                          y1={parent.y}
-                          x2={node.x}
-                          y2={node.y}
-                          stroke={lit ? "#3d4653" : "#21262d"}
-                          strokeWidth={2}
-                        />
-                      );
-                    })}
-                    {nodes.map((node) => {
-                      const style = NODE_STYLE[node.state];
-                      return (
-                        <g key={node.id}>
-                          <circle
-                            cx={node.x}
-                            cy={node.y}
-                            r={radius}
-                            fill={style.bg}
-                            stroke={style.border}
-                            strokeWidth={node.state === "idle" ? 2 : 2.8}
-                          />
-                          <text
-                            x={node.x}
-                            y={node.y + fontSize * 0.35}
-                            textAnchor="middle"
-                            fontSize={fontSize}
-                            fontWeight={700}
-                            fontFamily="'JetBrains Mono', monospace"
-                            fill={style.text}
-                          >
-                            {node.label}
-                          </text>
-                          {node.note && (
-                            <text
-                              x={node.x}
-                              y={node.y + radius + 13}
-                              textAnchor="middle"
-                              fontSize={Math.max(8, fontSize * 0.72)}
-                              fontFamily="'JetBrains Mono', monospace"
-                              fill="#8b949e"
-                            >
-                              {node.note}
-                            </text>
-                          )}
-                        </g>
-                      );
-                    })}
-                  </svg>
+                    {approaches[id]?.label}
+                  </button>
                 );
-              })()}
+              })}
             </div>
+          )}
 
-            {currentStep.structure && (
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  marginBottom: 14,
-                  flexWrap: "wrap",
+          {activeRunner && (
+            <div className="tree-viz-complexity">
+              <span className="tree-viz-complexity-dot" aria-hidden="true" />
+              {activeRunner.complexity}
+            </div>
+          )}
+        </header>
+
+        {/* Controls */}
+        <div className="tree-viz-toolbar">
+          <div className="tree-viz-inputs">
+            <label className="tree-viz-field">
+              <span>Level order</span>
+              <input
+                type="text"
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleApply();
                 }}
-              >
-                <span
-                  style={{
-                    fontSize: 11,
-                    color: "#8b949e",
-                    marginRight: 4,
-                    textTransform: "uppercase",
-                    letterSpacing: 0.5,
+                spellCheck={false}
+                aria-label="Level order tree input"
+              />
+            </label>
+            {targetFields.map((field, idx) => (
+              <label key={field.label} className="tree-viz-field compact">
+                <span>{field.label}</span>
+                <input
+                  type="text"
+                  value={targetTexts[idx] ?? ""}
+                  onChange={(e) =>
+                    setTargetTexts((prev) => {
+                      const next = [...prev];
+                      next[idx] = e.target.value;
+                      return next;
+                    })
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleApply();
                   }}
-                >
-                  {currentStep.structure.label}
-                </span>
-                {currentStep.structure.entries.length === 0 ? (
-                  <span style={{ fontSize: 12, color: "#484f58" }}>empty</span>
-                ) : (
-                  currentStep.structure.entries.map((entry, idx) => (
-                    <span
-                      key={`${idx}-${entry}`}
-                      style={{
-                        minWidth: 34,
-                        textAlign: "center",
-                        padding: "5px 9px",
-                        borderRadius: 7,
-                        border: "1px solid #30363d",
-                        background: "#161b22",
-                        color: "#c9d1d9",
-                        fontSize: 12,
-                        fontWeight: 600,
-                        fontFamily: "'JetBrains Mono', monospace",
-                      }}
-                    >
-                      {entry}
-                    </span>
-                  ))
-                )}
-              </div>
-            )}
+                  aria-label={field.label}
+                />
+              </label>
+            ))}
+            <button
+              type="button"
+              className="tree-viz-btn ghost"
+              onClick={handleApply}
+            >
+              Apply
+            </button>
+          </div>
 
-            {currentStep.output && (
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  marginBottom: 16,
-                  flexWrap: "wrap",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 11,
-                    color: "#8b949e",
-                    marginRight: 4,
-                    textTransform: "uppercase",
-                    letterSpacing: 0.5,
-                  }}
-                >
-                  {currentStep.outputLabel ?? "output"}
-                </span>
-                {currentStep.output.length === 0 ? (
-                  <span style={{ fontSize: 12, color: "#484f58" }}>empty</span>
-                ) : (
-                  currentStep.output.map((value, idx) => (
-                    <span
-                      key={`${idx}-${value}`}
-                      style={{
-                        minWidth: 34,
-                        textAlign: "center",
-                        padding: "5px 9px",
-                        borderRadius: 7,
-                        border: "1px solid #238636",
-                        background: "#0d2818",
-                        color: "#a7f3d0",
-                        fontSize: 12,
-                        fontWeight: 700,
-                        fontFamily: "'JetBrains Mono', monospace",
-                      }}
-                    >
-                      {value}
-                    </span>
-                  ))
-                )}
-              </div>
-            )}
-
-            {(currentStep.headline || currentStep.tag) && (
-              <div style={{ textAlign: "center", marginBottom: 18 }}>
-                {currentStep.headline && (
-                  <div
-                    style={{
-                      fontSize: "clamp(18px, 5vw, 26px)",
-                      fontWeight: 800,
-                      color: "#f0f6fc",
-                      marginBottom: 8,
-                      letterSpacing: 0.3,
-                      wordBreak: "break-word",
-                    }}
-                  >
-                    {currentStep.headline}
-                  </div>
-                )}
-                {currentStep.tag && (
-                  <span
-                    style={{
-                      display: "inline-block",
-                      padding: "4px 14px",
-                      borderRadius: 20,
-                      fontSize: 12,
-                      fontWeight: 700,
-                      textTransform: "uppercase",
-                      letterSpacing: 0.8,
-                      background: TAG_STYLE[currentStep.tag.tone].bg,
-                      color: TAG_STYLE[currentStep.tag.tone].text,
-                    }}
-                  >
-                    {currentStep.tag.label}
-                  </span>
-                )}
-              </div>
-            )}
-
-            {Object.keys(currentStep.variables).length > 0 && (
-              <div
-                style={{
-                  display: "flex",
-                  gap: 8,
-                  flexWrap: "wrap",
-                  marginBottom: 16,
-                }}
-              >
-                {Object.entries(currentStep.variables).map(([key, value]) => (
-                  <span
-                    key={key}
-                    style={{
-                      padding: "4px 10px",
-                      borderRadius: 7,
-                      background: "#21262d",
-                      fontSize: 12,
-                      color: "#e6edf3",
-                    }}
-                  >
-                    <span style={{ color: "#8b949e" }}>{key}:</span>{" "}
-                    {String(value)}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <div
-              style={{
-                background: "#0d1117",
-                border: `1px solid ${currentStep.done ? "#238636" : "#30363d"}`,
-                borderRadius: 10,
-                padding: "14px 18px",
+          <div className="tree-viz-playback">
+            <button
+              type="button"
+              className="tree-viz-btn primary"
+              onClick={() => setIsPlaying((p) => !p)}
+              disabled={steps.length === 0}
+            >
+              {isPlaying ? (
+                <Pause size={15} aria-hidden="true" />
+              ) : (
+                <Play size={15} aria-hidden="true" />
+              )}
+              {isPlaying ? "Pause" : "Play"}
+            </button>
+            <button
+              type="button"
+              className="tree-viz-btn ghost"
+              onClick={() => {
+                setIsPlaying(false);
+                setCurrentStepIndex((i) => Math.max(0, i - 1));
+              }}
+              disabled={currentStepIndex === 0}
+              aria-label="Previous step"
+            >
+              <ChevronLeft size={16} aria-hidden="true" />
+              Prev
+            </button>
+            <button
+              type="button"
+              className="tree-viz-btn ghost"
+              onClick={() => {
+                setIsPlaying(false);
+                setCurrentStepIndex((i) => Math.min(steps.length - 1, i + 1));
+              }}
+              disabled={
+                steps.length === 0 || currentStepIndex >= steps.length - 1
+              }
+              aria-label="Next step"
+            >
+              Next
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="tree-viz-btn ghost"
+              onClick={() => {
+                setIsPlaying(false);
+                setCurrentStepIndex(0);
               }}
             >
-              <div
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  color: currentStep.done ? "#3fb950" : "#58a6ff",
-                  textTransform: "uppercase",
-                  letterSpacing: 1,
-                  marginBottom: 6,
-                }}
-              >
-                Step {currentStepIndex + 1}
-                {currentStep.done ? " \u00b7 Done" : ""}
-              </div>
-              <div style={{ fontSize: 14, lineHeight: 1.7, color: "#e6edf3" }}>
-                {currentStep.description}
-              </div>
-            </div>
+              <RotateCcw size={14} aria-hidden="true" />
+              Reset
+            </button>
+            <span className="tree-viz-step-count">
+              Step {steps.length === 0 ? 0 : currentStepIndex + 1} /{" "}
+              {steps.length}
+            </span>
+          </div>
+        </div>
 
-            {activeRunner && activeRunner.code.length > 0 && (
-              <div
-                style={{
-                  background: "#0d1117",
-                  border: "1px solid #21262d",
-                  borderRadius: 10,
-                  overflow: "hidden",
-                  marginTop: 16,
-                }}
-              >
-                <div
-                  style={{
-                    padding: "8px 16px",
-                    background: "#161b22",
-                    borderBottom: "1px solid #21262d",
-                    fontSize: 12,
-                    color: "#8b949e",
-                    fontWeight: 600,
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 8,
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setPanelTab("code")}
-                      aria-pressed={panelTab === "code"}
-                      style={panelTabStyle(panelTab === "code")}
-                    >
-                      algorithm.js
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPanelTab("explanation")}
-                      aria-pressed={panelTab === "explanation"}
-                      style={panelTabStyle(panelTab === "explanation")}
-                    >
-                      Explanation
-                    </button>
+        {/* Stage */}
+        <div className="tree-viz-stage">
+          <div
+            className="tree-viz-progress"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progressPct}
+          >
+            <div
+              className="tree-viz-progress-fill"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+
+          {usedStates.size > 0 && (
+            <div className="tree-viz-legend">
+              {LEGEND_ORDER.filter((state) => usedStates.has(state)).map(
+                (state) => (
+                  <span key={state} className="tree-viz-legend-item">
+                    <span
+                      className="tree-viz-legend-dot"
+                      style={{
+                        background: NODE_STYLE[state].bg,
+                        borderColor: NODE_STYLE[state].border,
+                      }}
+                    />
+                    {NODE_STYLE[state].legend}
                   </span>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 8,
-                    }}
-                  >
-                    {currentStep.tag && (
-                      <span
-                        style={{ color: TAG_STYLE[currentStep.tag.tone].text }}
-                      >
-                        {currentStep.tag.label}
+                ),
+              )}
+            </div>
+          )}
+
+          {currentStep && (
+            <>
+              <div className="tree-viz-canvas">{treeCanvas}</div>
+
+              {(currentStep.structure || currentStep.output) && (
+                <div className="tree-viz-readouts">
+                  {currentStep.structure && (
+                    <div className="tree-viz-readout">
+                      <span className="tree-viz-readout-label">
+                        {currentStep.structure.label}
                       </span>
-                    )}
-                    {panelTab === "code" && (
+                      <div className="tree-viz-chips">
+                        {currentStep.structure.entries.length === 0 ? (
+                          <span className="tree-viz-chips-empty">empty</span>
+                        ) : (
+                          currentStep.structure.entries.map((entry, idx) => (
+                            <div
+                              key={`${idx}-${entry}`}
+                              className="tree-viz-chip"
+                            >
+                              {entry}
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {currentStep.output && (
+                    <div className="tree-viz-readout">
+                      <span className="tree-viz-readout-label">
+                        {currentStep.outputLabel ?? "output"}
+                      </span>
+                      <div className="tree-viz-chips">
+                        {currentStep.output.length === 0 ? (
+                          <span className="tree-viz-chips-empty">empty</span>
+                        ) : (
+                          currentStep.output.map((value, idx) => (
+                            <div
+                              key={`${idx}-${value}`}
+                              className="tree-viz-chip success"
+                            >
+                              {value}
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {(currentStep.headline || currentStep.tag) && (
+                <div className="tree-viz-headline-wrap">
+                  {currentStep.headline && (
+                    <div className="tree-viz-headline">
+                      {currentStep.headline}
+                    </div>
+                  )}
+                  {currentStep.tag && (
+                    <span
+                      className="tree-viz-tag"
+                      style={{
+                        background: TAG_STYLE[currentStep.tag.tone].bg,
+                        color: TAG_STYLE[currentStep.tag.tone].text,
+                      }}
+                    >
+                      {currentStep.tag.label}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {Object.keys(currentStep.variables).length > 0 && (
+                <div className="tree-viz-variables">
+                  {Object.entries(currentStep.variables).map(([key, value]) => (
+                    <div key={key} className="tree-viz-variable">
+                      <b className="tree-viz-variable-key">{key}:</b>{" "}
+                      {String(value)}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div
+                className={`tree-viz-step-card${currentStep.done ? " done" : ""}`}
+              >
+                <div className="tree-viz-step-label">
+                  Step {currentStepIndex + 1}
+                  {currentStep.done ? " · Done" : ""}
+                </div>
+                <div className="tree-viz-step-description">
+                  {currentStep.description}
+                </div>
+              </div>
+
+              {activeRunner && activeRunner.code.length > 0 && (
+                <div className="tree-viz-panel">
+                  <div className="tree-viz-panel-bar">
+                    <span className="tree-viz-panel-tabs">
                       <button
                         type="button"
-                        onClick={() => setWrapCode((w) => !w)}
-                        aria-pressed={wrapCode}
-                        title={
-                          wrapCode
-                            ? "Disable text wrapping"
-                            : "Wrap long code lines"
-                        }
-                        style={{
-                          border: "1px solid #30363d",
-                          background: wrapCode ? "#1f3a6e" : "transparent",
-                          color: wrapCode ? "#58a6ff" : "#8b949e",
-                          borderRadius: 999,
-                          padding: "3px 9px",
-                          fontSize: 10.5,
-                          fontWeight: 600,
-                          cursor: "pointer",
-                          fontFamily: "inherit",
-                          lineHeight: 1.2,
-                        }}
+                        onClick={() => setPanelTab("code")}
+                        aria-pressed={panelTab === "code"}
+                        className={`tree-viz-panel-tab${panelTab === "code" ? " active" : ""}`}
                       >
-                        {wrapCode ? "Wrap: On" : "Wrap: Off"}
+                        algorithm.js
                       </button>
-                    )}
-                  </span>
-                </div>
-                {panelTab === "code" ? (
-                  <div
-                    style={{
-                      fontFamily: "'JetBrains Mono', 'Courier New', monospace",
-                      fontSize: 12.5,
-                      lineHeight: 1.9,
-                      overflowX: wrapCode ? "hidden" : "auto",
-                    }}
-                  >
-                    {activeRunner.code.map((line, idx) => {
-                      const lineNo = idx + 1;
-                      const active = currentStep.codeLine === lineNo;
-                      return (
-                        <div
-                          key={lineNo}
+                      <button
+                        type="button"
+                        onClick={() => setPanelTab("explanation")}
+                        aria-pressed={panelTab === "explanation"}
+                        className={`tree-viz-panel-tab${panelTab === "explanation" ? " active" : ""}`}
+                      >
+                        Explanation
+                      </button>
+                    </span>
+                    <span className="tree-viz-panel-actions">
+                      {currentStep.tag && (
+                        <span
+                          className="tree-viz-panel-tag"
                           style={{
-                            padding: "1px 16px",
-                            whiteSpace: wrapCode ? "pre-wrap" : "pre",
-                            overflowWrap: wrapCode ? "anywhere" : "normal",
-                            wordBreak: wrapCode ? "break-word" : "normal",
-                            color: active ? "#e6edf3" : "#8b949e",
-                            background: active ? "#15294d" : "transparent",
-                            borderLeft: active
-                              ? "3px solid #58a6ff"
-                              : "3px solid transparent",
+                            color: TAG_STYLE[currentStep.tag.tone].text,
                           }}
                         >
-                          {line}
-                        </div>
-                      );
-                    })}
+                          {currentStep.tag.label}
+                        </span>
+                      )}
+                      {panelTab === "code" && (
+                        <button
+                          type="button"
+                          onClick={() => setWrapCode((w) => !w)}
+                          aria-pressed={wrapCode}
+                          title={
+                            wrapCode
+                              ? "Disable text wrapping"
+                              : "Wrap long code lines"
+                          }
+                          className={`tree-viz-wrap-btn${wrapCode ? " active" : ""}`}
+                        >
+                          {wrapCode ? "Wrap: On" : "Wrap: Off"}
+                        </button>
+                      )}
+                    </span>
                   </div>
-                ) : (
-                  <div
-                    style={{
-                      padding: "16px 18px",
-                      color: "#c9d1d9",
-                      fontSize: 13,
-                      lineHeight: 1.8,
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: 11,
-                        fontWeight: 700,
-                        color: "#58a6ff",
-                        textTransform: "uppercase",
-                        letterSpacing: 1,
-                        marginBottom: 8,
-                      }}
-                    >
-                      How the logic works
-                    </div>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingLeft: 18,
-                        display: "grid",
-                        gap: 6,
-                      }}
-                    >
-                      {explanationLines.map((line, idx) => (
-                        <li key={idx}>{line}</li>
-                      ))}
-                    </ul>
-                    <div
-                      style={{
-                        marginTop: 14,
-                        paddingTop: 10,
-                        borderTop: "1px solid #21262d",
-                        fontSize: 12,
-                        color: "#8b949e",
-                      }}
-                    >
-                      Current step: {currentStep.description}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </>
-        )}
-      </div>
 
-      {/* Collapsible trace log */}
-      <div style={{ borderTop: "1px solid #21262d" }}>
-        <button
-          type="button"
-          onClick={() => setShowLog((v) => !v)}
-          style={{
-            width: "100%",
-            textAlign: "left",
-            padding: "10px clamp(12px, 4vw, 22px)",
-            background: "transparent",
-            border: "none",
-            color: "#8b949e",
-            fontSize: 12.5,
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          {showLog ? "\u25be" : "\u25b8"} Full step-by-step trace (
-          {steps.length} steps)
-        </button>
-        {showLog && (
-          <div
-            style={{
-              maxHeight: 220,
-              overflowY: "auto",
-              overflowX: "auto",
-              padding: "0 clamp(12px, 4vw, 22px) 16px",
-            }}
+                  {panelTab === "code" ? (
+                    <div
+                      className={`tree-viz-code${wrapCode ? " wrap" : " nowrap"}`}
+                    >
+                      {activeRunner.code.map((line, idx) => {
+                        const lineNo = idx + 1;
+                        const active = currentStep.codeLine === lineNo;
+                        return (
+                          <div
+                            key={lineNo}
+                            className={`tree-viz-code-line${active ? " active" : ""}`}
+                          >
+                            <div className="tree-viz-code-no">{lineNo}</div>
+                            <div className="tree-viz-code-text">{line}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="tree-viz-explanation">
+                      <div className="tree-viz-explanation-title">
+                        How the logic works
+                      </div>
+                      <ul>
+                        {explanationLines.map((line, idx) => (
+                          <li key={idx}>{line}</li>
+                        ))}
+                      </ul>
+                      <div className="tree-viz-explanation-step">
+                        Current step: {currentStep.description}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* Collapsible trace log */}
+        <div className="tree-viz-log">
+          <button
+            type="button"
+            className="tree-viz-log-toggle"
+            onClick={() => setShowLog((v) => !v)}
+            aria-expanded={showLog}
           >
-            <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                fontSize: 12,
-              }}
-            >
-              <thead>
-                <tr style={{ textAlign: "left", color: "#8b949e" }}>
-                  <th style={{ padding: "6px 8px" }}>#</th>
-                  <th style={{ padding: "6px 8px" }}>Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                {steps.map((step, idx) => (
-                  <tr
-                    key={`${idx}-${step.description}`}
-                    onClick={() => {
-                      setIsPlaying(false);
-                      setCurrentStepIndex(idx);
-                    }}
-                    style={{
-                      cursor: "pointer",
-                      background:
-                        idx === currentStepIndex ? "#1f3a6e" : "transparent",
-                      color: idx === currentStepIndex ? "#58a6ff" : "#c9d1d9",
-                    }}
-                  >
-                    <td style={{ padding: "4px 8px" }}>{idx + 1}</td>
-                    <td style={{ padding: "4px 8px" }}>{step.description}</td>
+            {showLog ? (
+              <ChevronDown size={16} aria-hidden="true" />
+            ) : (
+              <ChevronRight size={16} aria-hidden="true" />
+            )}
+            Full step-by-step trace ({steps.length} steps)
+          </button>
+          {showLog && (
+            <div className="tree-viz-log-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Description</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {steps.map((step, idx) => (
+                    <tr
+                      key={`${idx}-${step.description}`}
+                      onClick={() => {
+                        setIsPlaying(false);
+                        setCurrentStepIndex(idx);
+                      }}
+                      className={idx === currentStepIndex ? "active" : ""}
+                    >
+                      <td>{idx + 1}</td>
+                      <td>{step.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
+
+  return isFullscreen ? createPortal(visualizer, document.body) : visualizer;
 }
 
 export { ROW_HEIGHT, VIEW_WIDTH };
