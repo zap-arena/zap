@@ -300,7 +300,7 @@ function searchWordRecursiveRun(words: string[], query: string): TrieStep[] {
     states.set(node.id, "result");
     notes.set(node.id, "END");
     steps.push({
-      description: `Index ${query.length} equals the word length → base case returns isEnd = true.`,
+      description: `Index ${query.length} equals the word length → base case returns true from the end-of-word flag.`,
       nodes: snapshot(model, states, notes),
       structure: { label: "call stack", entries: [...callStack] },
       output: [query, "true"],
@@ -315,7 +315,7 @@ function searchWordRecursiveRun(words: string[], query: string): TrieStep[] {
     states.set(node.id, "rejected");
     notes.set(node.id, "not END");
     steps.push({
-      description: `Index ${query.length} equals the word length → base case returns isEnd = false.`,
+      description: `Index ${query.length} equals the word length → base case returns false from the end-of-word flag.`,
       nodes: snapshot(model, states, notes),
       structure: { label: "call stack", entries: [...callStack] },
       output: [query, "false"],
@@ -332,13 +332,13 @@ function searchWordRecursiveRun(words: string[], query: string): TrieStep[] {
 
 const searchWordApproaches: Approaches = {
   brute: {
-    label: "Iterative Walk · Check isEnd",
+    label: "Iterative Walk · Check End Flag",
     complexity:
       "Time: O(L) · Space: O(1) beyond the trie — follow one child pointer per character",
     explanation: [
       "Start at the root and move to the matching child for each character of the word.",
       "If any character has no matching child, the word cannot be stored.",
-      "After consuming every character, return the final node's isEnd flag.",
+      "After consuming every character, return the final node's end-of-word flag.",
     ],
     code: searchWordIterativeCode,
     run: searchWordIterativeRun,
@@ -349,7 +349,7 @@ const searchWordApproaches: Approaches = {
       "Time: O(L) · Space: O(L) recursion stack — the base case checks isEnd",
     explanation: [
       "dfs(node, word, i) matches word[i] against the current node's children.",
-      "A null child returns false immediately; reaching word.length checks node.isEnd.",
+      "A null child returns false immediately; reaching word.length checks the end-of-word flag.",
       "The recursion is a clean way to express the same path walk with an explicit index.",
     ],
     code: searchWordRecursiveCode,
@@ -539,7 +539,7 @@ function prefixExistsRecursiveRun(words: string[], query: string): TrieStep[] {
 
 const prefixExistsApproaches: Approaches = {
   brute: {
-    label: "Iterative Walk · Ignore isEnd",
+    label: "Iterative Walk · Ignore End Flag",
     complexity:
       "Time: O(L) · Space: O(1) beyond the trie — only the path must exist",
     explanation: [
@@ -557,7 +557,7 @@ const prefixExistsApproaches: Approaches = {
     explanation: [
       "walk(node, prefix, i) recurses on the child for prefix[i].",
       "A null child returns false, while reaching prefix.length returns true immediately.",
-      "Unlike search, the base case never inspects node.isEnd.",
+      "Unlike search, the base case never inspects the end-of-word flag.",
     ],
     code: prefixExistsRecursiveCode,
     run: prefixExistsRecursiveRun,
@@ -1141,13 +1141,13 @@ function deletePruneRun(words: string[], query: string): TrieStep[] {
 
 const deleteWordApproaches: Approaches = {
   brute: {
-    label: "Lazy Delete · Clear isEnd",
+    label: "Lazy Delete · Clear End Flag",
     complexity:
       "Time: O(L) · Space: O(1) — old nodes stay reachable but are no longer marked as words",
     explanation: [
       "Walk to the end of the word exactly like search.",
       "If the path or the final isEnd is missing, the word was not stored.",
-      "Otherwise set isEnd = false; search and exact-word queries stop finding it immediately.",
+      "Otherwise clear the end-of-word flag; search and exact-word queries stop finding it immediately.",
     ],
     code: deleteLazyCode,
     run: deleteLazyRun,

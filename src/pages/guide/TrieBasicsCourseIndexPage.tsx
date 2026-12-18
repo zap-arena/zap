@@ -26,11 +26,11 @@ const problems: CourseProblem[] = [
     title: "Search a Word",
     difficulty: "Easy",
     level: 1,
-    concepts: ["Walk the path", "isEnd check", "Exact word"],
+    concepts: ["Walk the path", "End-of-word flag", "Exact word"],
     summary:
       "Follow the characters of a word through the trie. The word is stored only when the full path exists and the final node is marked as a word end.",
     approaches: [
-      "Iterative Walk · Check isEnd",
+      "Iterative Walk · Check End Flag",
       "Recursive Walk · Index by Index",
     ],
   },
@@ -39,11 +39,11 @@ const problems: CourseProblem[] = [
     title: "Check Whether a Prefix Exists",
     difficulty: "Easy",
     level: 1,
-    concepts: ["startsWith", "Path exists", "Ignore isEnd"],
+    concepts: ["startsWith", "Path exists", "Ignore end flag"],
     summary:
-      "Check whether any stored word begins with a prefix. This is the same trie walk as a word search, but the final node does not need to be marked END.",
+      "Check whether any stored word begins with a prefix. This is the same trie walk as a word search, but the final node does not need to be marked as a word end.",
     approaches: [
-      "Iterative Walk · Ignore isEnd",
+      "Iterative Walk · Ignore End Flag",
       "Recursive Walk · Index by Index",
     ],
   },
@@ -62,10 +62,10 @@ const problems: CourseProblem[] = [
     title: "Delete a Word",
     difficulty: "Medium",
     level: 1,
-    concepts: ["Clear isEnd", "Backtracking", "Prune unused nodes"],
+    concepts: ["Clear end flag", "Backtracking", "Prune unused nodes"],
     summary:
-      "Remove a word from the trie. The simplest way clears the final isEnd flag; the memory-friendly way walks back up and unlinks nodes that are no longer needed by any other word.",
-    approaches: ["Lazy Delete · Clear isEnd", "Delete · Prune Unused Nodes"],
+      "Remove a word from the trie. The simplest way clears the final end-of-word flag; the memory-friendly way walks back up and unlinks nodes that are no longer needed by any other word.",
+    approaches: ["Lazy Delete · Clear End Flag", "Delete · Prune Unused Nodes"],
   },
   {
     id: "q6",
@@ -357,9 +357,9 @@ export default function TrieBasicsCourseIndexPage() {
               </li>
               <li>
                 <b>Mark word ends:</b> a trie node that lies on the path of a
-                longer word is not necessarily a word itself. The{" "}
-                <code>isEnd</code> flag distinguishes a prefix from a complete
-                word — and clearing it is the heart of deletion.
+                longer word is not necessarily a word itself. The end-of-word
+                flag distinguishes a prefix from a complete word — and clearing
+                it is the heart of deletion.
               </li>
               <li>
                 <b>Walk, then branch:</b> follow literal characters with a
