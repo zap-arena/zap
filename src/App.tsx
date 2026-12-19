@@ -1,9 +1,11 @@
 import { Analytics } from "@vercel/analytics/react";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import LivePresenceBadge from "./components/LivePresenceBadge";
 import RouteTransitionLoader from "./components/RouteTransitionLoader";
 import Snowfall from "./components/Snowfall";
 import { Toaster } from "./components/ui/sonner";
+import { FEATURES } from "./config/features";
 import CodeWarPage from "./pages/CodeWarPage";
 import ContestEntryPage from "./pages/ContestEntryPage";
 import ContestLandingPage from "./pages/ContestLandingPage";
@@ -65,6 +67,9 @@ const ContestWorkspacePage = lazy(() => import("./pages/ContestWorkspacePage"));
 const ContestResultPage = lazy(() => import("./pages/ContestResultPage"));
 const DebuggingWarPage = lazy(() => import("./pages/DebuggingWarPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const SystemDesignGuidePage = lazy(
+  () => import("./pages/guide/SystemDesignGuidePage"),
+);
 
 function PageFallback() {
   return (
@@ -103,6 +108,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <RouteTransitionLoader />
+      <LivePresenceBadge />
       <Snowfall />
       <Toaster position="top-right" closeButton duration={4000} />
       <Analytics />
@@ -309,6 +315,22 @@ export default function App() {
                 <SqlGuidePage />
               </RequireAuth>
             }
+          />
+          <Route
+            path="/design-systems"
+            element={
+              <RequireAuth>
+                {FEATURES.designSystems.showCourse ? (
+                  <SystemDesignGuidePage />
+                ) : (
+                  <Navigate to="/curriculum/dsa" replace />
+                )}
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/curriculum/dsa/system-design"
+            element={<Navigate to="/design-systems" replace />}
           />
           <Route
             path="/profile"

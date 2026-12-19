@@ -1,5 +1,6 @@
-import uuid
 from datetime import datetime, timezone
+from typing import Optional
+import uuid
 
 from sqlalchemy import (
     Boolean, DateTime, Float, ForeignKey, Integer, JSON, String, Text, UniqueConstraint
@@ -329,3 +330,32 @@ class QuizSubmission(Base):
 
     quiz: Mapped["Quiz"] = relationship(back_populates="submissions")
     user: Mapped["User"] = relationship()
+
+
+class DesignScenario(Base):
+    __tablename__ = "design_scenarios"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=gen_id)
+    title: Mapped[str] = mapped_column(String(160))
+    summary: Mapped[str] = mapped_column(Text, default="")
+    is_public: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    creator_id: Mapped[str] = mapped_column(
+        String(32), ForeignKey("users.id", ondelete="CASCADE"), nullable=True
+    )
+    creator_name: Mapped[str] = mapped_column(String(120), default="Community")
+    config: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
+
+    creator: Mapped["User"] = relationship()
+
+
+class ActivePresence(Base):
+    __tablename__ = "active_presence"
+
+    session_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    current_path: Mapped[str] = mapped_column(String(160), default="/")
+    last_seen: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=now_utc, index=True
+    )

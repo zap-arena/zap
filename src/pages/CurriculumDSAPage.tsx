@@ -360,8 +360,8 @@ export default function CurriculumDSAPage() {
                   <p className="module-desc">
                     Build the prefix tree from scratch, then apply it to string
                     problems: inserts, exact search, prefixes, counting,
-                    deletion, LCP, autocomplete, wildcard dictionaries, and
-                    root replacement.
+                    deletion, LCP, autocomplete, wildcard dictionaries, and root
+                    replacement.
                   </p>
                   <ul className="topic-list">
                     <li className="topic-tag">Implement Trie</li>
@@ -701,8 +701,9 @@ export default function CurriculumDSAPage() {
                   </div>
                   <h3 className="module-title">Flask + JS API Integration</h3>
                   <p className="module-desc">
-                    Learn the complete execution flow of how a frontend JavaScript
-                    application fetches data from a Python Flask backend.
+                    Learn the complete execution flow of how a frontend
+                    JavaScript application fetches data from a Python Flask
+                    backend.
                   </p>
                   <ul className="topic-list">
                     <li className="topic-tag">Architecture</li>
@@ -732,8 +733,9 @@ export default function CurriculumDSAPage() {
                   </div>
                   <h3 className="module-title">Django + React Integration</h3>
                   <p className="module-desc">
-                    Learn the complete execution flow of how a modern React frontend
-                    fetches data from a robust Django backend (Django REST Framework).
+                    Learn the complete execution flow of how a modern React
+                    frontend fetches data from a robust Django backend (Django
+                    REST Framework).
                   </p>
                   <ul className="topic-list">
                     <li className="topic-tag">Architecture</li>
@@ -742,7 +744,10 @@ export default function CurriculumDSAPage() {
                     <li className="topic-tag">JSON Responses</li>
                   </ul>
                 </div>
-                <a href="/curriculum/dsa/django-react-guide" className="btn-open">
+                <a
+                  href="/curriculum/dsa/django-react-guide"
+                  className="btn-open"
+                >
                   <span>Explore Django + React Guide</span>
                   <span>→</span>
                 </a>

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { FEATURES } from "../config/features";
 import { useChristmasSeason } from "../lib/christmas";
 import { useAuth } from "../store/auth";
 import ChristmasBanner from "./ChristmasBanner";
@@ -30,6 +31,9 @@ import { Sheet, SheetClose, SheetContent, SheetTrigger } from "./ui/sheet";
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/curriculum/dsa", label: "Courses" },
+  ...(FEATURES.designSystems.showCourse
+    ? [{ to: "/design-systems", label: "Design Systems", badge: "NEW" }]
+    : []),
   { to: "/contests", label: "Contests" },
   { to: "/quizzes", label: "Quizzes" },
   { to: "/codewar", label: "CodeWar", badge: "NEW" },
@@ -82,12 +86,12 @@ export default function Navbar() {
           )}
         </Link>
 
-        <div className="hidden md:flex flex-1 items-center justify-center gap-8">
+        <div className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               {link.label}
               {link.badge && (
