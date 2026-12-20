@@ -12,7 +12,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FEATURES } from "../config/features";
 import { useChristmasSeason } from "../lib/christmas";
 import { useAuth } from "../store/auth";
-import ChristmasBanner from "./ChristmasBanner";
 import SnowfallToggle from "./SnowfallToggle";
 import ThemeColorPicker from "./ThemeColorPicker";
 import ThemeToggle from "./ThemeToggle";
@@ -67,7 +66,6 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full shrink-0">
-      <ChristmasBanner active={christmas} />
       <nav
         className={`relative h-16 md:h-20 flex items-center px-4 sm:px-6 lg:px-10 gap-3 sm:gap-6 transition-colors duration-300 ${
           christmas ? "christmas-nav-active" : ""

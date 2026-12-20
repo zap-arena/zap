@@ -15,6 +15,7 @@ import {
   topoSortApproaches,
 } from "../../components/guide/graphVisualizations";
 import NumberOfIslandsVisualizer from "../../components/guide/NumberOfIslandsVisualizer";
+import RottenOrangesVisualizer from "../../components/guide/RottenOrangesVisualizer";
 import Navbar from "../../components/Navbar";
 import { FEATURES } from "../../config/features";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
@@ -1462,19 +1463,21 @@ void sink(char[][] grid, int i, int j, int m, int n) {
                 (all fresh oranges rot in two waves)
               </div>
 
+              <RottenOrangesVisualizer />
+
               <div className="tabs-wrapper">
                 <div className="approach-tabs" data-tabgroup="q9-approach">
                   <button
-                    className="tab-btn brute active"
-                    data-target="q9-brute"
+                    className="tab-btn optimal active"
+                    data-target="q9-opt"
                   >
-                    Minute Scan
+                    Optimal · Multi-Source BFS
                   </button>
-                  <button className="tab-btn optimal" data-target="q9-opt">
-                    Multi-Source BFS
+                  <button className="tab-btn brute" data-target="q9-brute">
+                    Brute Force · Minute Scan
                   </button>
                 </div>
-                <div className="approach-panel active" id="q9-brute">
+                <div className="approach-panel" id="q9-brute">
                   <div className="complexity">
                     Time: <b>O((n·m)²)</b> worst case · Space: <b>O(n·m)</b> —
                     each minute rescans the whole grid and copies it, and a long
@@ -1579,7 +1582,7 @@ if __name__ == "__main__":
                     </div>
                   </div>
                 </div>
-                <div className="approach-panel" id="q9-opt">
+                <div className="approach-panel active" id="q9-opt">
                   <div className="complexity">
                     Time: <b>O(n·m)</b> · Space: <b>O(n·m)</b> — every cell
                     enters the queue at most once, and each BFS level is exactly
