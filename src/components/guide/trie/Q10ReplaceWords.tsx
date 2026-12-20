@@ -3,6 +3,8 @@ import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { replaceWordsApproaches } from "../trieVisualizations";
 
+import { q10Approach1Java, q10Approach1Python, q10Approach2Java, q10Approach2Python } from "./data";
+
 export default function Q10ReplaceWords() {
   return (
     <section className="question" id="q10">
@@ -54,92 +56,11 @@ export default function Q10ReplaceWords() {
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Solution {
-    public String replaceWords(List<String> dictionary, String sentence) {
-        TrieNode root = new TrieNode();
-        for (String word : dictionary) {
-            TrieNode current = root;
-            for (char ch : word.toCharArray()) {
-                if (!current.children.containsKey(ch)) {
-                    current.children.put(ch, new TrieNode());
-                }
-                current = current.children.get(ch);
-            }
-            current.isEndOfWord = true;
-        }
-
-        StringBuilder result = new StringBuilder();
-        for (String word : sentence.split(" ")) {
-            if (result.length() > 0) result.append(' ');
-            result.append(findRoot(root, word));
-        }
-        return result.toString();
-    }
-
-    private String findRoot(TrieNode root, String word) {
-        TrieNode current = root;
-        for (int i = 0; i < word.length(); i++) {
-            current = current.children.get(word.charAt(i));
-            if (current == null) return word;
-            if (current.isEndOfWord) return word.substring(0, i + 1);
-        }
-        return word;
-    }
-
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        List<String> dictionary = List.of("cat", "bat", "rat");
-        String sentence = "the cattle was rattled by the battery";
-        System.out.println(solution.replaceWords(dictionary, sentence));
-        // the cat was rat by the bat
-    }
-}`}
+            code={q10Approach1Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Solution:
-    def replaceWords(self, dictionary, sentence):
-        root = TrieNode()
-        for word in dictionary:
-            current = root
-            for char in word:
-                if char not in current.children:
-                    current.children[char] = TrieNode()
-                current = current.children[char]
-            current.is_end_of_word = True
-
-        def find_root(word):
-            current = root
-            for index, char in enumerate(word):
-                current = current.children.get(char)
-                if current is None:
-                    return word
-                if current.is_end_of_word:
-                    return word[: index + 1]
-            return word
-
-        return " ".join(
-            find_root(word) for word in sentence.split(" ")
-        )
-
-
-if __name__ == "__main__":
-    solution = Solution()
-    dictionary = ["cat", "bat", "rat"]
-    sentence = "the cattle was rattled by the battery"
-    print(solution.replaceWords(dictionary, sentence))
-    # the cat was rat by the bat`}
+            code={q10Approach1Python}
           />
         </div>
       </div>
@@ -158,57 +79,11 @@ if __name__ == "__main__":
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class Solution {
-    public String replaceWords(List<String> dictionary, String sentence) {
-        Set<String> roots = new HashSet<>(dictionary);
-        StringBuilder result = new StringBuilder();
-        for (String word : sentence.split(" ")) {
-            if (result.length() > 0) result.append(' ');
-            String replacement = word;
-            for (int length = 1; length <= word.length(); length++) {
-                String prefix = word.substring(0, length);
-                if (roots.contains(prefix)) {
-                    replacement = prefix;
-                    break;
-                }
-            }
-            result.append(replacement);
-        }
-        return result.toString();
-    }
-
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        List<String> dictionary = List.of("cat", "bat", "rat");
-        String sentence = "the cattle was rattled by the battery";
-        System.out.println(solution.replaceWords(dictionary, sentence));
-        // the cat was rat by the bat
-    }
-}`}
+            code={q10Approach2Java}
           />
           <CodeColumn
             lang="py"
-            code={`class Solution:
-    def replaceWords(self, dictionary, sentence):
-        roots = set(dictionary)
-        result = []
-        for word in sentence.split(" "):
-            replacement = word
-            for length in range(1, len(word) + 1):
-                prefix = word[:length]
-                if prefix in roots:
-                    replacement = prefix
-                    break
-            result.append(replacement)
-        return " ".join(result)
-
-
-if __name__ == "__main__":
-    solution = Solution()
-    dictionary = ["cat", "bat", "rat"]
-    sentence = "the cattle was rattled by the battery"
-    print(solution.replaceWords(dictionary, sentence))
-    # the cat was rat by the bat`}
+            code={q10Approach2Python}
           />
         </div>
       </div>

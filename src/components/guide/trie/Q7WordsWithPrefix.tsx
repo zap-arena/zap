@@ -3,6 +3,8 @@ import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { allWordsPrefixApproaches } from "../trieBasicVisualizations";
 
+import { q7Approach1Java, q7Approach1Python, q7Approach2Java, q7Approach2Python } from "./data";
+
 export default function Q7WordsWithPrefix() {
   return (
     <section className="question" id="q7">
@@ -52,103 +54,11 @@ export default function Q7WordsWithPrefix() {
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-        }
-        current.isEndOfWord = true;
-    }
-
-    public List<String> wordsWithPrefix(String prefix) {
-        TrieNode current = root;
-        for (char ch : prefix.toCharArray()) {
-            if (!current.children.containsKey(ch)) return new ArrayList<>();
-            current = current.children.get(ch);
-        }
-        List<String> result = new ArrayList<>();
-        collect(current, new StringBuilder(prefix), result);
-        return result;
-    }
-
-    private void collect(TrieNode current, StringBuilder prefix,
-                         List<String> result) {
-        if (current.isEndOfWord) result.add(prefix.toString());
-        List<Character> keys = new ArrayList<>(current.children.keySet());
-        Collections.sort(keys);
-        for (char ch : keys) {
-            prefix.append(ch);
-            collect(current.children.get(ch), prefix, result);
-            prefix.deleteCharAt(prefix.length() - 1);
-        }
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        trie.insert("ape");
-        trie.insert("bat");
-        System.out.println(trie.wordsWithPrefix("ap")); // [ape, app, apple]
-    }
-}`}
+            code={q7Approach1Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-        current.is_end_of_word = True
-
-    def wordsWithPrefix(self, prefix):
-        current = self.root
-        for char in prefix:
-            if char not in current.children:
-                return []
-            current = current.children[char]
-
-        result = []
-        self._collect(current, prefix, result)
-        return result
-
-    def _collect(self, current, prefix, result):
-        if current.is_end_of_word:
-            result.append(prefix)
-        for char in sorted(current.children):
-            self._collect(current.children[char], prefix + char, result)
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    trie.insert("ape")
-    trie.insert("bat")
-    print(trie.wordsWithPrefix("ap"))  # ['ape', 'app', 'apple']`}
+            code={q7Approach1Python}
           />
         </div>
       </div>
@@ -166,106 +76,11 @@ if __name__ == "__main__":
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-        }
-        current.isEndOfWord = true;
-    }
-
-    public List<String> wordsWithPrefix(String prefix) {
-        TrieNode current = root;
-        for (char ch : prefix.toCharArray()) {
-            if (!current.children.containsKey(ch)) return new ArrayList<>();
-            current = current.children.get(ch);
-        }
-
-        List<String> result = new ArrayList<>();
-        Deque<TrieNode> nodes = new ArrayDeque<>();
-        Deque<String> words = new ArrayDeque<>();
-        nodes.push(current);
-        words.push(prefix);
-        while (!nodes.isEmpty()) {
-            TrieNode node = nodes.pop();
-            String word = words.pop();
-            if (node.isEndOfWord) result.add(word);
-            List<Character> keys = new ArrayList<>(node.children.keySet());
-            Collections.sort(keys, Collections.reverseOrder());
-            for (char ch : keys) {
-                nodes.push(node.children.get(ch));
-                words.push(word + ch);
-            }
-        }
-        return result;
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        trie.insert("ape");
-        trie.insert("bat");
-        System.out.println(trie.wordsWithPrefix("ap")); // [ape, app, apple]
-    }
-}`}
+            code={q7Approach2Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-        current.is_end_of_word = True
-
-    def wordsWithPrefix(self, prefix):
-        current = self.root
-        for char in prefix:
-            if char not in current.children:
-                return []
-            current = current.children[char]
-
-        result = []
-        stack = [(current, prefix)]
-        while stack:
-            node, word = stack.pop()
-            if node.is_end_of_word:
-                result.append(word)
-            for char in sorted(node.children, reverse=True):
-                stack.append((node.children[char], word + char))
-        return result
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    trie.insert("ape")
-    trie.insert("bat")
-    print(trie.wordsWithPrefix("ap"))  # ['ape', 'app', 'apple']`}
+            code={q7Approach2Python}
           />
         </div>
       </div>

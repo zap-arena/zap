@@ -1,0 +1,36 @@
+// Generated RecursionDsaGuidePage page code.
+
+export const code0JAVA = "int solve(int n) {\n    if (n <= 0) return 0;      // base case — stops the recursion\n    return n + solve(n - 1);  // recursive case — smaller input, moves toward base case\n}";
+export const code1PY = "def solve(n):\n    if n <= 0:\n        return 0              # base case — stops the recursion\n    return n + solve(n - 1)   # recursive case — smaller input, moves toward base case";
+export const q1bruteJAVA = "public long factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}";
+export const q1brutePY = "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)";
+export const q1optJAVA = "public long factorial(int n) {\n    long result = 1;\n    for (int i = 2; i <= n; i++) {\n        result *= i;\n    }\n    return result;\n}";
+export const q1optPY = "def factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result";
+export const q2bruteJAVA = "public int fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}";
+export const q2brutePY = "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)";
+export const q2optJAVA = "public int fib(int n) {\n    int[] table = new int[n + 1];\n    if (n >= 1) table[1] = 1;\n    for (int i = 2; i <= n; i++) {\n        table[i] = table[i - 1] + table[i - 2];\n    }\n    return table[n];\n}";
+export const q2optPY = "def fib(n):\n    table = [0] * (n + 1)\n    if n >= 1:\n        table[1] = 1\n    for i in range(2, n + 1):\n        table[i] = table[i - 1] + table[i - 2]\n    return table[n]";
+export const q3bruteJAVA = "public double power(double x, int n) {\n    if (n == 0) return 1;\n    return x * power(x, n - 1);\n}";
+export const q3brutePY = "def power(x, n):\n    if n == 0:\n        return 1\n    return x * power(x, n - 1)";
+export const q3optJAVA = "public double power(double x, int n) {\n    if (n == 0) return 1;\n    double half = power(x, n / 2);\n    return (n % 2 == 0) ? half * half : half * half * x;\n}";
+export const q3optPY = "def power(x, n):\n    if n == 0:\n        return 1\n    half = power(x, n // 2)\n    return half * half if n % 2 == 0 else half * half * x";
+export const q4bruteJAVA = "public int sumDigits(String s) {\n    if (s.isEmpty()) return 0;\n    int last = s.charAt(s.length() - 1) - '0';\n    return last + sumDigits(s.substring(0, s.length() - 1));\n}";
+export const q4brutePY = "def sum_digits(s):\n    if not s:\n        return 0\n    return int(s[-1]) + sum_digits(s[:-1])";
+export const q4optJAVA = "public int sumDigits(String s) {\n    int sum = 0;\n    for (char c : s.toCharArray()) {\n        sum += c - '0';\n    }\n    return sum;\n}";
+export const q4optPY = "def sum_digits(s):\n    return sum(int(ch) for ch in s)";
+export const q5bruteJAVA = "public String reverse(String s) {\n    if (s.isEmpty()) return \"\";\n    return reverse(s.substring(1)) + s.charAt(0);\n}";
+export const q5brutePY = "def reverse(s):\n    if not s:\n        return \"\"\n    return reverse(s[1:]) + s[0]";
+export const q5optJAVA = "public void reverse(char[] s, int left, int right) {\n    if (left >= right) return;\n    char temp = s[left];\n    s[left] = s[right];\n    s[right] = temp;\n    reverse(s, left + 1, right - 1);\n}";
+export const q5optPY = "def reverse(s, left, right):\n    if left >= right:\n        return\n    s[left], s[right] = s[right], s[left]\n    reverse(s, left + 1, right - 1)";
+export const q6bruteJAVA = "public int ways(int n) {\n    if (n <= 1) return 1;\n    return ways(n - 1) + ways(n - 2);\n}";
+export const q6brutePY = "def ways(n):\n    if n <= 1:\n        return 1\n    return ways(n - 1) + ways(n - 2)";
+export const q6optJAVA = "public int ways(int n) {\n    int[] ways = new int[n + 1];\n    ways[0] = 1;\n    if (n >= 1) ways[1] = 1;\n    for (int i = 2; i <= n; i++) {\n        ways[i] = ways[i - 1] + ways[i - 2];\n    }\n    return ways[n];\n}";
+export const q6optPY = "def ways(n):\n    table = [1] * (n + 1)\n    for i in range(2, n + 1):\n        table[i] = table[i - 1] + table[i - 2]\n    return table[n]";
+export const q7bruteJAVA = "void subsets(int[] nums, int i, List<Integer> path, List<List<Integer>> result) {\n    if (i == nums.length) {\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    subsets(nums, i + 1, path, result);           // exclude\n    path.add(nums[i]);\n    subsets(nums, i + 1, path, result);           // include\n    path.remove(path.size() - 1);\n}";
+export const q7brutePY = "def subsets(nums, i, path, result):\n    if i == len(nums):\n        result.append(list(path))\n        return\n    subsets(nums, i + 1, path, result)            # exclude\n    subsets(nums, i + 1, path + [nums[i]], result)  # include";
+export const q7optJAVA = "public List<List<Integer>> subsets(int[] nums) {\n    int n = nums.length;\n    List<List<Integer>> result = new ArrayList<>();\n    for (int mask = 0; mask < (1 << n); mask++) {\n        List<Integer> subset = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            if ((mask & (1 << i)) != 0) subset.add(nums[i]);\n        }\n        result.add(subset);\n    }\n    return result;\n}";
+export const q7optPY = "def subsets(nums):\n    n = len(nums)\n    result = []\n    for mask in range(1 << n):\n        subset = [nums[i] for i in range(n) if mask & (1 << i)]\n        result.append(subset)\n    return result";
+export const q8bruteJAVA = "void permute(List<Integer> remaining, List<Integer> path, List<List<Integer>> result) {\n    if (remaining.isEmpty()) {\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    for (int i = 0; i < remaining.size(); i++) {\n        List<Integer> rest = new ArrayList<>(remaining);\n        int chosen = rest.remove(i);\n        path.add(chosen);\n        permute(rest, path, result);\n        path.remove(path.size() - 1);\n    }\n}";
+export const q8brutePY = "def permute(remaining, path, result):\n    if not remaining:\n        result.append(list(path))\n        return\n    for i in range(len(remaining)):\n        rest = remaining[:i] + remaining[i + 1:]\n        permute(rest, path + [remaining[i]], result)";
+export const q8optJAVA = "void permute(int[] nums, int k, List<List<Integer>> result) {\n    if (k == nums.length) {\n        List<Integer> perm = new ArrayList<>();\n        for (int v : nums) perm.add(v);\n        result.add(perm);\n        return;\n    }\n    for (int i = k; i < nums.length; i++) {\n        swap(nums, k, i);\n        permute(nums, k + 1, result);\n        swap(nums, k, i);\n    }\n}";
+export const q8optPY = "def permute(nums, k, result):\n    if k == len(nums):\n        result.append(list(nums))\n        return\n    for i in range(k, len(nums)):\n        nums[k], nums[i] = nums[i], nums[k]\n        permute(nums, k + 1, result)\n        nums[k], nums[i] = nums[i], nums[k]";
