@@ -1,0 +1,14 @@
+export const HAS00 = 'HashMap';
+export const HAS01 = 'HashSet';
+export const HAS02 = 'set';
+export const HAS03 = 'nums';
+export const HAS04 = 'true';
+export const HAS05 = 'false';
+export const HAS06 = 'target';
+export const HAS07 = 's';
+export const HAS08 = 't';
+export const HAS09 = '-1';
+export const HAS10 = 'strs';
+export const HAS11 = 'k';
+export const HAS12 = 'O(n)';
+export const HAS13 = 'contains';
