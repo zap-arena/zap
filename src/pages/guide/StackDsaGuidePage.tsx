@@ -11,6 +11,8 @@ import {
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { q1bruteJAVA, q1brutePY, q1optJAVA, q1optPY, q2bruteJAVA, q2brutePY, q2optJAVA, q2optPY, q3bruteJAVA, q3brutePY, q3optJAVA, q3optPY, q4bruteJAVA, q4brutePY, q4optJAVA, q4optPY, q5bruteJAVA, q5brutePY, q5optJAVA, q5optPY, q6bruteJAVA, q6brutePY, q6optJAVA, q6optPY } from "../../data/StackDsaGuidePageCode";
+
 export default function StackDsaGuidePage() {
   useGuideLogic();
   return (
@@ -167,39 +169,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public boolean isValid(String s) {
-    StringBuilder sb = new StringBuilder(s);
-    boolean changed = true;
-    while (changed) {
-        changed = false;
-        for (int i = 0; i < sb.length() - 1; i++) {
-            char a = sb.charAt(i), b = sb.charAt(i + 1);
-            if ((a=='('&&b==')') || (a=='['&&b==']') || (a=='{'&&b=='}')) {
-                sb.delete(i, i + 2);
-                changed = true;
-                break;
-            }
-        }
-    }
-    return sb.length() == 0;
-}`}</code>
+                        <code>{q1bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def is_valid(s):
-    pairs = {"(": ")", "[": "]", "{": "}"}
-    s = list(s)
-    changed = True
-    while changed:
-        changed = False
-        for i in range(len(s) - 1):
-            if pairs.get(s[i]) == s[i + 1]:
-                del s[i:i + 2]
-                changed = True
-                break
-    return len(s) == 0`}</code>
+                        <code>{q1brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -213,33 +189,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public boolean isValid(String s) {
-    Deque<Character> stack = new ArrayDeque<>();
-    Map<Character, Character> pairs = Map.of(')', '(', ']', '[', '}', '{');
-    for (char c : s.toCharArray()) {
-        if (pairs.containsValue(c)) {
-            stack.push(c);
-        } else {
-            if (stack.isEmpty() || stack.pop() != pairs.get(c)) return false;
-        }
-    }
-    return stack.isEmpty();
-}`}</code>
+                        <code>{q1optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def is_valid(s):
-    pairs = {")": "(", "]": "[", "}": "{"}
-    stack = []
-    for c in s:
-        if c in pairs.values():
-            stack.append(c)
-        else:
-            if not stack or stack.pop() != pairs[c]:
-                return False
-    return not stack`}</code>
+                        <code>{q1optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -295,31 +251,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int[] nextGreater(int[] nums) {
-    int n = nums.length;
-    int[] res = new int[n];
-    for (int i = 0; i < n; i++) {
-        res[i] = -1;
-        for (int j = i + 1; j < n; j++) {
-            if (nums[j] > nums[i]) { res[i] = nums[j]; break; }
-        }
-    }
-    return res;
-}`}</code>
+                        <code>{q2bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def next_greater(nums):
-    n = len(nums)
-    res = [-1] * n
-    for i in range(n):
-        for j in range(i + 1, n):
-            if nums[j] > nums[i]:
-                res[i] = nums[j]
-                break
-    return res`}</code>
+                        <code>{q2brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -333,32 +271,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int[] nextGreater(int[] nums) {
-    int n = nums.length;
-    int[] res = new int[n];
-    Deque<Integer> stack = new ArrayDeque<>();
-    for (int i = n - 1; i >= 0; i--) {
-        while (!stack.isEmpty() && stack.peek() <= nums[i]) stack.pop();
-        res[i] = stack.isEmpty() ? -1 : stack.peek();
-        stack.push(nums[i]);
-    }
-    return res;
-}`}</code>
+                        <code>{q2optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def next_greater(nums):
-    n = len(nums)
-    res = [-1] * n
-    stack = []
-    for i in range(n - 1, -1, -1):
-        while stack and stack[-1] <= nums[i]:
-            stack.pop()
-        res[i] = stack[-1] if stack else -1
-        stack.append(nums[i])
-    return res`}</code>
+                        <code>{q2optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -414,30 +333,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int[] dailyTemperatures(int[] t) {
-    int n = t.length;
-    int[] res = new int[n];
-    for (int i = 0; i < n; i++) {
-        for (int j = i + 1; j < n; j++) {
-            if (t[j] > t[i]) { res[i] = j - i; break; }
-        }
-    }
-    return res;
-}`}</code>
+                        <code>{q3bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def daily_temperatures(t):
-    n = len(t)
-    res = [0] * n
-    for i in range(n):
-        for j in range(i + 1, n):
-            if t[j] > t[i]:
-                res[i] = j - i
-                break
-    return res`}</code>
+                        <code>{q3brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -451,34 +353,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int[] dailyTemperatures(int[] t) {
-    int n = t.length;
-    int[] res = new int[n];
-    Deque<Integer> stack = new ArrayDeque<>();
-    for (int i = 0; i < n; i++) {
-        while (!stack.isEmpty() && t[stack.peek()] < t[i]) {
-            int j = stack.pop();
-            res[j] = i - j;
-        }
-        stack.push(i);
-    }
-    return res;
-}`}</code>
+                        <code>{q3optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def daily_temperatures(t):
-    n = len(t)
-    res = [0] * n
-    stack = []
-    for i in range(n):
-        while stack and t[stack[-1]] < t[i]:
-            j = stack.pop()
-            res[j] = i - j
-        stack.append(i)
-    return res`}</code>
+                        <code>{q3optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -533,33 +414,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MinStack {
-    Deque<Integer> stack = new ArrayDeque<>();
-    void push(int x) { stack.push(x); }
-    void pop() { stack.pop(); }
-    int top() { return stack.peek(); }
-    int getMin() {
-        int m = Integer.MAX_VALUE;
-        for (int v : stack) m = Math.min(m, v);
-        return m;
-    }
-}`}</code>
+                        <code>{q4bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class MinStack:
-    def __init__(self):
-        self.stack = []
-    def push(self, x):
-        self.stack.append(x)
-    def pop(self):
-        self.stack.pop()
-    def top(self):
-        return self.stack[-1]
-    def get_min(self):
-        return min(self.stack)  # O(n) every call`}</code>
+                        <code>{q4brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -573,38 +434,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MinStack {
-    Deque<Integer> stack = new ArrayDeque<>();
-    Deque<Integer> minStack = new ArrayDeque<>();
-    void push(int x) {
-        stack.push(x);
-        int m = minStack.isEmpty() ? x : Math.min(x, minStack.peek());
-        minStack.push(m);
-    }
-    void pop() { stack.pop(); minStack.pop(); }
-    int top() { return stack.peek(); }
-    int getMin() { return minStack.peek(); }
-}`}</code>
+                        <code>{q4optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class MinStack:
-    def __init__(self):
-        self.stack = []
-        self.min_stack = []
-    def push(self, x):
-        self.stack.append(x)
-        m = x if not self.min_stack else min(x, self.min_stack[-1])
-        self.min_stack.append(m)
-    def pop(self):
-        self.stack.pop()
-        self.min_stack.pop()
-    def top(self):
-        return self.stack[-1]
-    def get_min(self):
-        return self.min_stack[-1]`}</code>
+                        <code>{q4optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -661,33 +497,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int evalRPN(List<String> tokens) {
-    tokens = new ArrayList<>(tokens);
-    while (tokens.size() > 1) {
-        int i = 0;
-        while (!isOperator(tokens.get(i))) i++;
-        int b = Integer.parseInt(tokens.get(i - 1));
-        int a = Integer.parseInt(tokens.get(i - 2));
-        int r = apply(tokens.get(i), a, b);
-        tokens.subList(i - 2, i + 1).clear();
-        tokens.add(i - 2, String.valueOf(r));
-    }
-    return Integer.parseInt(tokens.get(0));
-}`}</code>
+                        <code>{q5bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def eval_rpn(tokens):
-    tokens = list(tokens)
-    ops = {"+", "-", "*", "/"}
-    while len(tokens) > 1:
-        i = next(k for k, t in enumerate(tokens) if t in ops)
-        a, b = int(tokens[i - 2]), int(tokens[i - 1])
-        r = apply(tokens[i], a, b)
-        tokens[i - 2:i + 1] = [str(r)]
-    return int(tokens[0])`}</code>
+                        <code>{q5brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -701,33 +517,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int evalRPN(List<String> tokens) {
-    Deque<Integer> stack = new ArrayDeque<>();
-    for (String t : tokens) {
-        if (isOperator(t)) {
-            int b = stack.pop(), a = stack.pop();
-            stack.push(apply(t, a, b));
-        } else {
-            stack.push(Integer.parseInt(t));
-        }
-    }
-    return stack.peek();
-}`}</code>
+                        <code>{q5optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def eval_rpn(tokens):
-    stack = []
-    ops = {"+", "-", "*", "/"}
-    for t in tokens:
-        if t in ops:
-            b, a = stack.pop(), stack.pop()
-            stack.append(apply(t, a, b))
-        else:
-            stack.append(int(t))
-    return stack[-1]`}</code>
+                        <code>{q5optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -782,32 +578,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int largestRectangleArea(int[] heights) {
-    int n = heights.length, best = 0;
-    for (int i = 0; i < n; i++) {
-        int left = i, right = i;
-        while (left > 0 && heights[left - 1] >= heights[i]) left--;
-        while (right < n - 1 && heights[right + 1] >= heights[i]) right++;
-        best = Math.max(best, heights[i] * (right - left + 1));
-    }
-    return best;
-}`}</code>
+                        <code>{q6bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def largest_rectangle_area(heights):
-    n = len(heights)
-    best = 0
-    for i in range(n):
-        left = right = i
-        while left > 0 and heights[left - 1] >= heights[i]:
-            left -= 1
-        while right < n - 1 and heights[right + 1] >= heights[i]:
-            right += 1
-        best = max(best, heights[i] * (right - left + 1))
-    return best`}</code>
+                        <code>{q6brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -821,37 +598,13 @@ export default function StackDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int largestRectangleArea(int[] heights) {
-    int n = heights.length, best = 0;
-    Deque<Integer> stack = new ArrayDeque<>();
-    for (int i = 0; i <= n; i++) {
-        int h = (i == n) ? 0 : heights[i];
-        while (!stack.isEmpty() && heights[stack.peek()] >= h) {
-            int height = heights[stack.pop()];
-            int width = stack.isEmpty() ? i : i - stack.peek() - 1;
-            best = Math.max(best, height * width);
-        }
-        stack.push(i);
-    }
-    return best;
-}`}</code>
+                        <code>{q6optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def largest_rectangle_area(heights):
-    n = len(heights)
-    best = 0
-    stack = []
-    for i in range(n + 1):
-        h = 0 if i == n else heights[i]
-        while stack and heights[stack[-1]] >= h:
-            height = heights[stack.pop()]
-            width = i if not stack else i - stack[-1] - 1
-            best = max(best, height * width)
-        stack.append(i)
-    return best`}</code>
+                        <code>{q6optPY}</code>
                       </pre>
                     </div>
                   </div>

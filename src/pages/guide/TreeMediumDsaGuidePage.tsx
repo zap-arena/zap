@@ -12,6 +12,8 @@ import {
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { q1recJava, q1recPython, q1iterJava, q1iterPython, q2naiveJava, q2naivePython, q2optJava, q2optPython, q3recJava, q3recPython, q3iterJava, q3iterPython, q4recJava, q4recPython, q4iterJava, q4iterPython, q5recJava, q5recPython, q5iterJava, q5iterPython, q6dfsJava, q6dfsPython, q6bfsJava, q6bfsPython, q7topdownJava, q7topdownPython, q7bottomupJava, q7bottomupPython } from "../../data/treeMediumCode";
+
 export default function TreeMediumDsaGuidePage() {
   useGuideLogic();
 
@@ -146,34 +148,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public int sumRootToLeaf(TreeNode root) {
-        return dfs(root, 0);
-    }
-
-    private int dfs(TreeNode node, int value) {
-        if (node == null) return 0;
-        value = (value << 1) | node.val;
-        if (node.left == null && node.right == null) {
-            return value;
-        }
-        return dfs(node.left, value) + dfs(node.right, value);
-    }
-}`}
+                    code={q1recJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def sumRootToLeaf(self, root):
-        def dfs(node, value):
-            if not node:
-                return 0
-            value = (value << 1) | node.val
-            if not node.left and not node.right:
-                return value
-            return dfs(node.left, value) + dfs(node.right, value)
-
-        return dfs(root, 0)`}
+                    code={q1recPython}
                   />
                 </div>
               </div>
@@ -196,55 +175,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public int sumRootToLeaf(TreeNode root) {
-        if (root == null) return 0;
-        int total = 0;
-        Deque<TreeNode> nodes = new ArrayDeque<>();
-        Deque<Integer> values = new ArrayDeque<>();
-        nodes.push(root);
-        values.push(0);
-
-        while (!nodes.isEmpty()) {
-            TreeNode node = nodes.pop();
-            int value = (values.pop() << 1) | node.val;
-            if (node.left == null && node.right == null) {
-                total += value;
-                continue;
-            }
-            if (node.right != null) {
-                nodes.push(node.right);
-                values.push(value);
-            }
-            if (node.left != null) {
-                nodes.push(node.left);
-                values.push(value);
-            }
-        }
-        return total;
-    }
-}`}
+                    code={q1iterJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def sumRootToLeaf(self, root):
-        if not root:
-            return 0
-        total = 0
-        stack = [(root, 0)]
-
-        while stack:
-            node, value = stack.pop()
-            value = (value << 1) | node.val
-            if not node.left and not node.right:
-                total += value
-                continue
-            if node.right:
-                stack.append((node.right, value))
-            if node.left:
-                stack.append((node.left, value))
-        return total`}
+                    code={q1iterPython}
                   />
                 </div>
               </div>
@@ -308,40 +243,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public boolean isBalanced(TreeNode root) {
-        return checkHeight(root) != -1;
-    }
-
-    private int checkHeight(TreeNode node) {
-        if (node == null) return 0;
-        int left = checkHeight(node.left);
-        if (left == -1) return -1;
-        int right = checkHeight(node.right);
-        if (right == -1) return -1;
-        if (Math.abs(left - right) > 1) return -1;
-        return 1 + Math.max(left, right);
-    }
-}`}
+                    code={q2naiveJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def isBalanced(self, root):
-        def check(node):
-            if not node:
-                return 0
-            left = check(node.left)
-            if left == -1:
-                return -1
-            right = check(node.right)
-            if right == -1:
-                return -1
-            if abs(left - right) > 1:
-                return -1
-            return 1 + max(left, right)
-
-        return check(root) != -1`}
+                    code={q2naivePython}
                   />
                 </div>
               </div>
@@ -365,51 +271,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public boolean isBalanced(TreeNode root) {
-        if (root == null) return true;
-        Map<TreeNode, Integer> height = new HashMap<>();
-        Stack<TreeNode> stack = new Stack<>();
-        stack.push(root);
-        while (!stack.isEmpty()) {
-            TreeNode node = stack.peek();
-            if (node.left != null && !height.containsKey(node.left)) {
-                stack.push(node.left);
-            } else if (node.right != null && !height.containsKey(node.right)) {
-                stack.push(node.right);
-            } else {
-                stack.pop();
-                int lh = height.getOrDefault(node.left, 0);
-                int rh = height.getOrDefault(node.right, 0);
-                if (Math.abs(lh - rh) > 1) return false;
-                height.put(node, 1 + Math.max(lh, rh));
-            }
-        }
-        return true;
-    }
-}`}
+                    code={q2optJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def isBalanced(self, root):
-        if not root:
-            return True
-        height, stack = {}, [root]
-        while stack:
-            node = stack[-1]
-            if node.left and node.left not in height:
-                stack.append(node.left)
-            elif node.right and node.right not in height:
-                stack.append(node.right)
-            else:
-                stack.pop()
-                lh = height.get(node.left, 0)
-                rh = height.get(node.right, 0)
-                if abs(lh - rh) > 1:
-                    return False
-                height[node] = 1 + max(lh, rh)
-        return True`}
+                    code={q2optPython}
                   />
                 </div>
               </div>
@@ -469,38 +335,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public int rob(TreeNode root) {
-        int[] best = dfs(root);
-        return Math.max(best[0], best[1]);
-    }
-
-    private int[] dfs(TreeNode node) {
-        if (node == null) return new int[]{0, 0};
-        int[] left = dfs(node.left);
-        int[] right = dfs(node.right);
-
-        int robThis = node.val + left[1] + right[1];
-        int skipThis =
-            Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
-        return new int[]{robThis, skipThis};
-    }
-}`}
+                    code={q3recJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def rob(self, root):
-        def dfs(node):
-            if not node:
-                return 0, 0
-            left = dfs(node.left)
-            right = dfs(node.right)
-            rob_this = node.val + left[1] + right[1]
-            skip_this = max(left[0], left[1]) + max(right[0], right[1])
-            return rob_this, skip_this
-
-        return max(dfs(root))`}
+                    code={q3recPython}
                   />
                 </div>
               </div>
@@ -523,60 +362,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public int rob(TreeNode root) {
-        if (root == null) return 0;
-        List<TreeNode> order = new ArrayList<>();
-        Deque<TreeNode> stack = new ArrayDeque<>();
-        stack.push(root);
-        while (!stack.isEmpty()) {
-            TreeNode node = stack.pop();
-            order.add(node);
-            if (node.left != null) stack.push(node.left);
-            if (node.right != null) stack.push(node.right);
-        }
-
-        Map<TreeNode, int[]> dp = new HashMap<>();
-        for (int i = order.size() - 1; i >= 0; i--) {
-            TreeNode node = order.get(i);
-            int[] left = node.left == null
-                ? new int[]{0, 0} : dp.get(node.left);
-            int[] right = node.right == null
-                ? new int[]{0, 0} : dp.get(node.right);
-            int robThis = node.val + left[1] + right[1];
-            int skipThis =
-                Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
-            dp.put(node, new int[]{robThis, skipThis});
-        }
-        int[] best = dp.get(root);
-        return Math.max(best[0], best[1]);
-    }
-}`}
+                    code={q3iterJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def rob(self, root):
-        if not root:
-            return 0
-        order = []
-        stack = [root]
-        while stack:
-            node = stack.pop()
-            order.append(node)
-            if node.left:
-                stack.append(node.left)
-            if node.right:
-                stack.append(node.right)
-
-        dp = {}
-        for node in reversed(order):
-            left = dp.get(node.left, (0, 0))
-            right = dp.get(node.right, (0, 0))
-            rob_this = node.val + left[1] + right[1]
-            skip_this = max(left[0], left[1]) + max(right[0], right[1])
-            dp[node] = (rob_this, skip_this)
-        return max(dp[root])`}
+                    code={q3iterPython}
                   />
                 </div>
               </div>
@@ -638,56 +428,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    private int best = 0;
-
-    public int longestUnivaluePath(TreeNode root) {
-        best = 0;
-        dfs(root);
-        return best;
-    }
-
-    private int dfs(TreeNode node) {
-        if (node == null) return 0;
-        int left = dfs(node.left);
-        int right = dfs(node.right);
-
-        int leftArm = (node.left != null && node.left.val == node.val)
-            ? left + 1 : 0;
-        int rightArm = (node.right != null && node.right.val == node.val)
-            ? right + 1 : 0;
-
-        best = Math.max(best, leftArm + rightArm);
-        return Math.max(leftArm, rightArm);
-    }
-}`}
+                    code={q4recJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def longestUnivaluePath(self, root):
-        self.best = 0
-
-        def dfs(node):
-            if not node:
-                return 0
-            left = dfs(node.left)
-            right = dfs(node.right)
-            left_arm = (
-                left + 1
-                if node.left and node.left.val == node.val
-                else 0
-            )
-            right_arm = (
-                right + 1
-                if node.right and node.right.val == node.val
-                else 0
-            )
-            self.best = max(self.best, left_arm + right_arm)
-            return max(left_arm, right_arm)
-
-        dfs(root)
-        return self.best`}
+                    code={q4recPython}
                   />
                 </div>
               </div>
@@ -710,66 +455,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public int longestUnivaluePath(TreeNode root) {
-        if (root == null) return 0;
-        List<TreeNode> order = new ArrayList<>();
-        Deque<TreeNode> stack = new ArrayDeque<>();
-        stack.push(root);
-        while (!stack.isEmpty()) {
-            TreeNode node = stack.pop();
-            order.add(node);
-            if (node.left != null) stack.push(node.left);
-            if (node.right != null) stack.push(node.right);
-        }
-
-        Map<TreeNode, Integer> arm = new HashMap<>();
-        int best = 0;
-        for (int i = order.size() - 1; i >= 0; i--) {
-            TreeNode node = order.get(i);
-            int left = node.left != null && node.left.val == node.val
-                ? arm.getOrDefault(node.left, 0) + 1 : 0;
-            int right = node.right != null && node.right.val == node.val
-                ? arm.getOrDefault(node.right, 0) + 1 : 0;
-            best = Math.max(best, left + right);
-            arm.put(node, Math.max(left, right));
-        }
-        return best;
-    }
-}`}
+                    code={q4iterJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def longestUnivaluePath(self, root):
-        if not root:
-            return 0
-        order = []
-        stack = [root]
-        while stack:
-            node = stack.pop()
-            order.append(node)
-            if node.left:
-                stack.append(node.left)
-            if node.right:
-                stack.append(node.right)
-
-        arm = {}
-        best = 0
-        for node in reversed(order):
-            left = (
-                arm.get(node.left, 0) + 1
-                if node.left and node.left.val == node.val
-                else 0
-            )
-            right = (
-                arm.get(node.right, 0) + 1
-                if node.right and node.right.val == node.val
-                else 0
-            )
-            best = max(best, left + right)
-            arm[node] = max(left, right)
-        return best`}
+                    code={q4iterPython}
                   />
                 </div>
               </div>
@@ -834,49 +524,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public int pathSum(TreeNode root, int targetSum) {
-        Map<Long, Integer> prefix = new HashMap<>();
-        prefix.put(0L, 1);
-        return dfs(root, 0L, targetSum, prefix);
-    }
-
-    private int dfs(
-        TreeNode node, long running, int target, Map<Long, Integer> prefix
-    ) {
-        if (node == null) return 0;
-        running += node.val;
-        int count = prefix.getOrDefault(running - target, 0);
-        prefix.merge(running, 1, Integer::sum);
-
-        count += dfs(node.left, running, target, prefix);
-        count += dfs(node.right, running, target, prefix);
-
-        prefix.merge(running, -1, Integer::sum);
-        return count;
-    }
-}`}
+                    code={q5recJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def pathSum(self, root, targetSum):
-        prefix = {0: 1}
-
-        def dfs(node, running):
-            if not node:
-                return 0
-            running += node.val
-            count = prefix.get(running - targetSum, 0)
-            prefix[running] = prefix.get(running, 0) + 1
-
-            count += dfs(node.left, running)
-            count += dfs(node.right, running)
-
-            prefix[running] -= 1
-            return count
-
-        return dfs(root, 0)`}
+                    code={q5recPython}
                   />
                 </div>
               </div>
@@ -900,80 +552,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    private static class Frame {
-        TreeNode node;
-        long running;
-        boolean exit;
-
-        Frame(TreeNode node, long running, boolean exit) {
-            this.node = node;
-            this.running = running;
-            this.exit = exit;
-        }
-    }
-
-    public int pathSum(TreeNode root, int targetSum) {
-        if (root == null) return 0;
-        Map<Long, Integer> prefix = new HashMap<>();
-        prefix.put(0L, 1);
-        Deque<Frame> stack = new ArrayDeque<>();
-        stack.push(new Frame(root, 0L, false));
-        int count = 0;
-
-        while (!stack.isEmpty()) {
-            Frame frame = stack.pop();
-            TreeNode node = frame.node;
-
-            if (frame.exit) {
-                prefix.merge(frame.running, -1, Integer::sum);
-                continue;
-            }
-
-            long running = frame.running + node.val;
-            count += prefix.getOrDefault(running - targetSum, 0);
-            prefix.merge(running, 1, Integer::sum);
-
-            stack.push(new Frame(node, running, true));
-            if (node.right != null) {
-                stack.push(new Frame(node.right, running, false));
-            }
-            if (node.left != null) {
-                stack.push(new Frame(node.left, running, false));
-            }
-        }
-        return count;
-    }
-}`}
+                    code={q5iterJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def pathSum(self, root, targetSum):
-        if not root:
-            return 0
-        prefix = {0: 1}
-        stack = [(root, 0, False)]
-        count = 0
-
-        while stack:
-            node, running, exit_frame = stack.pop()
-
-            if exit_frame:
-                prefix[running] -= 1
-                continue
-
-            running += node.val
-            count += prefix.get(running - targetSum, 0)
-            prefix[running] = prefix.get(running, 0) + 1
-
-            stack.append((node, running, True))
-            if node.right:
-                stack.append((node.right, running, False))
-            if node.left:
-                stack.append((node.left, running, False))
-
-        return count`}
+                    code={q5iterPython}
                   />
                 </div>
               </div>
@@ -1040,78 +623,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
-        Map<TreeNode, TreeNode> parent = new HashMap<>();
-        buildParents(root, null, parent);
-        List<Integer> result = new ArrayList<>();
-        collect(target, null, k, parent, result);
-        return result;
-    }
-
-    private void buildParents(
-        TreeNode node, TreeNode par, Map<TreeNode, TreeNode> parent
-    ) {
-        if (node == null) return;
-        parent.put(node, par);
-        buildParents(node.left, node, parent);
-        buildParents(node.right, node, parent);
-    }
-
-    private void collect(
-        TreeNode node, TreeNode from, int distance,
-        Map<TreeNode, TreeNode> parent, List<Integer> result
-    ) {
-        if (node == null) return;
-        if (distance == 0) {
-            result.add(node.val);
-            return;
-        }
-        if (node.left != from) {
-            collect(node.left, node, distance - 1, parent, result);
-        }
-        if (node.right != from) {
-            collect(node.right, node, distance - 1, parent, result);
-        }
-        TreeNode up = parent.get(node);
-        if (up != from) {
-            collect(up, node, distance - 1, parent, result);
-        }
-    }
-}`}
+                    code={q6dfsJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def distanceK(self, root, target, k):
-        parent = {}
-
-        def build_parents(node, par):
-            if not node:
-                return
-            parent[node] = par
-            build_parents(node.left, node)
-            build_parents(node.right, node)
-
-        build_parents(root, None)
-        result = []
-
-        def collect(node, frm, distance):
-            if not node:
-                return
-            if distance == 0:
-                result.append(node.val)
-                return
-            if node.left is not frm:
-                collect(node.left, node, distance - 1)
-            if node.right is not frm:
-                collect(node.right, node, distance - 1)
-            up = parent.get(node)
-            if up is not frm:
-                collect(up, node, distance - 1)
-
-        collect(target, None, k)
-        return result`}
+                    code={q6dfsPython}
                   />
                 </div>
               </div>
@@ -1134,86 +650,11 @@ export default function TreeMediumDsaGuidePage() {
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
-        Map<TreeNode, TreeNode> parent = new HashMap<>();
-        buildParents(root, null, parent);
-
-        List<Integer> result = new ArrayList<>();
-        Queue<TreeNode> queue = new LinkedList<>();
-        Set<TreeNode> visited = new HashSet<>();
-        queue.add(target);
-        visited.add(target);
-
-        int distance = 0;
-        while (!queue.isEmpty()) {
-            if (distance == k) {
-                for (TreeNode node : queue) {
-                    result.add(node.val);
-                }
-                return result;
-            }
-            int size = queue.size();
-            for (int i = 0; i < size; i++) {
-                TreeNode node = queue.poll();
-                TreeNode up = parent.get(node);
-                if (node.left != null && visited.add(node.left)) {
-                    queue.add(node.left);
-                }
-                if (node.right != null && visited.add(node.right)) {
-                    queue.add(node.right);
-                }
-                if (up != null && visited.add(up)) {
-                    queue.add(up);
-                }
-            }
-            distance++;
-        }
-        return result;
-    }
-
-    private void buildParents(
-        TreeNode node, TreeNode par, Map<TreeNode, TreeNode> parent
-    ) {
-        if (node == null) return;
-        parent.put(node, par);
-        buildParents(node.left, node, parent);
-        buildParents(node.right, node, parent);
-    }
-}`}
+                    code={q6bfsJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`from collections import deque
-
-class Solution:
-    def distanceK(self, root, target, k):
-        parent = {}
-
-        def build_parents(node, par):
-            if not node:
-                return
-            parent[node] = par
-            build_parents(node.left, node)
-            build_parents(node.right, node)
-
-        build_parents(root, None)
-        result = []
-        queue = deque([target])
-        visited = {target}
-        distance = 0
-
-        while queue:
-            if distance == k:
-                return [node.val for node in queue]
-            for _ in range(len(queue)):
-                node = queue.popleft()
-                for nxt in (node.left, node.right, parent.get(node)):
-                    if nxt and nxt not in visited:
-                        visited.add(nxt)
-                        queue.append(nxt)
-            distance += 1
-        return result`}
+                    code={q6bfsPython}
                   />
                 </div>
               </div>
@@ -1299,39 +740,11 @@ class Solution:
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    private int longest = 0;
-
-    public int longestZigZag(TreeNode root) {
-        longest = 0;
-        dfs(root, false, 0);
-        return longest;
-    }
-
-    private void dfs(TreeNode node, boolean cameFromLeft, int length) {
-        if (node == null) return;
-        longest = Math.max(longest, length);
-        dfs(node.left, true, cameFromLeft ? 1 : length + 1);
-        dfs(node.right, false, cameFromLeft ? length + 1 : 1);
-    }
-}`}
+                    code={q7topdownJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def longestZigZag(self, root):
-        longest = 0
-
-        def dfs(node, came_from_left, length):
-            nonlocal longest
-            if not node:
-                return
-            longest = max(longest, length)
-            dfs(node.left, True, 1 if came_from_left else length + 1)
-            dfs(node.right, False, length + 1 if came_from_left else 1)
-
-        dfs(root, False, 0)
-        return longest`}
+                    code={q7topdownPython}
                   />
                 </div>
               </div>
@@ -1354,61 +767,11 @@ class Solution:
                 <div className="lang-wrapper code-split">
                   <CodeColumn
                     lang="java"
-                    code={`class Solution {
-    public int longestZigZag(TreeNode root) {
-        if (root == null) return 0;
-        int longest = 0;
-
-        Deque<TreeNode> nodes = new ArrayDeque<>();
-        Deque<Boolean> fromLeft = new ArrayDeque<>();
-        Deque<Integer> lengths = new ArrayDeque<>();
-        nodes.push(root);
-        fromLeft.push(false);
-        lengths.push(0);
-
-        while (!nodes.isEmpty()) {
-            TreeNode node = nodes.pop();
-            boolean cameFromLeft = fromLeft.pop();
-            int length = lengths.pop();
-            longest = Math.max(longest, length);
-
-            if (node.left != null) {
-                nodes.push(node.left);
-                fromLeft.push(true);
-                lengths.push(cameFromLeft ? 1 : length + 1);
-            }
-            if (node.right != null) {
-                nodes.push(node.right);
-                fromLeft.push(false);
-                lengths.push(cameFromLeft ? length + 1 : 1);
-            }
-        }
-        return longest;
-    }
-}`}
+                    code={q7bottomupJava}
                   />
                   <CodeColumn
                     lang="py"
-                    code={`class Solution:
-    def longestZigZag(self, root):
-        if not root:
-            return 0
-
-        longest = 0
-        stack = [(root, False, 0)]
-        while stack:
-            node, came_from_left, length = stack.pop()
-            longest = max(longest, length)
-
-            if node.left:
-                stack.append(
-                    (node.left, True, 1 if came_from_left else length + 1)
-                )
-            if node.right:
-                stack.append(
-                    (node.right, False, length + 1 if came_from_left else 1)
-                )
-        return longest`}
+                    code={q7bottomupPython}
                   />
                 </div>
               </div>

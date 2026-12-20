@@ -14,11 +14,13 @@ import {
   graphDfsApproaches,
   topoSortApproaches,
 } from "../../components/guide/graphVisualizations";
-import NumberOfIslandsVisualizer from "../../components/guide/NumberOfIslandsVisualizer";
-import RottenOrangesVisualizer from "../../components/guide/RottenOrangesVisualizer";
+import NumberOfIslandsVisualizer from "../../components/guide/graph/NumberOfIslandsVisualizer";
+import RottenOrangesVisualizer from "../../components/guide/graph/RottenOrangesVisualizer";
 import Navbar from "../../components/Navbar";
 import { FEATURES } from "../../config/features";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
+
+import { q1bruteJAVA, q1brutePY, q1optJAVA, q1optPY, q2bruteJAVA, q2brutePY, q2optJAVA, q2optPY, q3bruteJAVA, q3brutePY, q3optJAVA, q3optPY, q4bruteJAVA, q4brutePY, q4optJAVA, q4optPY, q5bruteJAVA, q5brutePY, q5optJAVA, q5optPY, q6bruteJAVA, q6brutePY, q6optJAVA, q6optPY, q7bruteJAVA, q7brutePY, q7optJAVA, q7optPY, q8bruteJAVA, q8brutePY, q8optJAVA, q8optPY, q9bruteJAVA, q9brutePY, q9optJAVA, q9optPY } from "../../data/GraphDsaGuidePageCode";
 
 export default function GraphDsaGuidePage() {
   useGuideLogic();
@@ -208,34 +210,13 @@ export default function GraphDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`boolean[][] adj = new boolean[V][V];
-
-void addEdge(int u, int v, boolean directed) {
-    adj[u][v] = true;
-    if (!directed) adj[v][u] = true;
-}
-
-// Instant answer to "is there an edge u-v?"
-boolean hasEdge(int u, int v) { return adj[u][v]; }
-
-// But a traversal pays O(V) per vertex no matter how sparse,
-// so a full DFS costs O(V^2) instead of O(V + E).
-for (int v = 0; v < V; v++)
-    if (adj[u][v]) { /* neighbour */ }`}</code>
+                        <code>{q1bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`adj = [[0] * V for _ in range(V)]
-
-def add_edge(u, v, directed=False):
-    adj[u][v] = 1
-    if not directed:
-        adj[v][u] = 1
-
-# Worth it only when the graph is dense (E close to V^2),
-# or when you need O(1) edge tests in a tight loop.`}</code>
+                        <code>{q1brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -250,39 +231,13 @@ def add_edge(u, v, directed=False):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`List<List<Integer>> adj = new ArrayList<>();
-for (int i = 0; i < V; i++) adj.add(new ArrayList<>());
-
-void addEdge(int u, int v, boolean directed) {
-    adj.get(u).add(v);
-    if (!directed) adj.get(v).add(u);   // both ways
-}
-
-// Weighted variant: store the weight next to the target.
-record Edge(int to, int weight) {}
-List<List<Edge>> weighted = new ArrayList<>();
-
-// Real graphs are sparse (E ~ V), so this is the default choice.`}</code>
+                        <code>{q1optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import defaultdict
-
-adj = defaultdict(list)
-
-def add_edge(u, v, directed=False):
-    adj[u].append(v)
-    if not directed:
-        adj[v].append(u)
-
-# Weighted:
-wadj = defaultdict(list)
-wadj[u].append((v, w))
-
-# Edge test is now O(degree), which is the trade you make
-# for traversals that cost O(V + E) instead of O(V^2).`}</code>
+                        <code>{q1optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -344,44 +299,13 @@ wadj[u].append((v, w))
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`void dfs(int u, List<List<Integer>> adj, boolean[] visited, List<Integer> out) {
-    visited[u] = true;
-    out.add(u);
-    for (int v : adj.get(u)) {
-        if (!visited[v]) dfs(v, adj, visited, out);
-    }
-}
-
-// One call only covers one component.
-List<Integer> dfsAll(List<List<Integer>> adj, int n) {
-    boolean[] visited = new boolean[n];
-    List<Integer> out = new ArrayList<>();
-    for (int u = 0; u < n; u++)
-        if (!visited[u]) dfs(u, adj, visited, out);
-    return out;
-}`}</code>
+                        <code>{q2bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def dfs(u, adj, visited, out):
-    visited.add(u)
-    out.append(u)
-    for v in adj[u]:
-        if v not in visited:
-            dfs(v, adj, visited, out)
-
-
-def dfs_all(adj, nodes):
-    visited, out = set(), []
-    for u in nodes:
-        if u not in visited:
-            dfs(u, adj, visited, out)
-    return out
-
-# CPython's default recursion limit is 1000 — a long chain
-# raises RecursionError long before it runs out of memory.`}</code>
+                        <code>{q2brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -396,47 +320,13 @@ def dfs_all(adj, nodes):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`List<Integer> dfs(int start, List<List<Integer>> adj, int n) {
-    boolean[] visited = new boolean[n];
-    List<Integer> out = new ArrayList<>();
-    Deque<Integer> stack = new ArrayDeque<>();
-    stack.push(start);
-
-    while (!stack.isEmpty()) {
-        int u = stack.pop();
-        if (visited[u]) continue;   // it may have been pushed twice
-        visited[u] = true;
-        out.add(u);
-        List<Integer> nbrs = adj.get(u);
-        for (int i = nbrs.size() - 1; i >= 0; i--) {
-            int v = nbrs.get(i);
-            if (!visited[v]) stack.push(v);
-        }
-    }
-    return out;
-}`}</code>
+                        <code>{q2optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def dfs(start, adj):
-    visited, out = set(), []
-    stack = [start]
-
-    while stack:
-        u = stack.pop()
-        if u in visited:          # duplicate push, discard it
-            continue
-        visited.add(u)
-        out.append(u)
-        for v in reversed(adj[u]):
-            if v not in visited:
-                stack.append(v)
-    return out
-
-# Marking on *pop* rather than on push is what keeps duplicate
-# pushes harmless — and reversing matches the recursive order.`}</code>
+                        <code>{q2optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -500,39 +390,13 @@ def dfs_all(adj, nodes):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`int best = Integer.MAX_VALUE;
-
-void dfs(int u, int goal, int depth, Set<Integer> onPath, List<List<Integer>> adj) {
-    if (u == goal) { best = Math.min(best, depth); return; }
-    onPath.add(u);
-    for (int v : adj.get(u))
-        if (!onPath.contains(v)) dfs(v, goal, depth + 1, onPath, adj);
-    onPath.remove(u);     // backtrack: v may belong to another path
-}
-
-// The first route DFS finds is just whichever branch it tried first,
-// so it cannot return early — it has to see them all.`}</code>
+                        <code>{q3bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def shortest_dfs(start, goal, adj):
-    best = float("inf")
-
-    def dfs(u, depth, on_path):
-        nonlocal best
-        if u == goal:
-            best = min(best, depth)
-            return
-        on_path.add(u)
-        for v in adj[u]:
-            if v not in on_path:
-                dfs(v, depth + 1, on_path)
-        on_path.discard(u)   # must un-mark, or valid paths get cut
-
-    dfs(start, 0, set())
-    return best`}</code>
+                        <code>{q3brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -547,55 +411,13 @@ void dfs(int u, int goal, int depth, Set<Integer> onPath, List<List<Integer>> ad
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`int shortestPath(int start, int goal, List<List<Integer>> adj, int n) {
-    int[] dist = new int[n];
-    Arrays.fill(dist, -1);
-    dist[start] = 0;
-
-    Deque<Integer> queue = new ArrayDeque<>();
-    queue.add(start);
-
-    while (!queue.isEmpty()) {
-        int u = queue.poll();
-        if (u == goal) return dist[u];      // first arrival is optimal
-        for (int v : adj.get(u)) {
-            if (dist[v] == -1) {            // first time = shortest time
-                dist[v] = dist[u] + 1;
-                queue.add(v);
-            }
-        }
-    }
-    return -1;      // different component
-}`}</code>
+                        <code>{q3optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import deque
-
-def shortest_path(start, goal, adj):
-    dist = {start: 0}
-    parent = {}
-    queue = deque([start])
-
-    while queue:
-        u = queue.popleft()
-        if u == goal:
-            path = []
-            while u is not None:
-                path.append(u)
-                u = parent.get(u)
-            return dist[goal], path[::-1]
-        for v in adj[u]:
-            if v not in dist:
-                dist[v] = dist[u] + 1
-                parent[v] = u
-                queue.append(v)
-    return -1, []
-
-# Mark distances when you *enqueue*, never when you dequeue —
-# otherwise a vertex can enter the queue many times.`}</code>
+                        <code>{q3optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -662,43 +484,13 @@ def shortest_path(start, goal, adj):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`boolean dfs(int u, int parent, List<List<Integer>> adj, boolean[] visited) {
-    visited[u] = true;
-    for (int v : adj.get(u)) {
-        if (v == parent) continue;        // the edge we arrived on
-        if (visited[v]) return true;      // a real back edge
-        if (dfs(v, u, adj, visited)) return true;
-    }
-    return false;
-}
-
-boolean hasCycle(List<List<Integer>> adj, int n) {
-    boolean[] visited = new boolean[n];
-    for (int u = 0; u < n; u++)
-        if (!visited[u] && dfs(u, -1, adj, visited)) return true;
-    return false;   // acyclic + connected == a tree
-}`}</code>
+                        <code>{q4bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def has_cycle(adj, nodes):
-    visited = set()
-
-    def dfs(u, parent):
-        visited.add(u)
-        for v in adj[u]:
-            if v == parent:
-                continue
-            if v in visited or dfs(v, u):
-                return True
-        return False
-
-    return any(u not in visited and dfs(u, None) for u in nodes)
-
-# Careful: "skip the parent" only works for simple graphs.
-# With parallel edges, A-B twice really is a cycle.`}</code>
+                        <code>{q4brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -713,41 +505,13 @@ boolean hasCycle(List<List<Integer>> adj, int n) {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`boolean dfs(int u, List<List<Integer>> adj, boolean[] visited, boolean[] onStack) {
-    visited[u] = true;
-    onStack[u] = true;
-    for (int v : adj.get(u)) {
-        if (onStack[v]) return true;                       // back edge
-        if (!visited[v] && dfs(v, adj, visited, onStack)) return true;
-        // visited but not onStack -> cross edge, perfectly fine
-    }
-    onStack[u] = false;      // u is no longer on the current path
-    return false;
-}`}</code>
+                        <code>{q4optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`WHITE, GREY, BLACK = 0, 1, 2   # unseen, on path, finished
-
-def has_cycle(adj, nodes):
-    colour = dict.fromkeys(nodes, WHITE)
-
-    def dfs(u):
-        colour[u] = GREY
-        for v in adj[u]:
-            if colour[v] == GREY:          # points into the active path
-                return True
-            if colour[v] == WHITE and dfs(v):
-                return True
-        colour[u] = BLACK                  # finished, safe to revisit
-        return False
-
-    return any(colour[u] == WHITE and dfs(u) for u in nodes)
-
-# Using only a visited set here reports a cycle for the DAG
-# A->B, A->C, B->D, C->D, which has none.`}</code>
+                        <code>{q4optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -808,48 +572,13 @@ def has_cycle(adj, nodes):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`List<Integer> topoSlow(List<List<Integer>> adj, int n) {
-    Set<Integer> remaining = new LinkedHashSet<>();
-    for (int i = 0; i < n; i++) remaining.add(i);
-    List<Integer> order = new ArrayList<>();
-
-    while (!remaining.isEmpty()) {
-        int[] indeg = new int[n];                  // thrown away each round
-        for (int u : remaining)
-            for (int v : adj.get(u))
-                if (remaining.contains(v)) indeg[v]++;
-
-        Integer pick = null;
-        for (int u : remaining) if (indeg[u] == 0) { pick = u; break; }
-        if (pick == null) throw new IllegalStateException("cycle");
-
-        order.add(pick);
-        remaining.remove(pick);
-    }
-    return order;
-}`}</code>
+                        <code>{q5bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def topo_slow(adj, nodes):
-    remaining = set(nodes)
-    order = []
-
-    while remaining:
-        indeg = dict.fromkeys(remaining, 0)
-        for u in remaining:                 # full rescan, every round
-            for v in adj[u]:
-                if v in remaining:
-                    indeg[v] += 1
-
-        pick = next((u for u in remaining if indeg[u] == 0), None)
-        if pick is None:
-            raise ValueError("cycle")
-        order.append(pick)
-        remaining.discard(pick)
-    return order`}</code>
+                        <code>{q5brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -864,52 +593,13 @@ def has_cycle(adj, nodes):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`List<Integer> kahn(List<List<Integer>> adj, int n) {
-    int[] indeg = new int[n];
-    for (int u = 0; u < n; u++)
-        for (int v : adj.get(u)) indeg[v]++;        // single pass
-
-    Deque<Integer> queue = new ArrayDeque<>();
-    for (int u = 0; u < n; u++) if (indeg[u] == 0) queue.add(u);
-
-    List<Integer> order = new ArrayList<>();
-    while (!queue.isEmpty()) {
-        int u = queue.poll();
-        order.add(u);
-        for (int v : adj.get(u))
-            if (--indeg[v] == 0) queue.add(v);      // only the neighbours
-    }
-
-    if (order.size() < n) throw new IllegalStateException("cycle");
-    return order;
-}`}</code>
+                        <code>{q5optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import deque
-
-def kahn(adj, nodes):
-    indeg = dict.fromkeys(nodes, 0)
-    for u in nodes:
-        for v in adj[u]:
-            indeg[v] += 1
-
-    queue = deque(u for u in nodes if indeg[u] == 0)
-    order = []
-
-    while queue:
-        u = queue.popleft()
-        order.append(u)
-        for v in adj[u]:
-            indeg[v] -= 1
-            if indeg[v] == 0:
-                queue.append(v)
-
-    if len(order) < len(nodes):
-        raise ValueError("cycle")   # stuck vertices == a cycle
-    return order`}</code>
+                        <code>{q5optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -969,59 +659,13 @@ def kahn(adj, nodes):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`boolean reachable(int from, int to, List<List<Integer>> adj, int n) {
-    boolean[] seen = new boolean[n];
-    Deque<Integer> stack = new ArrayDeque<>();
-    stack.push(from); seen[from] = true;
-    while (!stack.isEmpty()) {
-        int u = stack.pop();
-        if (u == to) return true;
-        for (int v : adj.get(u)) if (!seen[v]) { seen[v] = true; stack.push(v); }
-    }
-    return false;
-}
-
-int countSlow(List<List<Integer>> adj, int n) {
-    int[] group = new int[n];
-    Arrays.fill(group, -1);
-    int count = 0;
-    for (int u = 0; u < n; u++) {
-        if (group[u] != -1) continue;
-        group[u] = count++;
-        for (int v = 0; v < n; v++)                 // a whole search per pair
-            if (group[v] == -1 && reachable(u, v, adj, n)) group[v] = group[u];
-    }
-    return count;
-}`}</code>
+                        <code>{q6bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def reachable(src, dst, adj):
-    seen, stack = {src}, [src]
-    while stack:
-        u = stack.pop()
-        if u == dst:
-            return True
-        for v in adj[u]:
-            if v not in seen:
-                seen.add(v)
-                stack.append(v)
-    return False
-
-
-def count_slow(adj, nodes):
-    group, count = {}, 0
-    for u in nodes:
-        if u in group:
-            continue
-        group[u] = count
-        count += 1
-        for v in nodes:                   # re-explores the same vertices
-            if v not in group and reachable(u, v, adj):
-                group[v] = group[u]
-    return count`}</code>
+                        <code>{q6brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -1036,47 +680,13 @@ def count_slow(adj, nodes):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`int countComponents(List<List<Integer>> adj, int n) {
-    boolean[] visited = new boolean[n];
-    int count = 0;
-
-    for (int start = 0; start < n; start++) {
-        if (visited[start]) continue;
-        count++;                                // untouched == brand new
-        Deque<Integer> stack = new ArrayDeque<>();
-        stack.push(start); visited[start] = true;
-        while (!stack.isEmpty()) {
-            int u = stack.pop();
-            for (int v : adj.get(u))
-                if (!visited[v]) { visited[v] = true; stack.push(v); }
-        }
-    }
-    return count;
-}`}</code>
+                        <code>{q6optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def count_components(adj, nodes):
-    visited, count = set(), 0
-
-    for start in nodes:
-        if start in visited:
-            continue
-        count += 1                  # nobody flooded it, so it is new
-        stack = [start]
-        visited.add(start)
-        while stack:
-            u = stack.pop()
-            for v in adj[u]:
-                if v not in visited:
-                    visited.add(v)
-                    stack.append(v)
-    return count
-
-# Union-Find solves it in near O(V + E) too, and additionally
-# handles edges arriving one at a time (streaming).`}</code>
+                        <code>{q6optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -1141,45 +751,13 @@ def count_slow(adj, nodes):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`// BFS counts hops. On a weighted graph that is not the cost.
-int[] hops = new int[n];
-Arrays.fill(hops, -1);
-hops[start] = 0;
-Deque<Integer> queue = new ArrayDeque<>();
-queue.add(start);
-
-while (!queue.isEmpty()) {
-    int u = queue.poll();
-    for (Edge e : adj.get(u)) {
-        if (hops[e.to()] == -1) {
-            hops[e.to()] = hops[u] + 1;   // e.weight() is never read
-            queue.add(e.to());
-        }
-    }
-}
-
-// Equivalent to pretending every weight is 1. Which is exactly
-// why BFS *is* correct when every weight really is 1.`}</code>
+                        <code>{q7bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import deque
-
-def bfs_hops(start, adj):
-    hops = {start: 0}
-    queue = deque([start])
-    while queue:
-        u = queue.popleft()
-        for v, _weight in adj[u]:      # the weight is discarded
-            if v not in hops:
-                hops[v] = hops[u] + 1
-                queue.append(v)
-    return hops
-
-# A 1-edge route of weight 100 beats a 2-edge route of weight 3
-# under this metric. The code is right; the metric is wrong.`}</code>
+                        <code>{q7brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -1194,53 +772,13 @@ def bfs_hops(start, adj):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`int[] dijkstra(int start, List<List<Edge>> adj, int n) {
-    int[] dist = new int[n];
-    Arrays.fill(dist, Integer.MAX_VALUE);
-    dist[start] = 0;
-
-    PriorityQueue<int[]> pq =
-        new PriorityQueue<>(Comparator.comparingInt(a -> a[1]));
-    pq.add(new int[] { start, 0 });
-
-    while (!pq.isEmpty()) {
-        int[] top = pq.poll();
-        int u = top[0], d = top[1];
-        if (d > dist[u]) continue;            // stale heap entry
-        for (Edge e : adj.get(u)) {
-            int candidate = d + e.weight();
-            if (candidate < dist[e.to()]) {
-                dist[e.to()] = candidate;     // relax
-                pq.add(new int[] { e.to(), candidate });
-            }
-        }
-    }
-    return dist;
-}`}</code>
+                        <code>{q7optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`import heapq
-
-def dijkstra(start, adj):
-    dist = {start: 0}
-    heap = [(0, start)]
-
-    while heap:
-        d, u = heapq.heappop(heap)
-        if d > dist.get(u, float("inf")):
-            continue                     # stale entry, already improved
-        for v, w in adj[u]:
-            candidate = d + w
-            if candidate < dist.get(v, float("inf")):
-                dist[v] = candidate
-                heapq.heappush(heap, (candidate, v))
-    return dist
-
-# "Lazy deletion": push duplicates and skip stale pops, because
-# heapq has no decrease-key operation.`}</code>
+                        <code>{q7optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -1302,59 +840,13 @@ def dijkstra(start, adj):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`int numIslandsReadOnly(char[][] grid) {
-    if (grid == null || grid.length == 0) return 0;
-    int m = grid.length, n = grid[0].length, count = 0;
-    boolean[][] seen = new boolean[m][n];
-
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            if (grid[i][j] == '1' && !seen[i][j]) {
-                count++;
-                dfs(grid, seen, i, j, m, n);
-            }
-        }
-    }
-    return count;
-}
-
-void dfs(char[][] g, boolean[][] seen, int i, int j, int m, int n) {
-    if (i < 0 || j < 0 || i >= m || j >= n || g[i][j] != '1' || seen[i][j]) {
-        return;
-    }
-    seen[i][j] = true;
-    dfs(g, seen, i + 1, j, m, n);
-    dfs(g, seen, i - 1, j, m, n);
-    dfs(g, seen, i, j + 1, m, n);
-    dfs(g, seen, i, j - 1, m, n);
-}`}</code>
+                        <code>{q8bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def numIslands_readonly(grid):
-    if not grid:
-        return 0
-    m, n = len(grid), len(grid[0])
-    seen = [[False] * n for _ in range(m)]
-    count = 0
-
-    def dfs(i, j):
-        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] != '1' or seen[i][j]:
-            return
-        seen[i][j] = True
-        dfs(i + 1, j)
-        dfs(i - 1, j)
-        dfs(i, j + 1)
-        dfs(i, j - 1)
-
-    for i in range(m):
-        for j in range(n):
-            if grid[i][j] == '1' and not seen[i][j]:
-                count += 1
-                dfs(i, j)
-    return count`}</code>
+                        <code>{q8brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -1369,57 +861,13 @@ void dfs(char[][] g, boolean[][] seen, int i, int j, int m, int n) {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`int numIslands(char[][] grid) {
-    if (grid == null || grid.length == 0) return 0;
-    int m = grid.length, n = grid[0].length, count = 0;
-
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            if (grid[i][j] == '1') {
-                count++;
-                sink(grid, i, j, m, n);
-            }
-        }
-    }
-    return count;
-}
-
-void sink(char[][] grid, int i, int j, int m, int n) {
-    if (i < 0 || j < 0 || i >= m || j >= n || grid[i][j] != '1') {
-        return;
-    }
-    grid[i][j] = '0'; // mark visited by sinking land
-    sink(grid, i + 1, j, m, n);
-    sink(grid, i - 1, j, m, n);
-    sink(grid, i, j + 1, m, n);
-    sink(grid, i, j - 1, m, n);
-}`}</code>
+                        <code>{q8optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def numIslands(grid):
-    if not grid:
-        return 0
-    m, n = len(grid), len(grid[0])
-    count = 0
-
-    def dfs(i, j):
-        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] != '1':
-            return
-        grid[i][j] = '0'  # mark visited
-        dfs(i + 1, j)
-        dfs(i - 1, j)
-        dfs(i, j + 1)
-        dfs(i, j - 1)
-
-    for i in range(m):
-        for j in range(n):
-            if grid[i][j] == '1':
-                count += 1
-                dfs(i, j)
-    return count`}</code>
+                        <code>{q8optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -1487,97 +935,13 @@ void sink(char[][] grid, int i, int j, int m, int n) {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class Solution {
-
-    static int orangesRot(int[][] mat) {
-        int n = mat.length;
-        int m = mat[0].length;
-        int minutes = 0;
-
-        while (true) {
-            boolean changed = false;
-            int[][] next = new int[n][m];
-            for (int i = 0; i < n; i++) {
-                next[i] = mat[i].clone();
-            }
-
-            // Rot every orange that touches a rotten one right now.
-            for (int i = 0; i < n; i++) {
-                for (int j = 0; j < m; j++) {
-                    if (mat[i][j] != 1) continue;
-                    if ((i > 0 && mat[i - 1][j] == 2)
-                            || (i < n - 1 && mat[i + 1][j] == 2)
-                            || (j > 0 && mat[i][j - 1] == 2)
-                            || (j < m - 1 && mat[i][j + 1] == 2)) {
-                        next[i][j] = 2;      // apply after the full scan
-                        changed = true;
-                    }
-                }
-            }
-
-            if (!changed) break;
-            for (int i = 0; i < n; i++) {
-                mat[i] = next[i];
-            }
-            minutes++;
-        }
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (mat[i][j] == 1) return -1;
-            }
-        }
-        return minutes;
-    }
-
-    public static void main(String[] args) {
-        int[][] mat = {{2, 1, 0, 2, 1},
-                       {1, 0, 1, 2, 1},
-                       {1, 0, 0, 2, 1}};
-        System.out.println(orangesRot(mat));
-    }
-}`}</code>
+                        <code>{q9bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def oranges_rot(mat):
-    n, m = len(mat), len(mat[0])
-    minutes = 0
-
-    while True:
-        changed = False
-        nxt = [row[:] for row in mat]
-
-        # Rot every orange that touches a rotten one right now.
-        for i in range(n):
-            for j in range(m):
-                if mat[i][j] != 1:
-                    continue
-                if ((i > 0 and mat[i - 1][j] == 2)
-                        or (i < n - 1 and mat[i + 1][j] == 2)
-                        or (j > 0 and mat[i][j - 1] == 2)
-                        or (j < m - 1 and mat[i][j + 1] == 2)):
-                    nxt[i][j] = 2          # apply after the full scan
-                    changed = True
-
-        if not changed:
-            break
-        mat = nxt
-        minutes += 1
-
-    for row in mat:
-        if 1 in row:
-            return -1
-    return minutes
-
-
-if __name__ == "__main__":
-    grid = [[2, 1, 0, 2, 1],
-            [1, 0, 1, 2, 1],
-            [1, 0, 0, 2, 1]]
-    print(oranges_rot(grid))`}</code>
+                        <code>{q9brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -1592,146 +956,13 @@ if __name__ == "__main__":
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`import java.util.Queue;
-import java.util.LinkedList;
-
-class Solution {
-
-    // isSafe: to control boundaries
-    static boolean isSafe(int i, int j, int n, int m) {
-        return (i >= 0 && i < n && j >= 0 && j < m);
-    }
-
-    // code starts here
-    static int orangesRot(int[][] mat) {
-        int n = mat.length;
-        int m = mat[0].length;
-
-        Queue<int[]> q = new LinkedList<>();
-
-        int elapsedTime = 0;
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (mat[i][j] == 2) {
-                    q.add(new int[]{i, j});
-                }
-            }
-        }
-
-        // directions for all four adjacent cells - top, bottom, left, right
-        int[][] directions = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
-
-        while (!q.isEmpty()) {
-            int size = q.size();
-            boolean flag = false;
-
-            for (int i = 0; i < size; i++) {
-                int[] cell = q.poll();
-                int x = cell[0];
-                int y = cell[1];
-
-                for (int[] dir : directions) {
-                    int nx = x + dir[0];
-                    int ny = y + dir[1];
-
-                    if (isSafe(nx, ny, n, m) && mat[nx][ny] == 1) {
-                        mat[nx][ny] = 2;
-                        q.add(new int[]{nx, ny});
-                        flag = true;
-                    }
-                }
-            }
-
-            if (flag)
-                elapsedTime++;
-        }
-
-        // return -1 if any fresh oranges present
-        // even after the process
-        // then that orange won't be affected at all
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (mat[i][j] == 1)
-                    return -1;
-            }
-        }
-
-        return elapsedTime;
-    }
-
-    public static void main(String[] args) {
-        int[][] mat = {{2, 1, 0, 2, 1},
-                       {1, 0, 1, 2, 1},
-                       {1, 0, 0, 2, 1}};
-        System.out.println(orangesRot(mat));
-    }
-}`}</code>
+                        <code>{q9optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import deque
-
-
-# is_safe: to control boundaries
-def is_safe(i, j, n, m):
-    return 0 <= i < n and 0 <= j < m
-
-
-# code starts here
-def oranges_rot(mat):
-    n = len(mat)
-    m = len(mat[0])
-
-    q = deque()
-
-    elapsed_time = 0
-
-    for i in range(n):
-        for j in range(m):
-            if mat[i][j] == 2:
-                q.append((i, j))
-
-    # directions for all four adjacent cells - top, bottom, left, right
-    directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-
-    while q:
-        size = len(q)
-        flag = False
-
-        for _ in range(size):
-            x, y = q.popleft()
-
-            for dx, dy in directions:
-                nx = x + dx
-                ny = y + dy
-
-                if is_safe(nx, ny, n, m) and mat[nx][ny] == 1:
-                    mat[nx][ny] = 2
-                    q.append((nx, ny))
-                    flag = True
-
-        if flag:
-            elapsed_time += 1
-
-    # return -1 if any fresh oranges present
-    # even after the process
-    # then that orange won't be affected at all
-    for i in range(n):
-        for j in range(m):
-            if mat[i][j] == 1:
-                return -1
-
-    return elapsed_time
-
-
-if __name__ == "__main__":
-    grid = [[2, 1, 0, 2, 1],
-            [1, 0, 1, 2, 1],
-            [1, 0, 0, 2, 1]]
-    print(oranges_rot(grid))`}</code>
+                        <code>{q9optPY}</code>
                       </pre>
                     </div>
                   </div>

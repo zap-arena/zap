@@ -13,6 +13,8 @@ import {
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { code0JAVA, code1PY, q1bruteJAVA, q1brutePY, q1optJAVA, q1optPY, q2bruteJAVA, q2brutePY, q2optJAVA, q2optPY, q3bruteJAVA, q3brutePY, q3optJAVA, q3optPY, q4bruteJAVA, q4brutePY, q4optJAVA, q4optPY, q5bruteJAVA, q5brutePY, q5optJAVA, q5optPY, q6bruteJAVA, q6brutePY, q6optJAVA, q6optPY, q7bruteJAVA, q7brutePY, q7optJAVA, q7optPY, q8bruteJAVA, q8brutePY, q8optJAVA, q8optPY } from "../../data/RecursionDsaGuidePageCode";
+
 export default function RecursionDsaGuidePage() {
   useGuideLogic();
   return (
@@ -161,19 +163,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`int solve(int n) {
-    if (n <= 0) return 0;      // base case — stops the recursion
-    return n + solve(n - 1);  // recursive case — smaller input, moves toward base case
-}`}</code>
+                        <code>{code0JAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def solve(n):
-    if n <= 0:
-        return 0              # base case — stops the recursion
-    return n + solve(n - 1)   # recursive case — smaller input, moves toward base case`}</code>
+                        <code>{code1PY}</code>
                       </pre>
                     </div>
                   </div>
@@ -227,19 +223,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public long factorial(int n) {
-    if (n <= 1) return 1;
-    return n * factorial(n - 1);
-}`}</code>
+                        <code>{q1bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def factorial(n):
-    if n <= 1:
-        return 1
-    return n * factorial(n - 1)`}</code>
+                        <code>{q1brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -253,23 +243,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public long factorial(int n) {
-    long result = 1;
-    for (int i = 2; i <= n; i++) {
-        result *= i;
-    }
-    return result;
-}`}</code>
+                        <code>{q1optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def factorial(n):
-    result = 1
-    for i in range(2, n + 1):
-        result *= i
-    return result`}</code>
+                        <code>{q1optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -322,19 +302,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int fib(int n) {
-    if (n <= 1) return n;
-    return fib(n - 1) + fib(n - 2);
-}`}</code>
+                        <code>{q2bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def fib(n):
-    if n <= 1:
-        return n
-    return fib(n - 1) + fib(n - 2)`}</code>
+                        <code>{q2brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -348,26 +322,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int fib(int n) {
-    int[] table = new int[n + 1];
-    if (n >= 1) table[1] = 1;
-    for (int i = 2; i <= n; i++) {
-        table[i] = table[i - 1] + table[i - 2];
-    }
-    return table[n];
-}`}</code>
+                        <code>{q2optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def fib(n):
-    table = [0] * (n + 1)
-    if n >= 1:
-        table[1] = 1
-    for i in range(2, n + 1):
-        table[i] = table[i - 1] + table[i - 2]
-    return table[n]`}</code>
+                        <code>{q2optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -421,19 +382,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public double power(double x, int n) {
-    if (n == 0) return 1;
-    return x * power(x, n - 1);
-}`}</code>
+                        <code>{q3bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def power(x, n):
-    if n == 0:
-        return 1
-    return x * power(x, n - 1)`}</code>
+                        <code>{q3brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -447,21 +402,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public double power(double x, int n) {
-    if (n == 0) return 1;
-    double half = power(x, n / 2);
-    return (n % 2 == 0) ? half * half : half * half * x;
-}`}</code>
+                        <code>{q3optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def power(x, n):
-    if n == 0:
-        return 1
-    half = power(x, n // 2)
-    return half * half if n % 2 == 0 else half * half * x`}</code>
+                        <code>{q3optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -513,20 +460,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int sumDigits(String s) {
-    if (s.isEmpty()) return 0;
-    int last = s.charAt(s.length() - 1) - '0';
-    return last + sumDigits(s.substring(0, s.length() - 1));
-}`}</code>
+                        <code>{q4bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def sum_digits(s):
-    if not s:
-        return 0
-    return int(s[-1]) + sum_digits(s[:-1])`}</code>
+                        <code>{q4brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -540,20 +480,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int sumDigits(String s) {
-    int sum = 0;
-    for (char c : s.toCharArray()) {
-        sum += c - '0';
-    }
-    return sum;
-}`}</code>
+                        <code>{q4optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def sum_digits(s):
-    return sum(int(ch) for ch in s)`}</code>
+                        <code>{q4optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -603,19 +536,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public String reverse(String s) {
-    if (s.isEmpty()) return "";
-    return reverse(s.substring(1)) + s.charAt(0);
-}`}</code>
+                        <code>{q5bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def reverse(s):
-    if not s:
-        return ""
-    return reverse(s[1:]) + s[0]`}</code>
+                        <code>{q5brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -629,23 +556,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public void reverse(char[] s, int left, int right) {
-    if (left >= right) return;
-    char temp = s[left];
-    s[left] = s[right];
-    s[right] = temp;
-    reverse(s, left + 1, right - 1);
-}`}</code>
+                        <code>{q5optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def reverse(s, left, right):
-    if left >= right:
-        return
-    s[left], s[right] = s[right], s[left]
-    reverse(s, left + 1, right - 1)`}</code>
+                        <code>{q5optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -697,19 +614,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int ways(int n) {
-    if (n <= 1) return 1;
-    return ways(n - 1) + ways(n - 2);
-}`}</code>
+                        <code>{q6bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def ways(n):
-    if n <= 1:
-        return 1
-    return ways(n - 1) + ways(n - 2)`}</code>
+                        <code>{q6brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -723,25 +634,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int ways(int n) {
-    int[] ways = new int[n + 1];
-    ways[0] = 1;
-    if (n >= 1) ways[1] = 1;
-    for (int i = 2; i <= n; i++) {
-        ways[i] = ways[i - 1] + ways[i - 2];
-    }
-    return ways[n];
-}`}</code>
+                        <code>{q6optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def ways(n):
-    table = [1] * (n + 1)
-    for i in range(2, n + 1):
-        table[i] = table[i - 1] + table[i - 2]
-    return table[n]`}</code>
+                        <code>{q6optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -795,27 +694,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`void subsets(int[] nums, int i, List<Integer> path, List<List<Integer>> result) {
-    if (i == nums.length) {
-        result.add(new ArrayList<>(path));
-        return;
-    }
-    subsets(nums, i + 1, path, result);           // exclude
-    path.add(nums[i]);
-    subsets(nums, i + 1, path, result);           // include
-    path.remove(path.size() - 1);
-}`}</code>
+                        <code>{q7bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def subsets(nums, i, path, result):
-    if i == len(nums):
-        result.append(list(path))
-        return
-    subsets(nums, i + 1, path, result)            # exclude
-    subsets(nums, i + 1, path + [nums[i]], result)  # include`}</code>
+                        <code>{q7brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -829,30 +714,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public List<List<Integer>> subsets(int[] nums) {
-    int n = nums.length;
-    List<List<Integer>> result = new ArrayList<>();
-    for (int mask = 0; mask < (1 << n); mask++) {
-        List<Integer> subset = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            if ((mask & (1 << i)) != 0) subset.add(nums[i]);
-        }
-        result.add(subset);
-    }
-    return result;
-}`}</code>
+                        <code>{q7optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def subsets(nums):
-    n = len(nums)
-    result = []
-    for mask in range(1 << n):
-        subset = [nums[i] for i in range(n) if mask & (1 << i)]
-        result.append(subset)
-    return result`}</code>
+                        <code>{q7optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -907,31 +775,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`void permute(List<Integer> remaining, List<Integer> path, List<List<Integer>> result) {
-    if (remaining.isEmpty()) {
-        result.add(new ArrayList<>(path));
-        return;
-    }
-    for (int i = 0; i < remaining.size(); i++) {
-        List<Integer> rest = new ArrayList<>(remaining);
-        int chosen = rest.remove(i);
-        path.add(chosen);
-        permute(rest, path, result);
-        path.remove(path.size() - 1);
-    }
-}`}</code>
+                        <code>{q8bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def permute(remaining, path, result):
-    if not remaining:
-        result.append(list(path))
-        return
-    for i in range(len(remaining)):
-        rest = remaining[:i] + remaining[i + 1:]
-        permute(rest, path + [remaining[i]], result)`}</code>
+                        <code>{q8brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -945,32 +795,13 @@ export default function RecursionDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`void permute(int[] nums, int k, List<List<Integer>> result) {
-    if (k == nums.length) {
-        List<Integer> perm = new ArrayList<>();
-        for (int v : nums) perm.add(v);
-        result.add(perm);
-        return;
-    }
-    for (int i = k; i < nums.length; i++) {
-        swap(nums, k, i);
-        permute(nums, k + 1, result);
-        swap(nums, k, i);
-    }
-}`}</code>
+                        <code>{q8optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def permute(nums, k, result):
-    if k == len(nums):
-        result.append(list(nums))
-        return
-    for i in range(k, len(nums)):
-        nums[k], nums[i] = nums[i], nums[k]
-        permute(nums, k + 1, result)
-        nums[k], nums[i] = nums[i], nums[k]`}</code>
+                        <code>{q8optPY}</code>
                       </pre>
                     </div>
                   </div>

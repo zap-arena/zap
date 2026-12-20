@@ -11,6 +11,8 @@ import {
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { q1refJAVA, q1refPY, q2refJAVA, q4refJAVA, q5refJAVA, q6refJAVA, q6multilevelJAVA, q6multipleJAVA, q7refJAVA, q8overloadJAVA, q8overrideJAVA, q9refJAVA, q9refPY, q10refJAVA, q11refJAVA, q12refJAVA } from "../../data/OopsGuidePageCode";
+
 export default function OopsGuidePage() {
   useGuideLogic();
   return (
@@ -174,20 +176,13 @@ export default function OopsGuidePage() {
                     <div className="code-col">
                       <div className="code-label java">Advantages</div>
                       <pre className="code-panel">
-                        <code>{`Code reusability (inheritance, polymorphism)
-Easier to maintain, update, extend
-Better data security (encapsulation)
-Improves modularity for large apps
-Reduces duplication`}</code>
+                        <code>{q1refJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col">
                       <div className="code-label py">Limitations</div>
                       <pre className="code-panel">
-                        <code>{`Steeper learning curve for beginners
-Extra structure can be overkill for tiny programs
-Needs upfront design and planning
-Slightly higher memory/time cost`}</code>
+                        <code>{q1refPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -227,29 +222,7 @@ Slightly higher memory/time cost`}</code>
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`class Student {
-    String name;
-    double cgpa;
-
-    void showProfile() {
-        System.out.println(name + " - CGPA: " + cgpa);
-    }
-}
-
-public class PlacementPortal {
-    public static void main(String[] args) {
-        Student rahul = new Student();
-        rahul.name = "Rahul";
-        rahul.cgpa = 8.4;
-
-        Student priya = new Student();
-        priya.name = "Priya";
-        priya.cgpa = 9.1;
-
-        rahul.showProfile();
-        priya.showProfile();
-    }
-}`}</code>
+                      <code>{q2refJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -333,21 +306,7 @@ public class PlacementPortal {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`class Student {
-    private double cgpa; // hidden from outside world
-
-    public void setCgpa(double cgpa) {
-        if (cgpa >= 0 && cgpa <= 10) {
-            this.cgpa = cgpa;
-        } else {
-            System.out.println("Invalid CGPA!");
-        }
-    }
-
-    public double getCgpa() {
-        return cgpa;
-    }
-}`}</code>
+                      <code>{q4refJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -391,20 +350,7 @@ public class PlacementPortal {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`abstract class PlacementProcess {
-    abstract void shortlistCandidates(); // what to do - no "how" here
-
-    void announceResult() {              // shared, already implemented
-        System.out.println("Result published on portal");
-    }
-}
-
-class CampusDrive extends PlacementProcess {
-    @Override
-    void shortlistCandidates() {
-        System.out.println("Shortlisting by CGPA and test score");
-    }
-}`}</code>
+                      <code>{q5refJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -436,17 +382,7 @@ class CampusDrive extends PlacementProcess {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`class Person {
-    String name;
-
-    void introduce() {
-        System.out.println("Hi, I am " + name);
-    }
-}
-
-class Student extends Person {
-    int rollNumber;
-}`}</code>
+                      <code>{q6refJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -462,9 +398,7 @@ class Student extends Person {
                 <div className="approach-panel active" id="q6-multilevel">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`class PlacementCandidate extends Student {
-    String resumeLink;
-}`}</code>
+                      <code>{q6multilevelJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -498,25 +432,7 @@ class Student extends Person {
                 <div className="approach-panel active" id="q6-multiple">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`interface Trainable {
-    void attendTraining();
-}
-
-interface Placeable {
-    void applyForJob();
-}
-
-class Student implements Trainable, Placeable {
-    @Override
-    public void attendTraining() {
-        System.out.println("Attending Java bootcamp");
-    }
-
-    @Override
-    public void applyForJob() {
-        System.out.println("Applied to TCS, Infosys");
-    }
-}`}</code>
+                      <code>{q6multipleJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -571,34 +487,7 @@ class Student implements Trainable, Placeable {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`class Animal {
-    void sound() {
-        System.out.println("Some generic sound");
-    }
-}
-
-class Dog extends Animal {
-    @Override
-    void sound() {
-        System.out.println("Bark");
-    }
-}
-
-class Cat extends Animal {
-    @Override
-    void sound() {
-        System.out.println("Meow");
-    }
-}
-
-public class Zoo {
-    public static void main(String[] args) {
-        Animal[] animals = { new Dog(), new Cat() };
-        for (Animal a : animals) {
-            a.sound();
-        }
-    }
-}`}</code>
+                      <code>{q7refJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -655,21 +544,7 @@ public class Zoo {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`void register(String name) {
-    System.out.println("Registered: " + name);
-}
-
-void register(String name, String course) {
-    System.out.println(name + " -> " + course);
-}
-
-double calcFee(int students) {
-    return students * 500.0;
-}
-
-double calcFee(double discount) {
-    return 500 - (500 * discount);
-}`}</code>
+                      <code>{q8overloadJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -688,26 +563,7 @@ double calcFee(double discount) {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`class PlacementTrainer {
-    void conductSession() {
-        System.out.println("Generic training session");
-    }
-}
-
-class TechnicalTrainer extends PlacementTrainer {
-    @Override
-    void conductSession() {
-        super.conductSession();              // reuse the parent's behaviour too
-        System.out.println("DSA and Java coding practice");
-    }
-}
-
-class SoftSkillsTrainer extends PlacementTrainer {
-    @Override
-    void conductSession() {
-        System.out.println("Group discussion and HR rounds");
-    }
-}`}</code>
+                      <code>{q8overrideJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -768,33 +624,13 @@ class SoftSkillsTrainer extends PlacementTrainer {
                     <div className="code-col">
                       <div className="code-label java">Abstract class</div>
                       <pre className="code-panel">
-                        <code>{`abstract class PlacementProcess {
-    abstract void shortlistCandidates();
-
-    void announceResult() {
-        System.out.println("Result published on portal");
-    }
-}`}</code>
+                        <code>{q9refJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col">
                       <div className="code-label py">Interface</div>
                       <pre className="code-panel">
-                        <code>{`interface Certifiable {
-    void issueCertificate();
-}
-
-class BootcampDrive extends PlacementProcess implements Certifiable {
-    @Override
-    void shortlistCandidates() {
-        System.out.println("Shortlisting by aptitude + coding test");
-    }
-
-    @Override
-    public void issueCertificate() {
-        System.out.println("Certificate issued");
-    }
-}`}</code>
+                        <code>{q9refPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -858,12 +694,7 @@ class BootcampDrive extends PlacementProcess implements Certifiable {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`public class Student {
-    public String name;            // visible everywhere
-    protected String department;   // visible to package + subclasses
-    String batch;                  // default: visible in same package only
-    private double cgpa;           // visible only inside this class
-}`}</code>
+                      <code>{q10refJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -914,26 +745,7 @@ class BootcampDrive extends PlacementProcess implements Certifiable {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`class PlacementCandidate {
-    private String name;
-    static int totalRegistered = 0;
-    static final String INSTITUTE_NAME = "ABC Training Center";
-
-    PlacementCandidate(String name) {
-        this.name = name;   // 'this' removes ambiguity
-        totalRegistered++;  // shared across all objects
-    }
-
-    final String getName() { // can't be overridden by a subclass
-        return this.name;
-    }
-}
-
-class EliteCandidate extends PlacementCandidate {
-    EliteCandidate(String name) {
-        super(name); // 'super': calls the parent constructor
-    }
-}`}</code>
+                      <code>{q11refJAVA}</code>
                     </pre>
                   </div>
                 </div>
@@ -980,29 +792,7 @@ class EliteCandidate extends PlacementCandidate {
                   <div className="code-col">
                     <div className="code-label java">Java</div>
                     <pre className="code-panel">
-                      <code>{`class Student {
-    String name;
-    int batchYear;
-    String course;
-
-    Student() {
-        this("Not Assigned", 2026, "General Batch");
-    }
-
-    Student(String name, int batchYear) {
-        this(name, batchYear, "Java Placement Batch");
-    }
-
-    Student(String name, int batchYear, String course) {
-        this.name = name;
-        this.batchYear = batchYear;
-        this.course = course;
-    }
-
-    Student(Student other) { // copy constructor
-        this(other.name, other.batchYear, other.course);
-    }
-}`}</code>
+                      <code>{q12refJAVA}</code>
                     </pre>
                   </div>
                 </div>
