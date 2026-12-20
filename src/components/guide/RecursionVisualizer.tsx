@@ -161,24 +161,24 @@ export default function RecursionVisualizer<TInput = number[]>({
   ): React.CSSProperties => ({
     padding: "8px 18px",
     borderRadius: 8,
-    border: variant === "secondary" ? "1px solid #30363d" : "none",
+    border: variant === "secondary" ? "1px solid hsl(var(--border))" : "none",
     cursor: disabled ? "not-allowed" : "pointer",
     fontSize: 13,
     fontWeight: 600,
     opacity: disabled ? 0.35 : 1,
     background: variant === "primary" ? "#1f6feb" : "#21262d",
-    color: variant === "primary" ? "#fff" : "#e6edf3",
+    color: variant === "primary" ? "#fff" : "hsl(var(--foreground))",
   });
 
   return (
     <div
       style={{
-        border: "1px solid #30363d",
+        border: "1px solid hsl(var(--border))",
         borderRadius: 14,
         marginTop: 20,
         marginBottom: 20,
-        background: "#0d1117",
-        color: "#e6edf3",
+        background: "hsl(var(--card))",
+        color: "hsl(var(--foreground))",
         overflow: "hidden",
       }}
     >
@@ -186,8 +186,8 @@ export default function RecursionVisualizer<TInput = number[]>({
       <div
         style={{
           padding: "16px clamp(12px, 4vw, 22px)",
-          borderBottom: "1px solid #21262d",
-          background: "#161b22",
+          borderBottom: "1px solid hsl(var(--border))",
+          background: "hsl(var(--secondary))",
         }}
       >
         <div
@@ -229,9 +229,13 @@ export default function RecursionVisualizer<TInput = number[]>({
                   border:
                     selectedApproach === id
                       ? "1px solid #58a6ff"
-                      : "1px solid #30363d",
-                  background: selectedApproach === id ? "#1f3a6e" : "#0d1117",
-                  color: selectedApproach === id ? "#58a6ff" : "#8b949e",
+                      : "1px solid hsl(var(--border))",
+                  background:
+                    selectedApproach === id ? "#1f3a6e" : "hsl(var(--card))",
+                  color:
+                    selectedApproach === id
+                      ? "#58a6ff"
+                      : "hsl(var(--muted-foreground))",
                   cursor: "pointer",
                   fontSize: 13,
                   fontWeight: 600,
@@ -244,7 +248,13 @@ export default function RecursionVisualizer<TInput = number[]>({
         )}
 
         {activeRunner && (
-          <div style={{ fontSize: 12.5, color: "#8b949e", marginTop: 10 }}>
+          <div
+            style={{
+              fontSize: 12.5,
+              color: "hsl(var(--muted-foreground))",
+              marginTop: 10,
+            }}
+          >
             {activeRunner.complexity}
           </div>
         )}
@@ -254,7 +264,7 @@ export default function RecursionVisualizer<TInput = number[]>({
       <div
         style={{
           padding: "16px clamp(12px, 4vw, 22px)",
-          borderBottom: "1px solid #21262d",
+          borderBottom: "1px solid hsl(var(--border))",
           display: "flex",
           gap: 10,
           flexWrap: "wrap",
@@ -264,7 +274,7 @@ export default function RecursionVisualizer<TInput = number[]>({
         <label
           style={{
             fontSize: 12,
-            color: "#8b949e",
+            color: "hsl(var(--muted-foreground))",
             display: "flex",
             alignItems: "center",
             gap: 6,
@@ -278,9 +288,9 @@ export default function RecursionVisualizer<TInput = number[]>({
             style={{
               padding: "6px 10px",
               borderRadius: 6,
-              border: "1px solid #30363d",
-              background: "#0d1117",
-              color: "#e6edf3",
+              border: "1px solid hsl(var(--border))",
+              background: "hsl(var(--card))",
+              color: "hsl(var(--foreground))",
               width: "min(190px, 48vw)",
               fontSize: 13,
             }}
@@ -290,7 +300,7 @@ export default function RecursionVisualizer<TInput = number[]>({
           <label
             style={{
               fontSize: 12,
-              color: "#8b949e",
+              color: "hsl(var(--muted-foreground))",
               display: "flex",
               alignItems: "center",
               gap: 6,
@@ -304,9 +314,9 @@ export default function RecursionVisualizer<TInput = number[]>({
               style={{
                 padding: "6px 10px",
                 borderRadius: 6,
-                border: "1px solid #30363d",
-                background: "#0d1117",
-                color: "#e6edf3",
+                border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--card))",
+                color: "hsl(var(--foreground))",
                 width: "min(70px, 20vw)",
                 fontSize: 13,
               }}
@@ -366,7 +376,7 @@ export default function RecursionVisualizer<TInput = number[]>({
         >
           ↺ Reset
         </button>
-        <span style={{ fontSize: 12, color: "#8b949e" }}>
+        <span style={{ fontSize: 12, color: "hsl(var(--muted-foreground))" }}>
           Step {steps.length === 0 ? 0 : currentStepIndex + 1} / {steps.length}
         </span>
       </div>
@@ -376,7 +386,7 @@ export default function RecursionVisualizer<TInput = number[]>({
         <div
           style={{
             height: 4,
-            background: "#21262d",
+            background: "hsl(var(--muted))",
             borderRadius: 2,
             overflow: "hidden",
             marginBottom: 18,
@@ -410,7 +420,7 @@ export default function RecursionVisualizer<TInput = number[]>({
                 alignItems: "center",
                 gap: 6,
                 fontSize: 12,
-                color: "#8b949e",
+                color: "hsl(var(--muted-foreground))",
               }}
             >
               <span
@@ -437,8 +447,8 @@ export default function RecursionVisualizer<TInput = number[]>({
             {/* call tree */}
             <div
               style={{
-                background: "#0d1117",
-                border: "1px solid #21262d",
+                background: "hsl(var(--card))",
+                border: "1px solid hsl(var(--border))",
                 borderRadius: 12,
                 padding: "20px 16px",
                 marginBottom: 12,
@@ -555,7 +565,7 @@ export default function RecursionVisualizer<TInput = number[]>({
                 <span
                   style={{
                     fontSize: 11,
-                    color: "#8b949e",
+                    color: "hsl(var(--muted-foreground))",
                     marginRight: 4,
                     textTransform: "uppercase",
                     letterSpacing: 0.5,
@@ -574,7 +584,8 @@ export default function RecursionVisualizer<TInput = number[]>({
                         justifyContent: "center",
                         borderRadius: 8,
                         border: `2px solid ${value !== null ? "#58a6ff" : "#30363d"}`,
-                        background: value !== null ? "#0d1f38" : "#161b22",
+                        background:
+                          value !== null ? "#0d1f38" : "hsl(var(--secondary))",
                         color: value !== null ? "#93c5fd" : "#484f58",
                         fontSize: 12,
                         fontWeight: 700,
@@ -583,7 +594,11 @@ export default function RecursionVisualizer<TInput = number[]>({
                       {value ?? ""}
                     </div>
                     <div
-                      style={{ fontSize: 9, color: "#484f58", marginTop: 2 }}
+                      style={{
+                        fontSize: 9,
+                        color: "hsl(var(--muted-foreground))",
+                        marginTop: 2,
+                      }}
                     >
                       {idx}
                     </div>
@@ -599,7 +614,7 @@ export default function RecursionVisualizer<TInput = number[]>({
                     style={{
                       fontSize: "clamp(18px, 5vw, 26px)",
                       fontWeight: 800,
-                      color: "#f0f6fc",
+                      color: "hsl(var(--foreground))",
                       marginBottom: 8,
                       letterSpacing: 0.3,
                       wordBreak: "break-word",
@@ -643,12 +658,14 @@ export default function RecursionVisualizer<TInput = number[]>({
                     style={{
                       padding: "4px 10px",
                       borderRadius: 7,
-                      background: "#21262d",
+                      background: "hsl(var(--muted))",
                       fontSize: 12,
-                      color: "#e6edf3",
+                      color: "hsl(var(--foreground))",
                     }}
                   >
-                    <span style={{ color: "#8b949e" }}>{key}:</span>{" "}
+                    <span style={{ color: "hsl(var(--muted-foreground))" }}>
+                      {key}:
+                    </span>{" "}
                     {String(value)}
                   </span>
                 ))}
@@ -657,7 +674,7 @@ export default function RecursionVisualizer<TInput = number[]>({
 
             <div
               style={{
-                background: "#0d1117",
+                background: "hsl(var(--card))",
                 border: `1px solid ${currentStep.done ? "#238636" : "#30363d"}`,
                 borderRadius: 10,
                 padding: "14px 18px",
@@ -676,7 +693,13 @@ export default function RecursionVisualizer<TInput = number[]>({
                 Step {currentStepIndex + 1}
                 {currentStep.done ? " \u00b7 Done" : ""}
               </div>
-              <div style={{ fontSize: 14, lineHeight: 1.7, color: "#e6edf3" }}>
+              <div
+                style={{
+                  fontSize: 14,
+                  lineHeight: 1.7,
+                  color: "hsl(var(--foreground))",
+                }}
+              >
                 {currentStep.description}
               </div>
             </div>
@@ -684,8 +707,8 @@ export default function RecursionVisualizer<TInput = number[]>({
             {activeRunner && activeRunner.code.length > 0 && (
               <div
                 style={{
-                  background: "#0d1117",
-                  border: "1px solid #21262d",
+                  background: "hsl(var(--card))",
+                  border: "1px solid hsl(var(--border))",
                   borderRadius: 10,
                   overflow: "hidden",
                   marginTop: 16,
@@ -694,10 +717,10 @@ export default function RecursionVisualizer<TInput = number[]>({
                 <div
                   style={{
                     padding: "8px 16px",
-                    background: "#161b22",
-                    borderBottom: "1px solid #21262d",
+                    background: "hsl(var(--secondary))",
+                    borderBottom: "1px solid hsl(var(--border))",
                     fontSize: 12,
-                    color: "#8b949e",
+                    color: "hsl(var(--muted-foreground))",
                     fontWeight: 600,
                     display: "flex",
                     justifyContent: "space-between",
@@ -728,7 +751,9 @@ export default function RecursionVisualizer<TInput = number[]>({
                         style={{
                           padding: "1px 16px",
                           whiteSpace: "pre",
-                          color: active ? "#e6edf3" : "#8b949e",
+                          color: active
+                            ? "#e6edf3"
+                            : "hsl(var(--muted-foreground))",
                           background: active ? "#15294d" : "transparent",
                           borderLeft: active
                             ? "3px solid #58a6ff"
@@ -747,7 +772,7 @@ export default function RecursionVisualizer<TInput = number[]>({
       </div>
 
       {/* Collapsible trace log */}
-      <div style={{ borderTop: "1px solid #21262d" }}>
+      <div style={{ borderTop: "1px solid hsl(var(--border))" }}>
         <button
           type="button"
           onClick={() => setShowLog((v) => !v)}
@@ -757,7 +782,7 @@ export default function RecursionVisualizer<TInput = number[]>({
             padding: "10px clamp(12px, 4vw, 22px)",
             background: "transparent",
             border: "none",
-            color: "#8b949e",
+            color: "hsl(var(--muted-foreground))",
             fontSize: 12.5,
             fontWeight: 600,
             cursor: "pointer",
@@ -783,7 +808,12 @@ export default function RecursionVisualizer<TInput = number[]>({
               }}
             >
               <thead>
-                <tr style={{ textAlign: "left", color: "#8b949e" }}>
+                <tr
+                  style={{
+                    textAlign: "left",
+                    color: "hsl(var(--muted-foreground))",
+                  }}
+                >
                   <th style={{ padding: "6px 8px" }}>#</th>
                   <th style={{ padding: "6px 8px" }}>Description</th>
                 </tr>

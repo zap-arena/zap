@@ -462,7 +462,7 @@ export default function CurriculumDSAPage() {
                 <div>
                   <div className="card-header">
                     <div className="module-icon">📊</div>
-                    <span className="module-badge">5 Core Problems</span>
+                    <span className="module-badge">6 Core Problems</span>
                   </div>
                   <h3 className="module-title">1D Dynamic Programming</h3>
                   <p className="module-desc">
@@ -478,6 +478,7 @@ export default function CurriculumDSAPage() {
                       Longest Increasing Subsequence
                     </li>
                     <li className="topic-tag">Decode Ways</li>
+                    <li className="topic-tag">Climbing Stairs</li>
                   </ul>
                 </div>
                 <a href="/curriculum/dsa/dp-1d" className="btn-open">
@@ -497,7 +498,7 @@ export default function CurriculumDSAPage() {
                 <div>
                   <div className="card-header">
                     <div className="module-icon">🧮</div>
-                    <span className="module-badge">5 Core Problems</span>
+                    <span className="module-badge">6 Core Problems</span>
                   </div>
                   <h3 className="module-title">2D Dynamic Programming</h3>
                   <p className="module-desc">
@@ -510,6 +511,7 @@ export default function CurriculumDSAPage() {
                     <li className="topic-tag">Longest Common Subsequence</li>
                     <li className="topic-tag">Edit Distance</li>
                     <li className="topic-tag">0/1 Knapsack</li>
+                    <li className="topic-tag">Unique Paths II</li>
                   </ul>
                 </div>
                 <a href="/curriculum/dsa/dp-2d" className="btn-open">

@@ -2,6 +2,8 @@ import { CompareTable, FlowDiagram } from "../../components/guide/OopsDiagrams";
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { code0CODE, code1CODE, code2CODE } from "../../data/ApiBasicsGuidePageCode";
+
 export default function ApiBasicsGuidePage() {
   useGuideLogic();
 
@@ -162,23 +164,7 @@ export default function ApiBasicsGuidePage() {
                 <div className="approach-panel active">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`// 1. The Endpoint (URL)
-https://api.github.com/users/vuelancer
-
-// 2. The Request Headers
-// (Metadata sent to the server, like who you are)
-{
-  "Authorization": "Bearer <YOUR_TOKEN>",
-  "Content-Type": "application/json"
-}
-
-// 3. The JSON Response
-// (What the server sends back if successful: 200 OK)
-{
-  "login": "vuelancer",
-  "id": 123456,
-  "public_repos": 42
-}`}</code>
+                      <code>{code0CODE}</code>
                     </pre>
                   </div>
                 </div>
@@ -204,25 +190,7 @@ https://api.github.com/users/vuelancer
                   <div className="complexity">Using standard async/await</div>
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`// A simple function to fetch users from a backend
-async function fetchUsers() {
-  try {
-    // 1. Make the request
-    const response = await fetch("https://api.example.com/users");
-    
-    // 2. Check if the response was successful (Status 200)
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
-    
-    // 3. Parse the JSON data
-    const data = await response.json();
-    console.log(data); // Display the users in the console
-
-  } catch (error) {
-    console.error("Failed to fetch users:", error);
-  }
-}`}</code>
+                      <code>{code1CODE}</code>
                     </pre>
                   </div>
                 </div>
@@ -346,24 +314,7 @@ async function fetchUsers() {
                 <div className="approach-panel active">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`The Problem with REST:
-If you want to display a User's Name and their Top 3 Friends:
-- Request 1: GET /users/123 (Returns 50 fields, including email/address which you didn't need. This is Over-fetching).
-- Request 2: GET /users/123/friends (You have to make a whole second request. This is Under-fetching).
-
-The GraphQL Solution:
-You send one query asking ONLY for exactly what you want:
-
-query {
-  user(id: "123") {
-    name
-    friends(limit: 3) {
-      name
-    }
-  }
-}
-
-The server responds with exactly that shape. No wasted data, and only one network request!`}</code>
+                      <code>{code2CODE}</code>
                     </pre>
                   </div>
                 </div>

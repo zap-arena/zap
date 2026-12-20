@@ -232,8 +232,8 @@ export default function JoinTypesGallery() {
         <div
           key={card.name}
           style={{
-            background: "#0d1117",
-            border: "1px solid #30363d",
+            background: "hsl(var(--card))",
+            border: "1px solid hsl(var(--border))",
             borderRadius: 12,
             padding: 14,
             display: "flex",
@@ -276,7 +276,13 @@ export default function JoinTypesGallery() {
             </span>
           </div>
 
-          <div style={{ fontSize: 11.5, color: "#8b949e", lineHeight: 1.5 }}>
+          <div
+            style={{
+              fontSize: 11.5,
+              color: "hsl(var(--muted-foreground))",
+              lineHeight: 1.5,
+            }}
+          >
             {card.tagline}
           </div>
 
@@ -298,7 +304,7 @@ export default function JoinTypesGallery() {
           <pre
             style={{
               background: "#010409",
-              border: "1px solid #21262d",
+              border: "1px solid hsl(var(--border))",
               borderRadius: 7,
               padding: "9px 10px",
               margin: 0,
@@ -317,7 +323,7 @@ export default function JoinTypesGallery() {
               fontSize: 11,
               color: "#d29922",
               lineHeight: 1.55,
-              borderTop: "1px solid #21262d",
+              borderTop: "1px solid hsl(var(--border))",
               paddingTop: 7,
             }}
           >

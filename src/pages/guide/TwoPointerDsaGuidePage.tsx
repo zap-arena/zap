@@ -17,6 +17,7 @@ import {
 } from "../../components/guide/twoPointerVisualizations";
 import Navbar from "../../components/Navbar";
 import ConceptStoryDeck from "../../components/guide/ConceptStoryDeck";
+import { TwoPointer0Java, TwoPointer10Java, TwoPointer11Py, TwoPointer12Java, TwoPointer13Py, TwoPointer14Java, TwoPointer15Py, TwoPointer16Java, TwoPointer17Py, TwoPointer18Java, TwoPointer19Py, TwoPointer1Py, TwoPointer20Java, TwoPointer21Py, TwoPointer22Java, TwoPointer23Py, TwoPointer24Java, TwoPointer25Py, TwoPointer26Java, TwoPointer27Py, TwoPointer28Java, TwoPointer29Py, TwoPointer2Java, TwoPointer30Java, TwoPointer31Py, TwoPointer32Java, TwoPointer33Py, TwoPointer34Java, TwoPointer35Py, TwoPointer36Java, TwoPointer37Py, TwoPointer38Java, TwoPointer39Py, TwoPointer3Py, TwoPointer40Java, TwoPointer41Py, TwoPointer42Java, TwoPointer43Py, TwoPointer44Java, TwoPointer45Py, TwoPointer46Java, TwoPointer47Py, TwoPointer48Java, TwoPointer49Py, TwoPointer4Java, TwoPointer50Java, TwoPointer51Py, TwoPointer52, TwoPointer53Java, TwoPointer54Py, TwoPointer55Java, TwoPointer56Py, TwoPointer57Java, TwoPointer58Py, TwoPointer59Java, TwoPointer5Py, TwoPointer60Py, TwoPointer61Java, TwoPointer62Py, TwoPointer63Java, TwoPointer64Py, TwoPointer6Java, TwoPointer7Py, TwoPointer8Java, TwoPointer9Py } from "../../data/htmlCodeBlocks";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 import { FEATURES } from "../../config/features";
 
@@ -223,8 +224,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-converge-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="tp">int</span> left = 0, right = arr.length - 1;\n<span class="kw">while</span> (left &lt; right) {\n    <span class="cm">// look at arr[left] and arr[right] together</span>\n    <span class="cm">// decide which side to move, based on what you find</span>\n    left++;\n    right--;\n}',
+                            __html: TwoPointer0Java,
                           }}
                         ></code>
                       </pre>
@@ -234,8 +234,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-converge-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              'left, right = 0, <span class="kw">len</span>(arr) - 1\n<span class="kw">while</span> left &lt; right:\n    <span class="cm"># look at arr[left] and arr[right] together</span>\n    <span class="cm"># decide which side to move, based on what you find</span>\n    left += 1\n    right -= 1',
+                            __html: TwoPointer1Py,
                           }}
                         ></code>
                       </pre>
@@ -256,8 +255,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-fastslow-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="tp">int</span> slow = 0;\n<span class="kw">for</span> (<span class="tp">int</span> fast = 0; fast &lt; arr.length; fast++) {\n    <span class="cm">// fast scans every element</span>\n    <span class="kw">if</span> (<span class="cm">/* arr[fast] belongs in the result */</span> <span class="kw">true</span>) {\n        arr[slow] = arr[fast];\n        slow++;                 <span class="cm">// slow only moves when we keep something</span>\n    }\n}',
+                            __html: TwoPointer2Java,
                           }}
                         ></code>
                       </pre>
@@ -267,8 +265,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-fastslow-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              'slow = 0\n<span class="kw">for</span> fast <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(arr)):\n    <span class="cm"># fast scans every element</span>\n    <span class="kw">if</span> <span class="kw">True</span>:  <span class="cm"># replace with: arr[fast] belongs in the result</span>\n        arr[slow] = arr[fast]\n        slow += 1                <span class="cm"># slow only moves when we keep something</span>',
+                            __html: TwoPointer3Py,
                           }}
                         ></code>
                       </pre>
@@ -330,8 +327,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q1-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> reverseString(<span class="tp">char</span>[] s) {\n    <span class="tp">char</span>[] result = <span class="kw">new char</span>[s.length];\n    <span class="cm">// copy characters in reverse order</span>\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length; i++) {\n        result[i] = s[s.length - 1 - i];\n    }\n    <span class="cm">// copy back into s</span>\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length; i++) {\n        s[i] = result[i];\n    }\n}',
+                            __html: TwoPointer4Java,
                           }}
                         ></code>
                       </pre>
@@ -341,8 +337,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q1-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> reverse_string(s):\n    result = [<span class="kw">None</span>] * <span class="kw">len</span>(s)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(s)):\n        result[i] = s[<span class="kw">len</span>(s) - 1 - i]\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(s)):\n        s[i] = result[i]',
+                            __html: TwoPointer5Py,
                           }}
                         ></code>
                       </pre>
@@ -361,8 +356,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q1-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> reverseString(<span class="tp">char</span>[] s) {\n    <span class="tp">int</span> left = 0, right = s.length - 1;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="cm">// swap both ends, then move inward</span>\n        <span class="tp">char</span> temp = s[left];\n        s[left] = s[right];\n        s[right] = temp;\n        left++;\n        right--;\n    }\n}',
+                            __html: TwoPointer6Java,
                           }}
                         ></code>
                       </pre>
@@ -372,8 +366,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q1-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> reverse_string(s):\n    left, right = 0, <span class="kw">len</span>(s) - 1\n    <span class="kw">while</span> left &lt; right:\n        s[left], s[right] = s[right], s[left]\n        left += 1\n        right -= 1',
+                            __html: TwoPointer7Py,
                           }}
                         ></code>
                       </pre>
@@ -437,8 +430,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q2-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public boolean</span> isPalindrome(String s) {\n    StringBuilder cleaned = <span class="kw">new</span> StringBuilder();\n    <span class="kw">for</span> (<span class="tp">char</span> c : s.toCharArray()) {\n        <span class="kw">if</span> (Character.isLetterOrDigit(c)) {\n            cleaned.append(Character.toLowerCase(c));\n        }\n    }\n    String forward = cleaned.toString();\n    String backward = <span class="kw">new</span> StringBuilder(forward).reverse().toString();\n    <span class="kw">return</span> forward.equals(backward);\n}',
+                            __html: TwoPointer8Java,
                           }}
                         ></code>
                       </pre>
@@ -448,8 +440,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q2-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> is_palindrome(s):\n    cleaned = [ch.lower() <span class="kw">for</span> ch <span class="kw">in</span> s <span class="kw">if</span> ch.isalnum()]\n    forward = <span class="st">""</span>.join(cleaned)\n    backward = <span class="st">""</span>.join(<span class="kw">reversed</span>(cleaned))\n    <span class="kw">return</span> forward == backward',
+                            __html: TwoPointer9Py,
                           }}
                         ></code>
                       </pre>
@@ -468,8 +459,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q2-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public boolean</span> isPalindrome(String s) {\n    <span class="tp">int</span> left = 0, right = s.length() - 1;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="cm">// skip non-alphanumeric characters</span>\n        <span class="kw">while</span> (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(left))) {\n            left++;\n        }\n        <span class="kw">while</span> (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(right))) {\n            right--;\n        }\n        <span class="kw">if</span> (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {\n            <span class="kw">return false</span>;\n        }\n        left++;\n        right--;\n    }\n    <span class="kw">return true</span>;\n}',
+                            __html: TwoPointer10Java,
                           }}
                         ></code>
                       </pre>
@@ -479,8 +469,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q2-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> is_palindrome(s):\n    left, right = 0, <span class="kw">len</span>(s) - 1\n    <span class="kw">while</span> left &lt; right:\n        <span class="kw">while</span> left &lt; right <span class="kw">and</span> <span class="kw">not</span> s[left].isalnum():\n            left += 1\n        <span class="kw">while</span> left &lt; right <span class="kw">and</span> <span class="kw">not</span> s[right].isalnum():\n            right -= 1\n        <span class="kw">if</span> s[left].lower() != s[right].lower():\n            <span class="kw">return</span> <span class="kw">False</span>\n        left += 1\n        right -= 1\n    <span class="kw">return</span> <span class="kw">True</span>',
+                            __html: TwoPointer11Py,
                           }}
                         ></code>
                       </pre>
@@ -546,8 +535,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q3-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span>[] twoSum(<span class="tp">int</span>[] numbers, <span class="tp">int</span> target) {\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; numbers.length; i++) {\n        <span class="kw">for</span> (<span class="tp">int</span> j = i + 1; j &lt; numbers.length; j++) {\n            <span class="kw">if</span> (numbers[i] + numbers[j] == target) {\n                <span class="kw">return new int</span>[]{i + 1, j + 1};\n            }\n        }\n    }\n    <span class="kw">return new int</span>[]{-1, -1};\n}',
+                            __html: TwoPointer12Java,
                           }}
                         ></code>
                       </pre>
@@ -557,8 +545,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q3-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> two_sum(numbers, target):\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(numbers)):\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i + 1, <span class="kw">len</span>(numbers)):\n            <span class="kw">if</span> numbers[i] + numbers[j] == target:\n                <span class="kw">return</span> [i + 1, j + 1]\n    <span class="kw">return</span> [-1, -1]',
+                            __html: TwoPointer13Py,
                           }}
                         ></code>
                       </pre>
@@ -577,8 +564,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q3-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span>[] twoSum(<span class="tp">int</span>[] numbers, <span class="tp">int</span> target) {\n    <span class="tp">int</span> left = 0, right = numbers.length - 1;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="tp">int</span> sum = numbers[left] + numbers[right];\n        <span class="kw">if</span> (sum == target) {\n            <span class="kw">return new int</span>[]{left + 1, right + 1};\n        } <span class="kw">else if</span> (sum &lt; target) {\n            left++;\n        } <span class="kw">else</span> {\n            right--;\n        }\n    }\n    <span class="kw">return new int</span>[]{-1, -1};\n}',
+                            __html: TwoPointer14Java,
                           }}
                         ></code>
                       </pre>
@@ -588,8 +574,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q3-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> two_sum(numbers, target):\n    left, right = 0, <span class="kw">len</span>(numbers) - 1\n    <span class="kw">while</span> left &lt; right:\n        total = numbers[left] + numbers[right]\n        <span class="kw">if</span> total == target:\n            <span class="kw">return</span> [left + 1, right + 1]\n        <span class="kw">elif</span> total &lt; target:\n            left += 1\n        <span class="kw">else</span>:\n            right -= 1\n    <span class="kw">return</span> [-1, -1]',
+                            __html: TwoPointer15Py,
                           }}
                         ></code>
                       </pre>
@@ -651,8 +636,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q4-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> moveZeroes(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span>[] result = <span class="kw">new int</span>[nums.length]; <span class="cm">// filled with 0s by default</span>\n    <span class="tp">int</span> idx = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> num : nums) {\n        <span class="kw">if</span> (num != 0) {\n            result[idx++] = num;\n        }\n    }\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; nums.length; i++) {\n        nums[i] = result[i];\n    }\n}',
+                            __html: TwoPointer16Java,
                           }}
                         ></code>
                       </pre>
@@ -662,8 +646,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q4-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> move_zeroes(nums):\n    result = [0] * <span class="kw">len</span>(nums)\n    idx = 0\n    <span class="kw">for</span> num <span class="kw">in</span> nums:\n        <span class="kw">if</span> num != 0:\n            result[idx] = num\n            idx += 1\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(nums)):\n        nums[i] = result[i]',
+                            __html: TwoPointer17Py,
                           }}
                         ></code>
                       </pre>
@@ -682,8 +665,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q4-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> moveZeroes(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> slow = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> fast = 0; fast &lt; nums.length; fast++) {\n        <span class="kw">if</span> (nums[fast] != 0) {\n            <span class="tp">int</span> temp = nums[slow];\n            nums[slow] = nums[fast];\n            nums[fast] = temp;\n            slow++;\n        }\n    }\n}',
+                            __html: TwoPointer18Java,
                           }}
                         ></code>
                       </pre>
@@ -693,8 +675,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q4-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> move_zeroes(nums):\n    slow = 0\n    <span class="kw">for</span> fast <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(nums)):\n        <span class="kw">if</span> nums[fast] != 0:\n            nums[slow], nums[fast] = nums[fast], nums[slow]\n            slow += 1',
+                            __html: TwoPointer19Py,
                           }}
                         ></code>
                       </pre>
@@ -757,8 +738,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q5-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> removeDuplicates(<span class="tp">int</span>[] nums) {\n    List&lt;Integer&gt; unique = <span class="kw">new</span> ArrayList&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">int</span> num : nums) {\n        <span class="kw">if</span> (unique.isEmpty() || unique.get(unique.size() - 1) != num) {\n            unique.add(num);\n        }\n    }\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; unique.size(); i++) {\n        nums[i] = unique.get(i);\n    }\n    <span class="kw">return</span> unique.size();\n}',
+                            __html: TwoPointer20Java,
                           }}
                         ></code>
                       </pre>
@@ -768,8 +748,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q5-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> remove_duplicates(nums):\n    unique = []\n    <span class="kw">for</span> num <span class="kw">in</span> nums:\n        <span class="kw">if</span> <span class="kw">not</span> unique <span class="kw">or</span> unique[-1] != num:\n            unique.append(num)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(unique)):\n        nums[i] = unique[i]\n    <span class="kw">return</span> <span class="kw">len</span>(unique)',
+                            __html: TwoPointer21Py,
                           }}
                         ></code>
                       </pre>
@@ -788,8 +767,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q5-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> removeDuplicates(<span class="tp">int</span>[] nums) {\n    <span class="kw">if</span> (nums.length == 0) <span class="kw">return</span> 0;\n    <span class="tp">int</span> slow = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> fast = 1; fast &lt; nums.length; fast++) {\n        <span class="kw">if</span> (nums[fast] != nums[slow]) {\n            slow++;\n            nums[slow] = nums[fast];\n        }\n    }\n    <span class="kw">return</span> slow + 1;\n}',
+                            __html: TwoPointer22Java,
                           }}
                         ></code>
                       </pre>
@@ -799,8 +777,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q5-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> remove_duplicates(nums):\n    <span class="kw">if</span> <span class="kw">not</span> nums:\n        <span class="kw">return</span> 0\n    slow = 0\n    <span class="kw">for</span> fast <span class="kw">in</span> <span class="kw">range</span>(1, <span class="kw">len</span>(nums)):\n        <span class="kw">if</span> nums[fast] != nums[slow]:\n            slow += 1\n            nums[slow] = nums[fast]\n    <span class="kw">return</span> slow + 1',
+                            __html: TwoPointer23Py,
                           }}
                         ></code>
                       </pre>
@@ -866,8 +843,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q6-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> maxArea(<span class="tp">int</span>[] height) {\n    <span class="tp">int</span> max = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; height.length; i++) {\n        <span class="kw">for</span> (<span class="tp">int</span> j = i + 1; j &lt; height.length; j++) {\n            <span class="tp">int</span> area = Math.min(height[i], height[j]) * (j - i);\n            max = Math.max(max, area);\n        }\n    }\n    <span class="kw">return</span> max;\n}',
+                            __html: TwoPointer24Java,
                           }}
                         ></code>
                       </pre>
@@ -877,8 +853,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q6-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> max_area(height):\n    best = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(height)):\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i + 1, <span class="kw">len</span>(height)):\n            area = <span class="kw">min</span>(height[i], height[j]) * (j - i)\n            best = <span class="kw">max</span>(best, area)\n    <span class="kw">return</span> best',
+                            __html: TwoPointer25Py,
                           }}
                         ></code>
                       </pre>
@@ -897,8 +872,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q6-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> maxArea(<span class="tp">int</span>[] height) {\n    <span class="tp">int</span> left = 0, right = height.length - 1;\n    <span class="tp">int</span> max = 0;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="tp">int</span> area = Math.min(height[left], height[right]) * (right - left);\n        max = Math.max(max, area);\n        <span class="kw">if</span> (height[left] &lt; height[right]) {\n            left++;\n        } <span class="kw">else</span> {\n            right--;\n        }\n    }\n    <span class="kw">return</span> max;\n}',
+                            __html: TwoPointer26Java,
                           }}
                         ></code>
                       </pre>
@@ -908,8 +882,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q6-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> max_area(height):\n    left, right = 0, <span class="kw">len</span>(height) - 1\n    best = 0\n    <span class="kw">while</span> left &lt; right:\n        area = <span class="kw">min</span>(height[left], height[right]) * (right - left)\n        best = <span class="kw">max</span>(best, area)\n        <span class="kw">if</span> height[left] &lt; height[right]:\n            left += 1\n        <span class="kw">else</span>:\n            right -= 1\n    <span class="kw">return</span> best',
+                            __html: TwoPointer27Py,
                           }}
                         ></code>
                       </pre>
@@ -977,8 +950,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q7-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> List&lt;List&lt;Integer&gt;&gt; threeSum(<span class="tp">int</span>[] nums) {\n    Arrays.sort(nums);\n    List&lt;List&lt;Integer&gt;&gt; result = <span class="kw">new</span> ArrayList&lt;&gt;();\n    <span class="tp">int</span> n = nums.length;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n - 2; i++) {\n        <span class="kw">if</span> (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1]) <span class="kw">continue</span>;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i + 1; j &lt; n - 1; j++) {\n            <span class="kw">if</span> (j &gt; i + 1 &amp;&amp; nums[j] == nums[j - 1]) <span class="kw">continue</span>;\n            <span class="kw">for</span> (<span class="tp">int</span> k = j + 1; k &lt; n; k++) {\n                <span class="kw">if</span> (k &gt; j + 1 &amp;&amp; nums[k] == nums[k - 1]) <span class="kw">continue</span>;\n                <span class="kw">if</span> (nums[i] + nums[j] + nums[k] == 0) {\n                    result.add(Arrays.asList(nums[i], nums[j], nums[k]));\n                }\n            }\n        }\n    }\n    <span class="kw">return</span> result;\n}',
+                            __html: TwoPointer28Java,
                           }}
                         ></code>
                       </pre>
@@ -988,8 +960,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q7-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> three_sum(nums):\n    nums.sort()\n    result = []\n    n = <span class="kw">len</span>(nums)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n - 2):\n        <span class="kw">if</span> i &gt; 0 <span class="kw">and</span> nums[i] == nums[i - 1]:\n            <span class="kw">continue</span>\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i + 1, n - 1):\n            <span class="kw">if</span> j &gt; i + 1 <span class="kw">and</span> nums[j] == nums[j - 1]:\n                <span class="kw">continue</span>\n            <span class="kw">for</span> k <span class="kw">in</span> <span class="kw">range</span>(j + 1, n):\n                <span class="kw">if</span> k &gt; j + 1 <span class="kw">and</span> nums[k] == nums[k - 1]:\n                    <span class="kw">continue</span>\n                <span class="kw">if</span> nums[i] + nums[j] + nums[k] == 0:\n                    result.append([nums[i], nums[j], nums[k]])\n    <span class="kw">return</span> result',
+                            __html: TwoPointer29Py,
                           }}
                         ></code>
                       </pre>
@@ -1009,8 +980,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q7-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> List&lt;List&lt;Integer&gt;&gt; threeSum(<span class="tp">int</span>[] nums) {\n    Arrays.sort(nums);\n    List&lt;List&lt;Integer&gt;&gt; result = <span class="kw">new</span> ArrayList&lt;&gt;();\n    <span class="tp">int</span> n = nums.length;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n - 2; i++) {\n        <span class="kw">if</span> (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1]) <span class="kw">continue</span>;\n        <span class="tp">int</span> left = i + 1, right = n - 1;\n        <span class="kw">while</span> (left &lt; right) {\n            <span class="tp">int</span> sum = nums[i] + nums[left] + nums[right];\n            <span class="kw">if</span> (sum == 0) {\n                result.add(Arrays.asList(nums[i], nums[left], nums[right]));\n                left++;\n                right--;\n                <span class="kw">while</span> (left &lt; right &amp;&amp; nums[left] == nums[left - 1]) left++;\n                <span class="kw">while</span> (left &lt; right &amp;&amp; nums[right] == nums[right + 1]) right--;\n            } <span class="kw">else if</span> (sum &lt; 0) {\n                left++;\n            } <span class="kw">else</span> {\n                right--;\n            }\n        }\n    }\n    <span class="kw">return</span> result;\n}',
+                            __html: TwoPointer30Java,
                           }}
                         ></code>
                       </pre>
@@ -1020,8 +990,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q7-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> three_sum(nums):\n    nums.sort()\n    result = []\n    n = <span class="kw">len</span>(nums)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n - 2):\n        <span class="kw">if</span> i &gt; 0 <span class="kw">and</span> nums[i] == nums[i - 1]:\n            <span class="kw">continue</span>\n        left, right = i + 1, n - 1\n        <span class="kw">while</span> left &lt; right:\n            total = nums[i] + nums[left] + nums[right]\n            <span class="kw">if</span> total == 0:\n                result.append([nums[i], nums[left], nums[right]])\n                left += 1\n                right -= 1\n                <span class="kw">while</span> left &lt; right <span class="kw">and</span> nums[left] == nums[left - 1]:\n                    left += 1\n                <span class="kw">while</span> left &lt; right <span class="kw">and</span> nums[right] == nums[right + 1]:\n                    right -= 1\n            <span class="kw">elif</span> total &lt; 0:\n                left += 1\n            <span class="kw">else</span>:\n                right -= 1\n    <span class="kw">return</span> result',
+                            __html: TwoPointer31Py,
                           }}
                         ></code>
                       </pre>
@@ -1083,8 +1052,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q8-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> trap(<span class="tp">int</span>[] height) {\n    <span class="tp">int</span> total = 0;\n    <span class="tp">int</span> n = height.length;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="tp">int</span> leftMax = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = 0; j &lt;= i; j++) leftMax = Math.max(leftMax, height[j]);\n        <span class="tp">int</span> rightMax = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n; j++) rightMax = Math.max(rightMax, height[j]);\n        total += Math.min(leftMax, rightMax) - height[i];\n    }\n    <span class="kw">return</span> total;\n}',
+                            __html: TwoPointer32Java,
                           }}
                         ></code>
                       </pre>
@@ -1094,8 +1062,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q8-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> trap(height):\n    total = 0\n    n = <span class="kw">len</span>(height)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        left_max = <span class="kw">max</span>(height[:i + 1])\n        right_max = <span class="kw">max</span>(height[i:])\n        total += <span class="kw">min</span>(left_max, right_max) - height[i]\n    <span class="kw">return</span> total',
+                            __html: TwoPointer33Py,
                           }}
                         ></code>
                       </pre>
@@ -1115,8 +1082,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q8-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> trap(<span class="tp">int</span>[] height) {\n    <span class="tp">int</span> left = 0, right = height.length - 1;\n    <span class="tp">int</span> leftMax = 0, rightMax = 0;\n    <span class="tp">int</span> total = 0;\n    <span class="kw">while</span> (left &lt; right) {\n        <span class="kw">if</span> (height[left] &lt;= height[right]) {\n            leftMax = Math.max(leftMax, height[left]);\n            total += leftMax - height[left];\n            left++;\n        } <span class="kw">else</span> {\n            rightMax = Math.max(rightMax, height[right]);\n            total += rightMax - height[right];\n            right--;\n        }\n    }\n    <span class="kw">return</span> total;\n}',
+                            __html: TwoPointer34Java,
                           }}
                         ></code>
                       </pre>
@@ -1126,8 +1092,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q8-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> trap(height):\n    left, right = 0, <span class="kw">len</span>(height) - 1\n    left_max = right_max = 0\n    total = 0\n    <span class="kw">while</span> left &lt; right:\n        <span class="kw">if</span> height[left] &lt;= height[right]:\n            left_max = <span class="kw">max</span>(left_max, height[left])\n            total += left_max - height[left]\n            left += 1\n        <span class="kw">else</span>:\n            right_max = <span class="kw">max</span>(right_max, height[right])\n            total += right_max - height[right]\n            right -= 1\n    <span class="kw">return</span> total',
+                            __html: TwoPointer35Py,
                           }}
                         ></code>
                       </pre>
@@ -1196,8 +1161,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q9-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span>[] sortedSquares(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="tp">int</span>[] result = <span class="kw">new int</span>[n];\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        result[i] = nums[i] * nums[i];\n    }\n    Arrays.sort(result);\n    <span class="kw">return</span> result;\n}',
+                            __html: TwoPointer36Java,
                           }}
                         ></code>
                       </pre>
@@ -1207,8 +1171,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q9-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> sorted_squares(nums):\n    result = [x * x <span class="kw">for</span> x <span class="kw">in</span> nums]\n    result.sort()\n    <span class="kw">return</span> result',
+                            __html: TwoPointer37Py,
                           }}
                         ></code>
                       </pre>
@@ -1228,8 +1191,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q9-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span>[] sortedSquares(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="tp">int</span>[] result = <span class="kw">new int</span>[n];\n    <span class="tp">int</span> left = 0, right = n - 1;\n    <span class="kw">for</span> (<span class="tp">int</span> i = n - 1; i &gt;= 0; i--) {\n        <span class="tp">int</span> leftSq = nums[left] * nums[left];\n        <span class="tp">int</span> rightSq = nums[right] * nums[right];\n        <span class="kw">if</span> (leftSq &gt; rightSq) {\n            result[i] = leftSq;\n            left++;\n        } <span class="kw">else</span> {\n            result[i] = rightSq;\n            right--;\n        }\n    }\n    <span class="kw">return</span> result;\n}',
+                            __html: TwoPointer38Java,
                           }}
                         ></code>
                       </pre>
@@ -1239,8 +1201,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q9-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> sorted_squares(nums):\n    n = <span class="kw">len</span>(nums)\n    result = [0] * n\n    left, right = 0, n - 1\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n - 1, -1, -1):\n        left_sq = nums[left] * nums[left]\n        right_sq = nums[right] * nums[right]\n        <span class="kw">if</span> left_sq &gt; right_sq:\n            result[i] = left_sq\n            left += 1\n        <span class="kw">else</span>:\n            result[i] = right_sq\n            right -= 1\n    <span class="kw">return</span> result',
+                            __html: TwoPointer39Py,
                           }}
                         ></code>
                       </pre>
@@ -1306,8 +1267,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q10-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> sortColors(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="kw">for</span> (<span class="tp">int</span> j = 0; j &lt; n - i - 1; j++) {\n            <span class="kw">if</span> (nums[j] &gt; nums[j + 1]) {\n                <span class="tp">int</span> temp = nums[j];\n                nums[j] = nums[j + 1];\n                nums[j + 1] = temp;\n            }\n        }\n    }\n}',
+                            __html: TwoPointer40Java,
                           }}
                         ></code>
                       </pre>
@@ -1317,8 +1277,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q10-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> sort_colors(nums):\n    n = <span class="kw">len</span>(nums)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(n - i - 1):\n            <span class="kw">if</span> nums[j] &gt; nums[j + 1]:\n                nums[j], nums[j + 1] = nums[j + 1], nums[j]',
+                            __html: TwoPointer41Py,
                           }}
                         ></code>
                       </pre>
@@ -1338,8 +1297,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q10-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> sortColors(<span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> low = 0, mid = 0, high = nums.length - 1;\n    <span class="kw">while</span> (mid &lt;= high) {\n        <span class="kw">if</span> (nums[mid] == 0) {\n            swap(nums, low, mid);\n            low++;\n            mid++;\n        } <span class="kw">else if</span> (nums[mid] == 1) {\n            mid++;\n        } <span class="kw">else</span> {\n            swap(nums, mid, high);\n            high--;\n        }\n    }\n}\n\n<span class="kw">private void</span> swap(<span class="tp">int</span>[] nums, <span class="tp">int</span> i, <span class="tp">int</span> j) {\n    <span class="tp">int</span> temp = nums[i];\n    nums[i] = nums[j];\n    nums[j] = temp;\n}',
+                            __html: TwoPointer42Java,
                           }}
                         ></code>
                       </pre>
@@ -1349,8 +1307,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q10-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> sort_colors(nums):\n    low, mid, high = 0, 0, <span class="kw">len</span>(nums) - 1\n    <span class="kw">while</span> mid &lt;= high:\n        <span class="kw">if</span> nums[mid] == 0:\n            nums[low], nums[mid] = nums[mid], nums[low]\n            low += 1\n            mid += 1\n        <span class="kw">elif</span> nums[mid] == 1:\n            mid += 1\n        <span class="kw">else</span>:\n            nums[mid], nums[high] = nums[high], nums[mid]\n            high -= 1',
+                            __html: TwoPointer43Py,
                           }}
                         ></code>
                       </pre>
@@ -1424,8 +1381,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q11-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> merge(<span class="tp">int</span>[] nums1, <span class="tp">int</span> m, <span class="tp">int</span>[] nums2, <span class="tp">int</span> n) {\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        nums1[m + i] = nums2[i];\n    }\n    Arrays.sort(nums1);\n}',
+                            __html: TwoPointer44Java,
                           }}
                         ></code>
                       </pre>
@@ -1435,8 +1391,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q11-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> merge(nums1, m, nums2, n):\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        nums1[m + i] = nums2[i]\n    nums1.sort()',
+                            __html: TwoPointer45Py,
                           }}
                         ></code>
                       </pre>
@@ -1456,8 +1411,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q11-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public void</span> merge(<span class="tp">int</span>[] nums1, <span class="tp">int</span> m, <span class="tp">int</span>[] nums2, <span class="tp">int</span> n) {\n    <span class="tp">int</span> i = m - 1, j = n - 1, k = m + n - 1;\n    <span class="kw">while</span> (j &gt;= 0) {\n        <span class="kw">if</span> (i &gt;= 0 &amp;&amp; nums1[i] &gt; nums2[j]) {\n            nums1[k--] = nums1[i--];\n        } <span class="kw">else</span> {\n            nums1[k--] = nums2[j--];\n        }\n    }\n}',
+                            __html: TwoPointer46Java,
                           }}
                         ></code>
                       </pre>
@@ -1467,8 +1421,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q11-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> merge(nums1, m, nums2, n):\n    i, j, k = m - 1, n - 1, m + n - 1\n    <span class="kw">while</span> j &gt;= 0:\n        <span class="kw">if</span> i &gt;= 0 <span class="kw">and</span> nums1[i] &gt; nums2[j]:\n            nums1[k] = nums1[i]\n            i -= 1\n        <span class="kw">else</span>:\n            nums1[k] = nums2[j]\n            j -= 1\n        k -= 1',
+                            __html: TwoPointer47Py,
                           }}
                         ></code>
                       </pre>
@@ -1533,8 +1486,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q12-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> numRescueBoats(<span class="tp">int</span>[] people, <span class="tp">int</span> limit) {\n    Arrays.sort(people);\n    <span class="tp">int</span> n = people.length;\n    <span class="tp">boolean</span>[] used = <span class="kw">new boolean</span>[n];\n    <span class="tp">int</span> boats = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="kw">if</span> (used[i]) <span class="kw">continue</span>;\n        used[i] = <span class="kw">true</span>;\n        boats++;\n        <span class="kw">for</span> (<span class="tp">int</span> j = n - 1; j &gt; i; j--) {\n            <span class="kw">if</span> (!used[j] &amp;&amp; people[i] + people[j] &lt;= limit) {\n                used[j] = <span class="kw">true</span>;\n                <span class="kw">break</span>;\n            }\n        }\n    }\n    <span class="kw">return</span> boats;\n}',
+                            __html: TwoPointer48Java,
                           }}
                         ></code>
                       </pre>
@@ -1544,8 +1496,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q12-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> num_rescue_boats(people, limit):\n    people.sort()\n    n = <span class="kw">len</span>(people)\n    used = [<span class="kw">False</span>] * n\n    boats = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        <span class="kw">if</span> used[i]:\n            <span class="kw">continue</span>\n        used[i] = <span class="kw">True</span>\n        boats += 1\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(n - 1, i, -1):\n            <span class="kw">if</span> <span class="kw">not</span> used[j] <span class="kw">and</span> people[i] + people[j] &lt;= limit:\n                used[j] = <span class="kw">True</span>\n                <span class="kw">break</span>\n    <span class="kw">return</span> boats',
+                            __html: TwoPointer49Py,
                           }}
                         ></code>
                       </pre>
@@ -1566,8 +1517,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q12-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> numRescueBoats(<span class="tp">int</span>[] people, <span class="tp">int</span> limit) {\n    Arrays.sort(people);\n    <span class="tp">int</span> left = 0, right = people.length - 1;\n    <span class="tp">int</span> boats = 0;\n    <span class="kw">while</span> (left &lt;= right) {\n        <span class="kw">if</span> (people[left] + people[right] &lt;= limit) {\n            left++;\n        }\n        right--;\n        boats++;\n    }\n    <span class="kw">return</span> boats;\n}',
+                            __html: TwoPointer50Java,
                           }}
                         ></code>
                       </pre>
@@ -1577,8 +1527,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q12-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> num_rescue_boats(people, limit):\n    people.sort()\n    left, right = 0, <span class="kw">len</span>(people) - 1\n    boats = 0\n    <span class="kw">while</span> left &lt;= right:\n        <span class="kw">if</span> people[left] + people[right] &lt;= limit:\n            left += 1\n        right -= 1\n        boats += 1\n    <span class="kw">return</span> boats',
+                            __html: TwoPointer51Py,
                           }}
                         ></code>
                       </pre>
@@ -1608,7 +1557,7 @@ export default function TwoPointerDsaGuidePage() {
                 contains every character of{" "}
                 <code dangerouslySetInnerHTML={{ __html: "t" }}></code>,
                 including repeats. Return{" "}
-                <code dangerouslySetInnerHTML={{ __html: '""' }}></code> if none
+                <code dangerouslySetInnerHTML={{ __html: TwoPointer52}}></code> if none
                 exists.
               </p>
               <div className="example">
@@ -1666,8 +1615,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) {\n        need.put(c, need.getOrDefault(c, 0) + 1);\n    }\n\n    String best = <span class="st">""</span>;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length(); i++) {\n        <span class="kw">for</span> (<span class="tp">int</span> j = i + t.length(); j &lt;= s.length(); j++) {\n            String sub = s.substring(i, j);\n            <span class="kw">if</span> (covers(sub, need) &amp;&amp; (best.isEmpty() || sub.length() &lt; best.length())) {\n                best = sub;\n            }\n        }\n    }\n    <span class="kw">return</span> best;\n}\n\n<span class="kw">private</span> <span class="tp">boolean</span> covers(String sub, Map&lt;Character, Integer&gt; need) {\n    Map&lt;Character, Integer&gt; have = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : sub.toCharArray()) {\n        have.put(c, have.getOrDefault(c, 0) + 1);\n    }\n    <span class="kw">for</span> (<span class="tp">char</span> c : need.keySet()) {\n        <span class="kw">if</span> (have.getOrDefault(c, 0) &lt; need.get(c)) <span class="kw">return false</span>;\n    }\n    <span class="kw">return true</span>;\n}',
+                            __html: TwoPointer53Java,
                           }}
                         ></code>
                       </pre>
@@ -1677,8 +1625,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    need = {}\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[c] = need.get(c, 0) + 1\n\n    best = <span class="st">""</span>\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(s)):\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i + <span class="kw">len</span>(t), <span class="kw">len</span>(s) + 1):\n            sub = s[i:j]\n            <span class="kw">if</span> covers(sub, need) <span class="kw">and</span> (best == <span class="st">""</span> <span class="kw">or</span> <span class="kw">len</span>(sub) &lt; <span class="kw">len</span>(best)):\n                best = sub\n    <span class="kw">return</span> best\n\n<span class="kw">def</span> covers(sub, need):\n    have = {}\n    <span class="kw">for</span> c <span class="kw">in</span> sub:\n        have[c] = have.get(c, 0) + 1\n    <span class="kw">return</span> <span class="kw">all</span>(have.get(c, 0) &gt;= k <span class="kw">for</span> c, k <span class="kw">in</span> need.items())',
+                            __html: TwoPointer54Py,
                           }}
                         ></code>
                       </pre>
@@ -1698,8 +1645,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-better-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need.merge(c, 1, Integer::sum);\n\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length(); i++) {\n        Map&lt;Character, Integer&gt; have = <span class="kw">new</span> HashMap&lt;&gt;();\n        <span class="tp">int</span> formed = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; s.length(); j++) {\n            <span class="tp">char</span> c = s.charAt(j);\n            <span class="kw">if</span> (need.containsKey(c)) {\n                have.merge(c, 1, Integer::sum);\n                <span class="kw">if</span> (have.get(c).equals(need.get(c))) formed++;\n            }\n            <span class="kw">if</span> (formed == need.size()) {\n                <span class="kw">if</span> (j - i + 1 &lt; bestLen) {\n                    bestLen = j - i + 1;\n                    bestStart = i;\n                }\n                <span class="kw">break</span>;\n            }\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                            __html: TwoPointer55Java,
                           }}
                         ></code>
                       </pre>
@@ -1709,8 +1655,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-better-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    need = {}\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[c] = need.get(c, 0) + 1\n\n    best_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    best_start = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(s)):\n        have = {}\n        formed = 0\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, <span class="kw">len</span>(s)):\n            c = s[j]\n            <span class="kw">if</span> c <span class="kw">in</span> need:\n                have[c] = have.get(c, 0) + 1\n                <span class="kw">if</span> have[c] == need[c]:\n                    formed += 1\n            <span class="kw">if</span> formed == <span class="kw">len</span>(need):\n                <span class="kw">if</span> j - i + 1 &lt; best_len:\n                    best_len = j - i + 1\n                    best_start = i\n                <span class="kw">break</span>\n    <span class="kw">return</span> <span class="st">""</span> <span class="kw">if</span> best_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> s[best_start:best_start + best_len]',
+                            __html: TwoPointer56Py,
                           }}
                         ></code>
                       </pre>
@@ -1740,8 +1685,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-map-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) {\n        need.put(c, need.getOrDefault(c, 0) + 1);\n    }\n\n    Map&lt;Character, Integer&gt; window = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="tp">int</span> formed = 0, left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        window.put(c, window.getOrDefault(c, 0) + 1);\n        <span class="kw">if</span> (need.containsKey(c) &amp;&amp; window.get(c).intValue() == need.get(c).intValue()) {\n            formed++;\n        }\n\n        <span class="kw">while</span> (formed == need.size()) {\n            <span class="kw">if</span> (right - left + 1 &lt; bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            <span class="tp">char</span> l = s.charAt(left);\n            window.put(l, window.get(l) - 1);\n            <span class="kw">if</span> (need.containsKey(l) &amp;&amp; window.get(l) &lt; need.get(l)) {\n                formed--;\n            }\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                            __html: TwoPointer57Java,
                           }}
                         ></code>
                       </pre>
@@ -1751,8 +1695,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-map-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    need = {}\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[c] = need.get(c, 0) + 1\n\n    window = {}\n    formed = 0\n    left = 0\n    best_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    best_start = 0\n\n    <span class="kw">for</span> right, c <span class="kw">in</span> <span class="kw">enumerate</span>(s):\n        window[c] = window.get(c, 0) + 1\n        <span class="kw">if</span> c <span class="kw">in</span> need <span class="kw">and</span> window[c] == need[c]:\n            formed += 1\n\n        <span class="kw">while</span> formed == <span class="kw">len</span>(need):\n            <span class="kw">if</span> right - left + 1 &lt; best_len:\n                best_len = right - left + 1\n                best_start = left\n            l = s[left]\n            window[l] -= 1\n            <span class="kw">if</span> l <span class="kw">in</span> need <span class="kw">and</span> window[l] &lt; need[l]:\n                formed -= 1\n            left += 1\n    <span class="kw">return</span> <span class="st">""</span> <span class="kw">if</span> best_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> s[best_start:best_start + best_len]',
+                            __html: TwoPointer58Py,
                           }}
                         ></code>
                       </pre>
@@ -1781,8 +1724,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-counter-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) {\n        need.put(c, need.getOrDefault(c, 0) + 1);\n    }\n\n    <span class="tp">int</span> missing = t.length(), left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        <span class="kw">if</span> (need.getOrDefault(c, 0) &gt; 0) missing--;\n        need.put(c, need.getOrDefault(c, 0) - 1);\n\n        <span class="kw">while</span> (missing == 0) {\n            <span class="kw">if</span> (right - left + 1 &lt; bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            <span class="tp">char</span> l = s.charAt(left);\n            need.put(l, need.get(l) + 1);\n            <span class="kw">if</span> (need.get(l) &gt; 0) missing++;\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                            __html: TwoPointer59Java,
                           }}
                         ></code>
                       </pre>
@@ -1792,8 +1734,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-counter-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    need = {}\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[c] = need.get(c, 0) + 1\n\n    missing = <span class="kw">len</span>(t)\n    left = 0\n    best_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    best_start = 0\n\n    <span class="kw">for</span> right, c <span class="kw">in</span> <span class="kw">enumerate</span>(s):\n        <span class="kw">if</span> need.get(c, 0) &gt; 0:\n            missing -= 1\n        need[c] = need.get(c, 0) - 1\n\n        <span class="kw">while</span> missing == 0:\n            <span class="kw">if</span> right - left + 1 &lt; best_len:\n                best_len = right - left + 1\n                best_start = left\n            l = s[left]\n            need[l] += 1\n            <span class="kw">if</span> need[l] &gt; 0:\n                missing += 1\n            left += 1\n    <span class="kw">return</span> <span class="st">""</span> <span class="kw">if</span> best_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> s[best_start:best_start + best_len]',
+                            __html: TwoPointer60Py,
                           }}
                         ></code>
                       </pre>
@@ -1822,8 +1763,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-filtered-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need.merge(c, 1, Integer::sum);\n\n    List&lt;<span class="tp">int</span>[]&gt; filtered = <span class="kw">new</span> ArrayList&lt;&gt;();          <span class="cm">// {index in s, letter}</span>\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length(); i++) {\n        <span class="kw">if</span> (need.containsKey(s.charAt(i))) filtered.add(<span class="kw">new</span> <span class="tp">int</span>[]{i, s.charAt(i)});\n    }\n\n    Map&lt;Character, Integer&gt; window = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="tp">int</span> formed = 0, left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; filtered.size(); right++) {\n        <span class="tp">char</span> c = (<span class="tp">char</span>) filtered.get(right)[1];\n        window.merge(c, 1, Integer::sum);\n        <span class="kw">if</span> (window.get(c).equals(need.get(c))) formed++;\n\n        <span class="kw">while</span> (formed == need.size()) {\n            <span class="tp">int</span> start = filtered.get(left)[0];\n            <span class="tp">int</span> end = filtered.get(right)[0];\n            <span class="kw">if</span> (end - start + 1 &lt; bestLen) {\n                bestLen = end - start + 1;\n                bestStart = start;\n            }\n            <span class="tp">char</span> l = (<span class="tp">char</span>) filtered.get(left)[1];\n            window.put(l, window.get(l) - 1);\n            <span class="kw">if</span> (window.get(l) &lt; need.get(l)) formed--;\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                            __html: TwoPointer61Java,
                           }}
                         ></code>
                       </pre>
@@ -1833,8 +1773,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-filtered-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    need = {}\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[c] = need.get(c, 0) + 1\n\n    filtered = [(i, c) <span class="kw">for</span> i, c <span class="kw">in</span> <span class="kw">enumerate</span>(s) <span class="kw">if</span> c <span class="kw">in</span> need]   <span class="cm"># (index in s, letter)</span>\n\n    window = {}\n    formed = 0\n    left = 0\n    best_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    best_start = 0\n\n    <span class="kw">for</span> right <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(filtered)):\n        c = filtered[right][1]\n        window[c] = window.get(c, 0) + 1\n        <span class="kw">if</span> window[c] == need[c]:\n            formed += 1\n\n        <span class="kw">while</span> formed == <span class="kw">len</span>(need):\n            start = filtered[left][0]\n            end = filtered[right][0]\n            <span class="kw">if</span> end - start + 1 &lt; best_len:\n                best_len = end - start + 1\n                best_start = start\n            l = filtered[left][1]\n            window[l] -= 1\n            <span class="kw">if</span> window[l] &lt; need[l]:\n                formed -= 1\n            left += 1\n    <span class="kw">return</span> <span class="st">""</span> <span class="kw">if</span> best_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> s[best_start:best_start + best_len]',
+                            __html: TwoPointer62Py,
                           }}
                         ></code>
                       </pre>
@@ -1861,8 +1800,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-binary-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    <span class="kw">if</span> (s.length() &lt; t.length()) <span class="kw">return</span> <span class="st">""</span>;\n    Map&lt;Character, Integer&gt; need = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need.merge(c, 1, Integer::sum);\n\n    <span class="tp">int</span> lo = t.length(), hi = s.length();\n    String best = <span class="st">""</span>;\n    <span class="kw">while</span> (lo &lt;= hi) {\n        <span class="tp">int</span> mid = (lo + hi) / 2;\n        String found = windowOfLength(s, mid, need);\n        <span class="kw">if</span> (found != <span class="kw">null</span>) {\n            best = found;\n            hi = mid - 1;              <span class="cm">// a window this long works, try shorter</span>\n        } <span class="kw">else</span> {\n            lo = mid + 1;              <span class="cm">// too short, go longer</span>\n        }\n    }\n    <span class="kw">return</span> best;\n}\n\n<span class="kw">private</span> String windowOfLength(String s, <span class="tp">int</span> len, Map&lt;Character, Integer&gt; need) {\n    Map&lt;Character, Integer&gt; window = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="tp">int</span> formed = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; s.length(); i++) {\n        <span class="tp">char</span> c = s.charAt(i);\n        window.merge(c, 1, Integer::sum);\n        <span class="kw">if</span> (need.containsKey(c) &amp;&amp; window.get(c).equals(need.get(c))) formed++;\n\n        <span class="kw">if</span> (i &gt;= len) {                <span class="cm">// slide: drop the letter leaving on the left</span>\n            <span class="tp">char</span> out = s.charAt(i - len);\n            <span class="kw">if</span> (need.containsKey(out) &amp;&amp; window.get(out).equals(need.get(out))) formed--;\n            window.put(out, window.get(out) - 1);\n        }\n        <span class="kw">if</span> (i &gt;= len - 1 &amp;&amp; formed == need.size()) {\n            <span class="kw">return</span> s.substring(i - len + 1, i + 1);\n        }\n    }\n    <span class="kw">return</span> <span class="kw">null</span>;\n}',
+                            __html: TwoPointer63Java,
                           }}
                         ></code>
                       </pre>
@@ -1872,8 +1810,7 @@ export default function TwoPointerDsaGuidePage() {
                       <pre className="code-panel" id="q13-binary-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    <span class="kw">if</span> <span class="kw">len</span>(s) &lt; <span class="kw">len</span>(t):\n        <span class="kw">return</span> <span class="st">""</span>\n    need = {}\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[c] = need.get(c, 0) + 1\n\n    lo, hi = <span class="kw">len</span>(t), <span class="kw">len</span>(s)\n    best = <span class="st">""</span>\n    <span class="kw">while</span> lo &lt;= hi:\n        mid = (lo + hi) // 2\n        found = window_of_length(s, mid, need)\n        <span class="kw">if</span> found is <span class="kw">not</span> <span class="kw">None</span>:\n            best = found\n            hi = mid - 1               <span class="cm"># a window this long works, try shorter</span>\n        <span class="kw">else</span>:\n            lo = mid + 1               <span class="cm"># too short, go longer</span>\n    <span class="kw">return</span> best\n\n<span class="kw">def</span> window_of_length(s, length, need):\n    window = {}\n    formed = 0\n    <span class="kw">for</span> i, c <span class="kw">in</span> <span class="kw">enumerate</span>(s):\n        window[c] = window.get(c, 0) + 1\n        <span class="kw">if</span> c <span class="kw">in</span> need <span class="kw">and</span> window[c] == need[c]:\n            formed += 1\n\n        <span class="kw">if</span> i &gt;= length:                <span class="cm"># slide: drop the letter leaving on the left</span>\n            out = s[i - length]\n            <span class="kw">if</span> out <span class="kw">in</span> need <span class="kw">and</span> window[out] == need[out]:\n                formed -= 1\n            window[out] -= 1\n        <span class="kw">if</span> i &gt;= length - 1 <span class="kw">and</span> formed == <span class="kw">len</span>(need):\n            <span class="kw">return</span> s[i - length + 1:i + 1]\n    <span class="kw">return</span> <span class="kw">None</span>',
+                            __html: TwoPointer64Py,
                           }}
                         ></code>
                       </pre>
