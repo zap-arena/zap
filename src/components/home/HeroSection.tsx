@@ -218,7 +218,7 @@ export default function HomeHeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden grid-bg"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary opacity-[0.08] blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-accent opacity-[0.06] blur-3xl pointer-events-none" />
