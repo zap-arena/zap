@@ -54,3 +54,213 @@
 .zap-theme .stagger-3 { animation-delay: 0.3s; }
 .zap-theme .stagger-4 { animation-delay: 0.4s; }
 .zap-theme .stagger-5 { animation-delay: 0.5s; }
+
+/* ── Loading screen ──────────────────────────────────────────── */
+@keyframes zap-lightning-flicker {
+  0%,
+  60%,
+  100% {
+    filter: drop-shadow(0 0 6px hsl(45 95% 60% / 0.5));
+    opacity: 0.9;
+  }
+  8% {
+    filter: drop-shadow(0 0 34px hsl(0 0% 100% / 1)) brightness(2.2);
+    opacity: 1;
+  }
+  14% {
+    filter: drop-shadow(0 0 6px hsl(45 95% 60% / 0.4));
+    opacity: 0.85;
+  }
+  20% {
+    filter: drop-shadow(0 0 38px hsl(45 95% 70% / 1)) brightness(2.4);
+    opacity: 1;
+  }
+  28% {
+    filter: drop-shadow(0 0 6px hsl(45 95% 60% / 0.5));
+    opacity: 0.9;
+  }
+}
+@keyframes zap-lightning-burst {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  8% {
+    opacity: 0.9;
+    transform: scale(1.5);
+  }
+  14% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+  28% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes zap-sky-flash {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.35;
+  }
+  14% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  28% {
+    opacity: 0;
+  }
+}
+@keyframes zap-bolt-strike {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 0;
+  }
+}
+@keyframes zap-shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+@key zap-flash {
+  0% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+    background: hsl(158 84% 46% / 0.12);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes zap-blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(20px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-15px, 20px) scale(0.97);
+  }
+}
+
+.zap-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--background));
+  overflow: hidden;
+}
+.zap-loading-screen.flash {
+  animation: zap-flash 0.32s ease-out forwards;
+  pointer-events: none;
+}
+.zap-loading-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.zap-loading-blob-1 {
+  width: 420px;
+  height: 420px;
+  background: hsl(var(--primary) / 0.12);
+  top: -80px;
+  left: -100px;
+  animation: zap-blob-drift 8s ease-in-out infinite;
+}
+.zap-loading-blob-2 {
+  width: 320px;
+  height: 320px;
+  background: hsl(var(--accent) / 0.09);
+  bottom: -60px;
+  right: -80px;
+  animation: zap-blob-drift 10s ease-in-out infinite reverse;
+}
+.zap-loading-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  z-index: 1;
+}
+.zap-loading-logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.zap-loading-tagline {
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+  margin: 0 0 24px;
+}
+.zap-loading-track {
+  position: relative;
+  width: 240px;
+  height: 6px;
+  border-radius: 999px;
+  background: hsl(var(--muted) / 0.4);
+  overflow: hidden;
+}
+.zap-loading-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gradient-primary);
+  transition: width 0.1s linear;
+  overflow: hidden;
+}
+.zap-loading-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(0 0% 100% / 0.5),
+    transparent
+  );
+  animation: zap-shimmer-slide 1.2s linear infinite;
+}
+.zap-loading-pct {
+  margin-top: 12px;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.75rem;
+  color: hsl(var(--primary));
+}
