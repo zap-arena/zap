@@ -54,3 +54,36 @@ Every problem in ZAP consists of:
   ]
 }
 ```
+
+## Progressive / chain problems
+
+Some problems are chains: `Problem.is_progressive` is true and the problem has
+`ProblemStage` rows instead of (or in addition to) problem-level test cases.
+
+- Each stage has its own `test_cases`, `time_limit`, `max_score`, and
+  `stage_order`. Problem-level test cases have `stage_id = NULL`; stage cases
+  belong to a stage. Do not copy the same cases into both.
+- The candidate submits with a `stageId`; the server rejects a stage that isn't
+  the participant's current `current_stage_order` (409) and unlocks the next
+  stage on a full pass or a score above 90% of the max.
+- Admin APIs must return every stage in full (statements, cases, perf tiers).
+  Candidate responses must hide later stages and hidden IO.
+- When authoring a chain, write the stages in dependency order and keep the
+  final stage independently solvable; a chain attached mid-attempt must still
+  work (lazy `ContestChainProgress` row).
+
+## Bulk ZIP importer (admin upload)
+
+`POST /api/admin/problems/import-zip` (multipart `file` + `dry_run`) is the
+path used by `AdminProblems.tsx`. `dry_run=true` validates and returns
+per-problem results without writing; only then run with `dry_run=false`.
+
+- Limits (`api/problem_import.py`): 20 MB archive, 100 MB uncompressed,
+  5,000 entries, 5 MB/file; time limit 1–15s, memory 16–1024 MB.
+- Layout: `<slug>/problem.json`, `statement.md`, `boilerplate/` (c/cpp/java/python),
+  `testcases/tc1..tcN.json` (`name`, `input`, `expected_output`, `hidden`,
+  `marks`, `order`). A single wrapping root folder is tolerated.
+- Keys may be camelCase or snake_case; test files are natural-sorted (`tc1…tc10`).
+- Zip-slip paths (absolute/`..`) are rejected.
+- `problems/` in the repo is sample content only, zipped and uploaded by a human;
+  it is not read at runtime.

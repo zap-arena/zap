@@ -263,9 +263,9 @@ export default function TreeTypesGallery() {
         <article
           key={type.name}
           style={{
-            border: "1px solid #30363d",
+            border: "1px solid hsl(var(--border))",
             borderRadius: 12,
-            background: "#0d1117",
+            background: "hsl(var(--card))",
             padding: 16,
             display: "flex",
             flexDirection: "column",
@@ -278,7 +278,7 @@ export default function TreeTypesGallery() {
                 margin: 0,
                 fontSize: 15,
                 fontWeight: 700,
-                color: "#e6edf3",
+                color: "hsl(var(--foreground))",
               }}
             >
               {type.name}
@@ -297,9 +297,9 @@ export default function TreeTypesGallery() {
 
           <div
             style={{
-              border: "1px solid #21262d",
+              border: "1px solid hsl(var(--border))",
               borderRadius: 10,
-              background: "#161b22",
+              background: "hsl(var(--secondary))",
               padding: "6px 4px",
             }}
           >
@@ -311,12 +311,18 @@ export default function TreeTypesGallery() {
               margin: 0,
               fontSize: 12.5,
               lineHeight: 1.55,
-              color: "#8b949e",
+              color: "hsl(var(--muted-foreground))",
             }}
           >
             {type.detail}
           </p>
-          <p style={{ margin: 0, fontSize: 12, color: "#6e7681" }}>
+          <p
+            style={{
+              margin: 0,
+              fontSize: 12,
+              color: "hsl(var(--muted-foreground))",
+            }}
+          >
             <span style={{ color: "#3fb950", fontWeight: 600 }}>
               Used for:{" "}
             </span>

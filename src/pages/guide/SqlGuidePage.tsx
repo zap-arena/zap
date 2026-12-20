@@ -21,6 +21,8 @@ import {
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { q5refJAVA, q5refPY, q7ddlPY, q7dmlPY, q7dmlJAVA, q7dmlPY5, q7dmlJAVA6, q7dmlJAVA7, q7dmlPY8, q10refPY, q10refJAVA, q10refPY11, q12refPY, q12refPY13, q12refPY14, q12refPY15, q12refPY16, q12refJAVA, q12refPY18, q15refPY, q17countPY, q17nullPY, q19onwherePY, q19fanoutPY, q20ranksPY, q20framePY, q20vsPY, q21wherePY, q21notinPY, q21ctePY } from "../../data/SqlGuidePageCode";
+
 export default function SqlGuidePage() {
   useGuideLogic();
   return (
@@ -380,10 +382,7 @@ export default function SqlGuidePage() {
                         Normalized (slower reads)
                       </div>
                       <pre className="code-panel">
-                        <code>{`-- Expensive aggregate JOIN
-SELECT u.name, COUNT(o.id)
-FROM Users u JOIN Orders o ON u.id = o.user_id
-GROUP BY u.name;`}</code>
+                        <code>{q5refJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col">
@@ -391,10 +390,7 @@ GROUP BY u.name;`}</code>
                         Denormalized (faster reads)
                       </div>
                       <pre className="code-panel">
-                        <code>{`-- total_orders stored directly on Users
--- Instantaneous read, no JOIN
-SELECT name, total_orders
-FROM Users;`}</code>
+                        <code>{q5refPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -494,14 +490,7 @@ FROM Users;`}</code>
                   </div>
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Creates a brand new table
-CREATE TABLE Users (id INT, name VARCHAR(50));
-
--- Modifies table structure
-ALTER TABLE Users ADD email VARCHAR(100);
-
--- Deletes table structure permanently
-DROP TABLE Users;`}</code>
+                      <code>{q7ddlPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -514,14 +503,7 @@ DROP TABLE Users;`}</code>
                   </div>
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Adds a new record
-INSERT INTO Users (id, name) VALUES (1, 'Alice');
-
--- Updates existing record
-UPDATE Users SET name = 'Bob' WHERE id = 1;
-
--- Removes records
-DELETE FROM Users WHERE id = 1;`}</code>
+                      <code>{q7dmlPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -533,23 +515,19 @@ DELETE FROM Users WHERE id = 1;`}</code>
                 <div className="code-col">
                   <div className="code-label java">DQL (Query)</div>
                   <pre className="code-panel">
-                    <code>{`-- Fetches data
-SELECT * FROM Users;`}</code>
+                    <code>{q7dmlJAVA}</code>
                   </pre>
                 </div>
                 <div className="code-col">
                   <div className="code-label py">DCL (Control)</div>
                   <pre className="code-panel">
-                    <code>{`-- Manage permissions
-GRANT SELECT ON Users TO read_user;`}</code>
+                    <code>{q7dmlPY5}</code>
                   </pre>
                 </div>
                 <div className="code-col">
                   <div className="code-label java">TCL (Transaction)</div>
                   <pre className="code-panel">
-                    <code>{`-- Save or undo
-COMMIT;
-ROLLBACK;`}</code>
+                    <code>{q7dmlJAVA6}</code>
                   </pre>
                 </div>
               </div>
@@ -609,21 +587,13 @@ ROLLBACK;`}</code>
                 <div className="code-col">
                   <div className="code-label java">Filtering Operators</div>
                   <pre className="code-panel">
-                    <code>{`-- Filters ranges (inclusive)
-WHERE salary BETWEEN 50000 AND 100000
-
--- Pattern matching
-WHERE name LIKE 'A%'`}</code>
+                    <code>{q7dmlJAVA7}</code>
                   </pre>
                 </div>
                 <div className="code-col">
                   <div className="code-label py">Common Functions</div>
                   <pre className="code-panel">
-                    <code>{`-- String functions
-SELECT UPPER(name), LENGTH(name)
-
--- Date functions
-WHERE YEAR(hire_date) = 2023`}</code>
+                    <code>{q7dmlPY8}</code>
                   </pre>
                 </div>
               </div>
@@ -643,14 +613,7 @@ WHERE YEAR(hire_date) = 2023`}</code>
                 <div className="approach-panel active" id="q10-ref">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`SELECT department, COUNT(*) AS emp_count
-FROM Employees
--- 1. WHERE filters individual rows BEFORE aggregation
-WHERE status = 'Active'
--- 2. GROUP BY buckets the rows
-GROUP BY department
--- 3. HAVING filters the summarized buckets AFTER aggregation
-HAVING COUNT(*) > 5;`}</code>
+                      <code>{q10refPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -688,17 +651,13 @@ HAVING COUNT(*) > 5;`}</code>
                 <div className="code-col">
                   <div className="code-label java">Checking for NULL</div>
                   <pre className="code-panel">
-                    <code>{`-- Check for NULL properly
-WHERE col_name IS NULL;
-WHERE col_name IS NOT NULL;`}</code>
+                    <code>{q10refJAVA}</code>
                   </pre>
                 </div>
                 <div className="code-col">
                   <div className="code-label py">COALESCE</div>
                   <pre className="code-panel">
-                    <code>{`-- Returns first non-null
--- Replaces NULL bonus with 0
-SELECT COALESCE(bonus, 0) FROM Emp;`}</code>
+                    <code>{q10refPY11}</code>
                   </pre>
                 </div>
               </div>
@@ -719,12 +678,7 @@ SELECT COALESCE(bonus, 0) FROM Emp;`}</code>
                 <div className="approach-panel active" id="q12-ref">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- 1. Define the CTE (named HighEarners)
-WITH HighEarners AS (
-    SELECT id, department FROM Employees WHERE salary > 100000
-)
--- 2. Query the CTE just like a normal table
-SELECT department, COUNT(*) FROM HighEarners GROUP BY department;`}</code>
+                      <code>{q12refPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -851,7 +805,7 @@ SELECT department, COUNT(*) FROM HighEarners GROUP BY department;`}</code>
                     className="code-panel"
                     style={{ textAlign: "left", fontSize: 11 }}
                   >
-                    <code>{`SELECT * FROM A INNER JOIN B ON A.id = B.id;`}</code>
+                    <code>{q12refPY13}</code>
                   </pre>
                 </div>
                 <div
@@ -891,7 +845,7 @@ SELECT department, COUNT(*) FROM HighEarners GROUP BY department;`}</code>
                     className="code-panel"
                     style={{ textAlign: "left", fontSize: 11 }}
                   >
-                    <code>{`SELECT * FROM A LEFT JOIN B ON A.id = B.id;`}</code>
+                    <code>{q12refPY14}</code>
                   </pre>
                 </div>
                 <div
@@ -931,7 +885,7 @@ SELECT department, COUNT(*) FROM HighEarners GROUP BY department;`}</code>
                     className="code-panel"
                     style={{ textAlign: "left", fontSize: 11 }}
                   >
-                    <code>{`SELECT * FROM A RIGHT JOIN B ON A.id = B.id;`}</code>
+                    <code>{q12refPY15}</code>
                   </pre>
                 </div>
                 <div
@@ -971,7 +925,7 @@ SELECT department, COUNT(*) FROM HighEarners GROUP BY department;`}</code>
                     className="code-panel"
                     style={{ textAlign: "left", fontSize: 11 }}
                   >
-                    <code>{`SELECT * FROM A FULL JOIN B ON A.id = B.id;`}</code>
+                    <code>{q12refPY16}</code>
                   </pre>
                 </div>
               </div>
@@ -985,8 +939,7 @@ SELECT department, COUNT(*) FROM HighEarners GROUP BY department;`}</code>
                     CROSS JOIN — Cartesian product
                   </div>
                   <pre className="code-panel">
-                    <code>{`-- 10x5 = 50 rows (pairs every row)
-SELECT * FROM A CROSS JOIN B;`}</code>
+                    <code>{q12refJAVA}</code>
                   </pre>
                 </div>
                 <div className="code-col">
@@ -994,9 +947,7 @@ SELECT * FROM A CROSS JOIN B;`}</code>
                     SELF JOIN — table joined with itself
                   </div>
                   <pre className="code-panel">
-                    <code>{`-- Find managers for employees
-SELECT E1.name, E2.name
-FROM Emp E1 JOIN Emp E2 ON E1.mgr = E2.id;`}</code>
+                    <code>{q12refPY18}</code>
                   </pre>
                 </div>
               </div>
@@ -1023,14 +974,7 @@ FROM Emp E1 JOIN Emp E2 ON E1.mgr = E2.id;`}</code>
                 <div className="approach-panel active" id="q15-ref">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- 1. Create a view to hide salaries and complex joins
-CREATE VIEW PublicEmployeeList AS
-SELECT e.emp_id, e.name, d.department_name
-FROM Employees e
-JOIN Departments d ON e.dept_id = d.id;
-
--- 2. Query it simply
-SELECT * FROM PublicEmployeeList;`}</code>
+                      <code>{q15refPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -1123,37 +1067,14 @@ SELECT * FROM PublicEmployeeList;`}</code>
                 <div className="approach-panel active" id="q17-count">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- employees has 8 rows; Priya's dept_id is NULL
-
-SELECT COUNT(*)                 FROM employees;  -- 8  (counts rows)
-SELECT COUNT(dept_id)           FROM employees;  -- 7  (skips NULLs)
-SELECT COUNT(DISTINCT dept_id)  FROM employees;  -- 3  (10, 20, 30)
-
--- The classic reporting bug:
-SELECT d.dept_name, COUNT(*) AS staff
-FROM departments d
-LEFT JOIN employees e ON d.dept_id = e.dept_id
-GROUP BY d.dept_name;
--- Legal returns 1, not 0 — COUNT(*) counted the NULL-padded row.
--- Fix: COUNT(e.emp_id), which ignores the NULL.`}</code>
+                      <code>{q17countPY}</code>
                     </pre>
                   </div>
                 </div>
                 <div className="approach-panel" id="q17-null">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Every aggregate except COUNT(*) ignores NULL inputs.
-
-SELECT AVG(salary) FROM employees;
--- Sums the 8 non-null salaries and divides by 8.
-
--- But if 2 of 8 salaries were NULL, AVG divides by 6, not 8.
--- "Average of the known values" is rarely what the business meant.
-SELECT AVG(COALESCE(salary, 0)) FROM employees;  -- treat unknown as 0
-
--- SUM over zero rows is NULL, not 0 — this breaks dashboards:
-SELECT COALESCE(SUM(amount), 0) AS revenue
-FROM sales WHERE region = 'East';   -- no East rows -> 0, not NULL`}</code>
+                      <code>{q17nullPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -1245,51 +1166,14 @@ FROM sales WHERE region = 'East';   -- no East rows -> 0, not NULL`}</code>
                 <div className="approach-panel active" id="q19-onwhere">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Filter in ON: applied BEFORE padding -> 8 rows, LEFT JOIN intact
-SELECT e.name, d.dept_name
-FROM employees e
-LEFT JOIN departments d
-  ON e.dept_id = d.dept_id AND d.city = 'Mumbai';
-
--- Filter in WHERE: applied AFTER padding -> 3 rows
--- The padded rows have d.city = NULL, NULL = 'Mumbai' is UNKNOWN,
--- so WHERE drops them and the LEFT JOIN silently became an INNER JOIN.
-SELECT e.name, d.dept_name
-FROM employees e
-LEFT JOIN departments d ON e.dept_id = d.dept_id
-WHERE d.city = 'Mumbai';
-
--- Rule of thumb:
---   ON    = how the tables relate
---   WHERE = which final rows you want
--- On an INNER JOIN the two are interchangeable. On an OUTER join
--- they are completely different queries.`}</code>
+                      <code>{q19onwherePY}</code>
                     </pre>
                   </div>
                 </div>
                 <div className="approach-panel" id="q19-fanout">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- A join is not "lookup", it is a filtered cartesian product.
--- If the right side matches N times, the left row is DUPLICATED N times.
-
-SELECT e.name, SUM(e.salary)   -- WRONG
-FROM employees e
-JOIN sales s ON e.emp_id = s.emp_id
-GROUP BY e.name;
--- Meera has 2 sales, so her salary is counted TWICE.
-
--- Fix 1: aggregate before joining (derived table)
-SELECT e.name, e.salary, t.deals
-FROM employees e
-JOIN (SELECT emp_id, COUNT(*) AS deals
-      FROM sales GROUP BY emp_id) t
-  ON t.emp_id = e.emp_id;
-
--- Fix 2: don't join at all, use a scalar subquery
-SELECT e.name, e.salary,
-       (SELECT COUNT(*) FROM sales s WHERE s.emp_id = e.emp_id) AS deals
-FROM employees e;`}</code>
+                      <code>{q19fanoutPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -1354,89 +1238,21 @@ FROM employees e;`}</code>
                 <div className="approach-panel active" id="q20-ranks">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Salaries: 95000, 81000, 72000, 72000, 69000, 64000, 58000, 58000
---                                 ^^^^^ tie          ^^^^^ tie
-
-SELECT name, salary,
-       ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num,
-       RANK()       OVER (ORDER BY salary DESC) AS rnk,
-       DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rnk
-FROM employees;
-
---  salary | row_num | rnk | dense_rnk
---  95000  |    1    |  1  |     1
---  81000  |    2    |  2  |     2
---  72000  |    3    |  3  |     3     <- tie
---  72000  |    4    |  3  |     3     <- tie
---  69000  |    5    |  5  |     4     <- RANK skipped 4
---  64000  |    6    |  6  |     5
---  58000  |    7    |  7  |     6     <- tie
---  58000  |    8    |  7  |     6     <- tie
-
--- ROW_NUMBER : always 1..N, ties broken arbitrarily. Use for pagination
---              and de-duplication.
--- RANK       : ties share a rank, then the next rank JUMPS. Use for
---              leaderboards ("joint 3rd, nobody is 4th").
--- DENSE_RANK : ties share a rank, next rank CONTINUES. Use for
---              "top 3 distinct salaries".`}</code>
+                      <code>{q20ranksPY}</code>
                     </pre>
                   </div>
                 </div>
                 <div className="approach-panel" id="q20-frame">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Same function. Same partition. Completely different answers.
-
-SELECT region, quarter, amount,
-       SUM(amount) OVER (PARTITION BY region)                  AS region_total,
-       SUM(amount) OVER (PARTITION BY region ORDER BY quarter) AS running_total
-FROM sales;
-
--- No ORDER BY inside OVER:
---   frame defaults to the WHOLE partition -> a constant group total.
--- With ORDER BY inside OVER:
---   frame defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
---   -> a running total.
-
--- Adding ORDER BY to get "sorted output" silently turns your group
--- total into a running total. This is the #1 window-function bug.
-
--- Be explicit when it matters:
-SUM(amount) OVER (PARTITION BY region ORDER BY quarter
-                  ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
-
--- RANGE vs ROWS also differs on ties: RANGE includes all peer rows
--- with the same ORDER BY value, ROWS counts physical rows.`}</code>
+                      <code>{q20framePY}</code>
                     </pre>
                   </div>
                 </div>
                 <div className="approach-panel" id="q20-vs">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Goal: show each employee next to their department average.
-
--- With GROUP BY you must aggregate, then join back:
-SELECT e.name, e.salary, a.avg_salary
-FROM employees e
-JOIN (SELECT dept_id, AVG(salary) AS avg_salary
-      FROM employees GROUP BY dept_id) a
-  ON a.dept_id = e.dept_id;
-
--- With a window function it is one pass and no join:
-SELECT name, salary,
-       AVG(salary) OVER (PARTITION BY dept_id) AS avg_salary
-FROM employees;
-
---   GROUP BY  : N rows -> 1 row per group   (detail is LOST)
---   OVER (..) : N rows -> N rows            (detail is KEPT)
-
--- You cannot filter on a window function in WHERE or HAVING,
--- because windows are computed AFTER both. Wrap it instead:
-SELECT * FROM (
-  SELECT name, dept_id,
-         ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) rn
-  FROM employees
-) t WHERE rn = 1;`}</code>
+                      <code>{q20vsPY}</code>
                     </pre>
                   </div>
                 </div>
@@ -1505,85 +1321,21 @@ SELECT * FROM (
                 <div className="approach-panel active" id="q21-where">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- 1. SELECT list -> must return exactly ONE row and ONE column
-SELECT name,
-       (SELECT dept_name FROM departments d
-        WHERE d.dept_id = e.dept_id) AS dept
-FROM employees e;
-
--- 2. WHERE with a comparison -> scalar
-SELECT name FROM employees
-WHERE salary > (SELECT AVG(salary) FROM employees);
-
--- 3. WHERE with IN / ANY / ALL -> one column, many rows
-SELECT name FROM employees
-WHERE dept_id IN (SELECT dept_id FROM departments WHERE city = 'Pune');
-
--- 4. WHERE with EXISTS -> any shape, only existence matters
-SELECT name FROM employees e
-WHERE EXISTS (SELECT 1 FROM sales s WHERE s.emp_id = e.emp_id);
-
--- 5. FROM -> a full table, and it MUST be aliased
-SELECT t.dept_id, t.headcount
-FROM (SELECT dept_id, COUNT(*) AS headcount
-      FROM employees GROUP BY dept_id) t
-WHERE t.headcount > 1;`}</code>
+                      <code>{q21wherePY}</code>
                     </pre>
                   </div>
                 </div>
                 <div className="approach-panel" id="q21-notin">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- Find employees who have never made a sale.
-
--- NOT EXISTS: correct, and the one to default to.
-SELECT name FROM employees e
-WHERE NOT EXISTS (SELECT 1 FROM sales s WHERE s.emp_id = e.emp_id);
--- -> Asha, Arjun, Divya, Priya
-
--- NOT IN: correct ONLY while the subquery never returns NULL.
-SELECT name FROM employees e
-WHERE e.emp_id NOT IN (SELECT emp_id FROM sales);
--- -> same answer here, because sales.emp_id has no NULLs.
-
--- Now imagine ONE row in sales had emp_id = NULL:
---   emp_id NOT IN (2, 3, NULL)
---   => emp_id <> 2 AND emp_id <> 3 AND emp_id <> NULL
---   => TRUE AND TRUE AND UNKNOWN
---   => UNKNOWN  -> the row is dropped
--- Every row is dropped. The query returns ZERO rows, silently.
-
--- NOT EXISTS uses row-existence, not value comparison,
--- so NULLs cannot poison it. Prefer it unconditionally.`}</code>
+                      <code>{q21notinPY}</code>
                     </pre>
                   </div>
                 </div>
                 <div className="approach-panel" id="q21-cte">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`-- A CTE is a named subquery written before the query that uses it.
--- Same execution, far better readability — and it can be reused.
-
--- Nested subqueries: read inside-out, each level re-stated
-SELECT d.dept_name, t.avg_salary
-FROM (SELECT dept_id, AVG(salary) AS avg_salary
-      FROM employees GROUP BY dept_id) t
-JOIN departments d ON d.dept_id = t.dept_id
-WHERE t.avg_salary > 60000;
-
--- Same thing as a CTE: read top-down
-WITH dept_avg AS (
-    SELECT dept_id, AVG(salary) AS avg_salary
-    FROM employees
-    GROUP BY dept_id
-)
-SELECT d.dept_name, a.avg_salary
-FROM dept_avg a
-JOIN departments d ON d.dept_id = a.dept_id
-WHERE a.avg_salary > 60000;
-
--- A derived table can only be used once. A CTE can be referenced
--- many times in the same statement, and can be RECURSIVE.`}</code>
+                      <code>{q21ctePY}</code>
                     </pre>
                   </div>
                 </div>

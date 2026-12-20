@@ -10,6 +10,7 @@ interface Flake {
   speed: number;
   drift: number;
   sway: number;
+  windFactor: number;
   phase: number;
   alpha: number;
   star: boolean;
@@ -23,8 +24,9 @@ function createFlake(width: number, height: number, randomY = true): Flake {
     y: randomY ? Math.random() * height : -10,
     radius,
     speed: 10 + Math.random() * 22,
-    drift: -6 + Math.random() * 12,
-    sway: 8 + Math.random() * 16,
+    drift: -8 + Math.random() * 16,
+    sway: 10 + Math.random() * 18,
+    windFactor: 0.5 + Math.random() * 1.1,
     phase: Math.random() * Math.PI * 2,
     alpha: 0.1 + Math.random() * 0.2,
     star,
@@ -52,6 +54,7 @@ export default function Snowfall() {
     let flakes: Flake[] = [];
     let rafId = 0;
     let lastTime = performance.now();
+    let elapsed = 0;
 
     const resize = () => {
       width = window.innerWidth;
@@ -68,15 +71,29 @@ export default function Snowfall() {
 
     const draw = (dt: number) => {
       const dark = document.documentElement.classList.contains("dark");
+      elapsed += dt;
+      // Two slow waves make gusts that change both strength and direction.
+      const gust =
+        Math.sin(elapsed * 0.55) * 0.65 + Math.sin(elapsed * 0.21 + 1.7) * 0.35;
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = dark ? "#ffffff" : "#64748b";
 
       for (const flake of flakes) {
         if (!reduceMotion) {
-          flake.phase += dt * (0.55 + flake.radius * 0.12);
-          flake.y += flake.speed * dt;
-          flake.x +=
-            (flake.drift + Math.sin(flake.phase) * flake.sway * 0.35) * dt;
+          flake.phase += dt * (0.8 + flake.radius * 0.2);
+          // Horizontal velocity only: y always increases, so snow still
+          // falls from the top and never travels upward.
+          const turbulence =
+            Math.sin(elapsed * 1.3 + flake.y * 0.015 + flake.phase) * 9;
+          const flutter = Math.sin(elapsed * 2.1 + flake.phase * 2.7) * 6;
+          const vx =
+            flake.drift +
+            Math.sin(flake.phase) * flake.sway +
+            gust * 42 * flake.windFactor +
+            turbulence +
+            flutter;
+          flake.x += vx * dt;
+          flake.y += flake.speed * (1 + Math.max(0, gust) * 0.2) * dt;
           if (flake.y > height + 8) {
             flake.y = -8;
             flake.x = Math.random() * width;

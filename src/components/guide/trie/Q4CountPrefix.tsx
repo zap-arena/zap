@@ -3,6 +3,8 @@ import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { countPrefixApproaches } from "../trieBasicVisualizations";
 
+import { q4Approach1Java, q4Approach1Python, q4Approach2Java, q4Approach2Python } from "./data";
+
 export default function Q4CountPrefix() {
   return (
     <section className="question" id="q4">
@@ -50,88 +52,11 @@ export default function Q4CountPrefix() {
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    int count = 0;
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        current.count++;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-            current.count++;
-        }
-        current.isEndOfWord = true;
-    }
-
-    public int countWordsWithPrefix(String prefix) {
-        TrieNode current = root;
-        for (char ch : prefix.toCharArray()) {
-            if (!current.children.containsKey(ch)) return 0;
-            current = current.children.get(ch);
-        }
-        return current.count;
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        trie.insert("ape");
-        trie.insert("bat");
-        System.out.println(trie.countWordsWithPrefix("ap")); // 3
-        System.out.println(trie.countWordsWithPrefix("b"));  // 1
-    }
-}`}
+            code={q4Approach1Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.count = 0
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        current.count += 1
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-            current.count += 1
-        current.is_end_of_word = True
-
-    def countWordsWithPrefix(self, prefix):
-        current = self.root
-        for char in prefix:
-            if char not in current.children:
-                return 0
-            current = current.children[char]
-        return current.count
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    trie.insert("ape")
-    trie.insert("bat")
-    print(trie.countWordsWithPrefix("ap"))  # 3
-    print(trie.countWordsWithPrefix("b"))   # 1`}
+            code={q4Approach1Python}
           />
         </div>
       </div>
@@ -149,96 +74,11 @@ if __name__ == "__main__":
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-        }
-        current.isEndOfWord = true;
-    }
-
-    public int countWordsWithPrefix(String prefix) {
-        TrieNode current = root;
-        for (char ch : prefix.toCharArray()) {
-            if (!current.children.containsKey(ch)) return 0;
-            current = current.children.get(ch);
-        }
-        return countEnds(current);
-    }
-
-    private int countEnds(TrieNode current) {
-        int total = current.isEndOfWord ? 1 : 0;
-        for (TrieNode child : current.children.values()) {
-            total += countEnds(child);
-        }
-        return total;
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        trie.insert("ape");
-        trie.insert("bat");
-        System.out.println(trie.countWordsWithPrefix("ap")); // 3
-        System.out.println(trie.countWordsWithPrefix("b"));  // 1
-    }
-}`}
+            code={q4Approach2Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-        current.is_end_of_word = True
-
-    def countWordsWithPrefix(self, prefix):
-        current = self.root
-        for char in prefix:
-            if char not in current.children:
-                return 0
-            current = current.children[char]
-        return self._count_ends(current)
-
-    def _count_ends(self, current):
-        total = 1 if current.is_end_of_word else 0
-        for child in current.children.values():
-            total += self._count_ends(child)
-        return total
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    trie.insert("ape")
-    trie.insert("bat")
-    print(trie.countWordsWithPrefix("ap"))  # 3
-    print(trie.countWordsWithPrefix("b"))   # 1`}
+            code={q4Approach2Python}
           />
         </div>
       </div>

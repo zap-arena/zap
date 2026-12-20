@@ -12,7 +12,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FEATURES } from "../config/features";
 import { useChristmasSeason } from "../lib/christmas";
 import { useAuth } from "../store/auth";
-import ChristmasBanner from "./ChristmasBanner";
 import SnowfallToggle from "./SnowfallToggle";
 import ThemeColorPicker from "./ThemeColorPicker";
 import ThemeToggle from "./ThemeToggle";
@@ -28,13 +27,20 @@ import {
 } from "./ui/dropdown-menu";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "./ui/sheet";
 
-const NAV_LINKS = [
+interface NavLink {
+  to: string;
+  label: string;
+  badge?: string;
+  external?: boolean;
+}
+
+const NAV_LINKS: NavLink[] = [
   { to: "/", label: "Home" },
   { to: "/curriculum/dsa", label: "Courses" },
   ...(FEATURES.designSystems.showCourse
     ? [{ to: "/design-systems", label: "Design Systems", badge: "NEW" }]
     : []),
-  { to: "/contests", label: "Contests" },
+  { to: "https://run.codezap.in", label: "Contests", external: true },
   { to: "/quizzes", label: "Quizzes" },
   { to: "/codewar", label: "CodeWar", badge: "NEW" },
 ];
@@ -67,7 +73,6 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full shrink-0">
-      <ChristmasBanner active={christmas} />
       <nav
         className={`relative h-16 md:h-20 flex items-center px-4 sm:px-6 lg:px-10 gap-3 sm:gap-6 transition-colors duration-300 ${
           christmas ? "christmas-nav-active" : ""
@@ -96,7 +101,26 @@ export default function Navbar() {
         <div className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-8">
           {NAV_LINKS.map((link) => {
             const active = isNavActive(link.to);
-            return (
+            return link.external ? (
+              <a
+                key={link.to}
+                href={link.to}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-lg ${
+                  active
+                    ? "text-foreground font-bold bg-primary/10 border border-primary/25"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {link.label}
+                {link.badge && (
+                  <span className="text-[10px] font-bold bg-emerald-400/20 text-emerald-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                    {link.badge}
+                  </span>
+                )}
+              </a>
+            ) : (
               <Link
                 key={link.to}
                 to={link.to}
@@ -231,7 +255,27 @@ export default function Navbar() {
               <div className="flex flex-col gap-1 mt-8">
                 {NAV_LINKS.map((link) => {
                   const active = isNavActive(link.to);
-                  return (
+                  return link.external ? (
+                    <SheetClose asChild key={link.to}>
+                      <a
+                        href={link.to}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`flex items-center gap-2 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
+                          active
+                            ? "bg-primary/15 text-foreground font-bold border border-primary/30"
+                            : "text-foreground hover:bg-secondary"
+                        }`}
+                      >
+                        {link.label}
+                        {link.badge && (
+                          <span className="text-[10px] font-bold bg-emerald-400/20 text-emerald-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                            {link.badge}
+                          </span>
+                        )}
+                      </a>
+                    </SheetClose>
+                  ) : (
                     <SheetClose asChild key={link.to}>
                       <Link
                         to={link.to}

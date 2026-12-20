@@ -260,6 +260,14 @@ export default function HomeHeroSection() {
           >
             Explore Programs
           </button>
+          <a
+            href="https://run.codezap.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-3.5 rounded-xl border border-foreground/20 text-foreground font-bold text-base hover:bg-foreground/5 transition-all duration-200"
+          >
+            Join Contests
+          </a>
         </div>
       </div>
 

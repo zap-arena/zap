@@ -3,6 +3,8 @@ import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { searchWordApproaches } from "../trieBasicVisualizations";
 
+import { q2Approach1Java, q2Approach1Python, q2Approach2Java, q2Approach2Python } from "./data";
+
 export default function Q2SearchWord() {
   return (
     <section className="question" id="q2">
@@ -51,78 +53,11 @@ export default function Q2SearchWord() {
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-        }
-        current.isEndOfWord = true;
-    }
-
-    public boolean search(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) return false;
-            current = current.children.get(ch);
-        }
-        return current.isEndOfWord;
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        System.out.println(trie.search("app")); // true
-        System.out.println(trie.search("ap"));  // false
-    }
-}`}
+            code={q2Approach1Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-        current.is_end_of_word = True
-
-    def search(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                return False
-            current = current.children[char]
-        return current.is_end_of_word
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    print(trie.search("app"))  # True
-    print(trie.search("ap"))   # False`}
+            code={q2Approach1Python}
           />
         </div>
       </div>
@@ -140,85 +75,11 @@ if __name__ == "__main__":
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-        }
-        current.isEndOfWord = true;
-    }
-
-    public boolean search(String word) {
-        return searchFrom(root, word, 0);
-    }
-
-    private boolean searchFrom(TrieNode current, String word, int index) {
-        if (current == null) return false;
-        if (index == word.length()) return current.isEndOfWord;
-        char ch = word.charAt(index);
-        return searchFrom(current.children.get(ch), word, index + 1);
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        System.out.println(trie.search("app")); // true
-        System.out.println(trie.search("ap"));  // false
-    }
-}`}
+            code={q2Approach2Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-        current.is_end_of_word = True
-
-    def search(self, word):
-        return self._search_from(self.root, word, 0)
-
-    def _search_from(self, current, word, index):
-        if current is None:
-            return False
-        if index == len(word):
-            return current.is_end_of_word
-        char = word[index]
-        return self._search_from(
-            current.children.get(char), word, index + 1
-        )
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    print(trie.search("app"))  # True
-    print(trie.search("ap"))   # False`}
+            code={q2Approach2Python}
           />
         </div>
       </div>

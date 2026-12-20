@@ -1,37 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CONCEPT_STORIES } from "@/data/conceptStories";
 import { soundEffects } from "@/lib/soundEffects";
+import FullscreenButton from "../FullscreenButton";
+import { useElementFullscreen } from "../useElementFullscreen";
+import {
+  numberOfIslandsCode,
+  numberOfIslandsPresets,
+} from "./data";
 
-const PYTHON_CODE = `def numIslands(grid):
-    if not grid:
-        return 0
-    m, n = len(grid), len(grid[0])
-    count = 0
-
-    def dfs(i, j):
-        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] != '1':
-            return
-        grid[i][j] = '0'  # mark visited
-        dfs(i + 1, j)
-        dfs(i - 1, j)
-        dfs(i, j + 1)
-        dfs(i, j - 1)
-
-    for i in range(m):
-        for j in range(n):
-            if grid[i][j] == '1':
-                count += 1
-                dfs(i, j)
-    return count`.split("\n");
-
-const PRESETS: Record<string, string[]> = {
-  "Example 1: one island": ["11110", "11010", "11000", "00000"],
-  "Example 2: three islands": ["11000", "11000", "00100", "00011"],
-  "Diagonals don’t connect": ["10101", "01010", "10101", "01010"],
-  "Snake shape": ["11100", "00100", "01110", "01000", "01111"],
-};
-
-const PRESET_KEYS = Object.keys(PRESETS);
+const PRESET_KEYS = Object.keys(numberOfIslandsPresets);
 
 const DIRS: [number, number, number, string][] = [
   [1, 0, 10, "down"],
@@ -204,13 +181,18 @@ export default function NumberOfIslandsVisualizer() {
     PRESET_KEYS[0] ?? "Example 1: one island",
   );
   const [baseGrid, setBaseGrid] = useState<string[][]>(() =>
-    (PRESETS[PRESET_KEYS[0] ?? "Example 1: one island"] ?? []).map((r) =>
+    (numberOfIslandsPresets[PRESET_KEYS[0] ?? "Example 1: one island"] ?? []).map((r) =>
       r.split(""),
     ),
   );
   const [stepIdx, setStepIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(5);
+  const {
+    ref: rootRef,
+    isFullscreen,
+    toggle: toggleFullscreen,
+  } = useElementFullscreen<HTMLDivElement>();
   const [activeBeat, setActiveBeat] = useState<number | null>(2);
 
   const story = CONCEPT_STORIES["number-of-islands"];
@@ -292,6 +274,7 @@ export default function NumberOfIslandsVisualizer() {
 
   return (
     <div
+      ref={rootRef}
       onKeyDown={handleKeyDown}
       className="my-5 space-y-4 rounded-xl border border-border bg-card/70 p-4 text-card-foreground shadow-sm"
     >
@@ -500,6 +483,11 @@ export default function NumberOfIslandsVisualizer() {
               >
                 Restart
               </button>
+              <FullscreenButton
+                active={isFullscreen}
+                onClick={() => void toggleFullscreen()}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card hover:border-primary px-3 py-1.5 text-xs font-semibold cursor-pointer"
+              />
             </div>
 
             {/* Scrubber */}
@@ -530,7 +518,7 @@ export default function NumberOfIslandsVisualizer() {
                   onChange={(e) => {
                     const key = e.target.value;
                     setPresetName(key);
-                    const chosen = PRESETS[key];
+                    const chosen = numberOfIslandsPresets[key];
                     if (chosen) loadRows(chosen);
                   }}
                   className="rounded-md border border-border bg-card text-foreground px-2 py-1 text-xs font-semibold cursor-pointer"
@@ -622,15 +610,15 @@ export default function NumberOfIslandsVisualizer() {
               Line {current.line + 1}
             </span>
           </div>
-          <pre className="rounded-lg bg-slate-950 text-slate-200 py-2.5 overflow-x-auto font-mono text-[12.5px] leading-[1.65]">
-            {PYTHON_CODE.map((codeLine, idx) => {
+          <pre className="rounded-lg bg-[hsl(var(--secondary))] text-foreground py-2.5 overflow-x-auto font-mono text-[12.5px] leading-[1.65]">
+            {numberOfIslandsCode.map((codeLine, idx) => {
               const active = idx === current.line;
               return (
                 <div
                   key={`${idx}-${codeLine}`}
                   className={`px-3 whitespace-pre border-l-4 transition-colors ${
                     active
-                      ? "bg-amber-400/20 border-l-amber-400 text-amber-100 font-semibold"
+                      ? "bg-amber-400/20 border-l-amber-400 font-semibold"
                       : "border-l-transparent"
                   }`}
                 >

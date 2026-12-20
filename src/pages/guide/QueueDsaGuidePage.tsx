@@ -10,6 +10,8 @@ import {
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { q1bruteJAVA, q1brutePY, q1optJAVA, q1optPY, q2bruteJAVA, q2brutePY, q2optJAVA, q2optPY, q3bruteJAVA, q3brutePY, q3optJAVA, q3optPY, q4bruteJAVA, q4brutePY, q4optJAVA, q4optPY, q5bruteJAVA, q5brutePY, q5optJAVA, q5optPY } from "../../data/QueueDsaGuidePageCode";
+
 export default function QueueDsaGuidePage() {
   useGuideLogic();
   return (
@@ -160,35 +162,13 @@ export default function QueueDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MyQueue {
-    Deque<Integer> in = new ArrayDeque<>();
-    void push(int x) { in.push(x); }
-    int pop() {
-        Deque<Integer> tmp = new ArrayDeque<>();
-        while (in.size() > 1) tmp.push(in.pop());
-        int front = in.pop();
-        while (!tmp.isEmpty()) in.push(tmp.pop());
-        return front;
-    }
-}`}</code>
+                        <code>{q1bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class MyQueue:
-    def __init__(self):
-        self.in_stack = []
-    def push(self, x):
-        self.in_stack.append(x)
-    def pop(self):
-        tmp = []
-        while len(self.in_stack) > 1:
-            tmp.append(self.in_stack.pop())
-        front = self.in_stack.pop()
-        while tmp:
-            self.in_stack.append(tmp.pop())
-        return front`}</code>
+                        <code>{q1brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -202,30 +182,13 @@ export default function QueueDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MyQueue {
-    Deque<Integer> in = new ArrayDeque<>(), out = new ArrayDeque<>();
-    void push(int x) { in.push(x); }
-    int pop() {
-        if (out.isEmpty()) while (!in.isEmpty()) out.push(in.pop());
-        return out.pop();
-    }
-}`}</code>
+                        <code>{q1optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class MyQueue:
-    def __init__(self):
-        self.in_stack = []
-        self.out_stack = []
-    def push(self, x):
-        self.in_stack.append(x)
-    def pop(self):
-        if not self.out_stack:
-            while self.in_stack:
-                self.out_stack.append(self.in_stack.pop())
-        return self.out_stack.pop()`}</code>
+                        <code>{q1optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -282,29 +245,13 @@ export default function QueueDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MovingAverage {
-    List<Integer> readings = new ArrayList<>();
-    int k;
-    double next(int val) {
-        readings.add(val);
-        int from = Math.max(0, readings.size() - k);
-        List<Integer> window = readings.subList(from, readings.size());
-        return window.stream().mapToInt(Integer::intValue).average().orElse(0);
-    }
-}`}</code>
+                        <code>{q2bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class MovingAverage:
-    def __init__(self, k):
-        self.k = k
-        self.readings = []
-    def next(self, val):
-        self.readings.append(val)
-        window = self.readings[-self.k:]
-        return sum(window) / len(window)`}</code>
+                        <code>{q2brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -319,34 +266,13 @@ export default function QueueDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MovingAverage {
-    Queue<Integer> queue = new LinkedList<>();
-    int k; double sum = 0;
-    double next(int val) {
-        queue.add(val);
-        sum += val;
-        if (queue.size() > k) sum -= queue.poll();
-        return sum / queue.size();
-    }
-}`}</code>
+                        <code>{q2optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import deque
-
-class MovingAverage:
-    def __init__(self, k):
-        self.k = k
-        self.queue = deque()
-        self.sum = 0
-    def next(self, val):
-        self.queue.append(val)
-        self.sum += val
-        if len(self.queue) > self.k:
-            self.sum -= self.queue.popleft()
-        return self.sum / len(self.queue)`}</code>
+                        <code>{q2optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -403,30 +329,13 @@ class MovingAverage:
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class FirstUnique {
-    StringBuilder stream = new StringBuilder();
-    Character next(char c) {
-        stream.append(c);
-        for (char ch : stream.toString().toCharArray()) {
-            if (count(stream, ch) == 1) return ch;
-        }
-        return null;
-    }
-}`}</code>
+                        <code>{q3bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class FirstUnique:
-    def __init__(self):
-        self.stream = ""
-    def next(self, c):
-        self.stream += c
-        for ch in self.stream:
-            if self.stream.count(ch) == 1:
-                return ch
-        return None`}</code>
+                        <code>{q3brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -440,33 +349,13 @@ class MovingAverage:
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class FirstUnique {
-    Queue<Character> queue = new LinkedList<>();
-    Map<Character, Integer> count = new HashMap<>();
-    Character next(char c) {
-        count.merge(c, 1, Integer::sum);
-        queue.add(c);
-        while (!queue.isEmpty() && count.get(queue.peek()) > 1) queue.poll();
-        return queue.isEmpty() ? null : queue.peek();
-    }
-}`}</code>
+                        <code>{q3optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import deque, Counter
-
-class FirstUnique:
-    def __init__(self):
-        self.queue = deque()
-        self.count = Counter()
-    def next(self, c):
-        self.count[c] += 1
-        self.queue.append(c)
-        while self.queue and self.count[self.queue[0]] > 1:
-            self.queue.popleft()
-        return self.queue[0] if self.queue else None`}</code>
+                        <code>{q3optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -522,27 +411,13 @@ class FirstUnique:
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int[] maxSlidingWindow(int[] nums, int k) {
-    int n = nums.length;
-    int[] res = new int[n - k + 1];
-    for (int i = 0; i + k <= n; i++) {
-        int m = Integer.MIN_VALUE;
-        for (int j = i; j < i + k; j++) m = Math.max(m, nums[j]);
-        res[i] = m;
-    }
-    return res;
-}`}</code>
+                        <code>{q4bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def max_sliding_window(nums, k):
-    n = len(nums)
-    res = []
-    for i in range(n - k + 1):
-        res.append(max(nums[i:i + k]))
-    return res`}</code>
+                        <code>{q4brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -556,37 +431,13 @@ class FirstUnique:
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public int[] maxSlidingWindow(int[] nums, int k) {
-    int n = nums.length;
-    int[] res = new int[n - k + 1];
-    Deque<Integer> dq = new ArrayDeque<>();
-    for (int i = 0; i < n; i++) {
-        while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) dq.pollLast();
-        dq.addLast(i);
-        if (dq.peekFirst() <= i - k) dq.pollFirst();
-        if (i >= k - 1) res[i - k + 1] = nums[dq.peekFirst()];
-    }
-    return res;
-}`}</code>
+                        <code>{q4optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`from collections import deque
-
-def max_sliding_window(nums, k):
-    dq = deque()  # indices, decreasing values
-    res = []
-    for i, x in enumerate(nums):
-        while dq and nums[dq[-1]] <= x:
-            dq.pop()
-        dq.append(i)
-        if dq[0] <= i - k:
-            dq.popleft()
-        if i >= k - 1:
-            res.append(nums[dq[0]])
-    return res`}</code>
+                        <code>{q4optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -642,39 +493,13 @@ def max_sliding_window(nums, k):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MyCircularQueue {
-    List<Integer> arr = new ArrayList<>();
-    int capacity;
-    boolean enqueue(int x) {
-        if (arr.size() >= capacity) return false;
-        arr.add(x);
-        return true;
-    }
-    boolean dequeue() {
-        if (arr.isEmpty()) return false;
-        arr.remove(0); // shifts every remaining element
-        return true;
-    }
-}`}</code>
+                        <code>{q5bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class MyCircularQueue:
-    def __init__(self, capacity):
-        self.arr = []
-        self.capacity = capacity
-    def enqueue(self, x):
-        if len(self.arr) >= self.capacity:
-            return False
-        self.arr.append(x)
-        return True
-    def dequeue(self):
-        if not self.arr:
-            return False
-        self.arr.pop(0)  # O(n) shift
-        return True`}</code>
+                        <code>{q5brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -688,46 +513,13 @@ def max_sliding_window(nums, k):
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`class MyCircularQueue {
-    int[] buf; int head = 0, tail = 0, size = 0, capacity;
-    MyCircularQueue(int k) { capacity = k; buf = new int[k]; }
-    boolean enqueue(int x) {
-        if (size == capacity) return false;
-        buf[tail] = x;
-        tail = (tail + 1) % capacity;
-        size++;
-        return true;
-    }
-    boolean dequeue() {
-        if (size == 0) return false;
-        head = (head + 1) % capacity;
-        size--;
-        return true;
-    }
-}`}</code>
+                        <code>{q5optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`class MyCircularQueue:
-    def __init__(self, k):
-        self.buf = [0] * k
-        self.capacity = k
-        self.head = self.tail = self.size = 0
-    def enqueue(self, x):
-        if self.size == self.capacity:
-            return False
-        self.buf[self.tail] = x
-        self.tail = (self.tail + 1) % self.capacity
-        self.size += 1
-        return True
-    def dequeue(self):
-        if self.size == 0:
-            return False
-        self.head = (self.head + 1) % self.capacity
-        self.size -= 1
-        return True`}</code>
+                        <code>{q5optPY}</code>
                       </pre>
                     </div>
                   </div>

@@ -11,12 +11,36 @@ Use this skill when writing Python backend code in `api/`.
 
 ## Architecture & Conventions
 
-- **Entrypoint**: `api/index.py`
-- **Route Modules**: `api/routers/*.py` (e.g. `auth.py`, `contests.py`, `problems.py`, `submissions.py`, `execute.py`).
-- **ORM Models**: `api/models.py` (SQLAlchemy declarative models).
-- **Schemas**: `api/schemas.py` (Pydantic validation models).
-- **Serializers**: `api/serializers.py` (translates Python `snake_case` models into frontend `camelCase` JSON).
-- **Execution Judge**: `api/piston_service.py` (outbound HTTP to Piston remote code executor).
+- **Entrypoint**: `api/index.py` — loads `.env` before env-dependent imports,
+  CORS, an in-process rate limiter on `execute` (the `/code/run` + `/submissions`
+  scope), `create_all` on startup, admin bootstrap, and mounts all routers in this
+  order: `auth`, `problems`, `contests`, `submissions`, `admin`, `profile`,
+  `public`, `quizzes`, `design_scenarios`, `presence`.
+- **Route Modules**: `api/routers/*.py`:
+  - `auth.py` — register/login/me (registration always `user`)
+  - `problems.py` — public list/detail, admin CRUD, server-side search, ZIP import
+  - `contests.py` — contest lifecycle, leaderboards, drafts, admin CRUD/publish/results/notifications
+  - `submissions.py` — `/code/run` (unscored) and `/submissions` (judged)
+  - `admin.py` — statistics, submissions/logs/users, results export (CSV/XLSX), analytics, progressive analytics
+  - `profile.py` — `/me/profile` aggregates
+  - `public.py` — `/public/home` landing snapshot
+  - `quizzes.py` — quiz list/create/submit/leaderboard (client-graded)
+  - `design_scenarios.py` — user system-design scenarios (public/private CRUD)
+  - `presence.py` — heartbeat/leave/online count (no prefix; full `/api/presence/...` paths)
+- **ORM Models**: `api/models.py` — users, problems, problem_stages, test_cases,
+  contests, contest_moderators, contest_problems, contest_participants,
+  contest_chain_progress, code_drafts, submissions, submission_test_results,
+  contest_activity_logs, contest_notifications, rate_limits, execution_logs,
+  quizzes, quiz_questions, quiz_submissions, design_scenarios, active_presence.
+- **Schemas**: `api/schemas.py` (Pydantic, camelCase wire names).
+- **Serializers**: `api/serializers.py` (ORM → camelCase, hidden-case privacy).
+- **Execution Judge**: `api/piston_service.py` (outbound HTTP to Piston, ring
+  failover/retries, language→filename mapping).
+- **Scoring**: `api/scoring.py` (`run_public`, `run_samples`, `judge_submission`,
+  `compute_problem_score`).
+- **Importer**: `api/problem_import.py` (ZIP parsing + security limits).
+- **Rate limiting**: `api/rate_limit.py` — DB-backed fixed window, hashed
+  identities, probabilistic sweep, in-memory fallback when DB is unavailable.
 
 ## Critical Rules:
 
@@ -42,3 +66,19 @@ Use this skill when writing Python backend code in `api/`.
    source .venv/bin/activate
    uvicorn index:app --reload --port 8000
    ```
+
+## Domain gotchas
+
+Cross-domain details are owned by their skills; this is the index:
+
+- Quizzes are client-graded, reads include `correctOptionIndex`, one submission per user, hard delete → `quizzes`.
+- Contest scoring, late submissions, progressive 90% unlock, 3s cooldown, proctoring/locks → `contest-arena`.
+- Schema/migrations (`create_all` tables only, one Alembic revision) → `db-schema`.
+- Backend test scripts vs pytest and which need a live API/judge → `verification`.
+
+Backend-specific facts worth knowing immediately:
+
+- **Moderators are cosmetic**: `ContestModerator` rows exist but every admin route still checks `require_admin`.
+- **Presence** is a 60s TTL heartbeat in `active_presence` with an in-memory fallback; counts are approximate and per-process when the DB is down.
+- **Rate limiting is disabled by default**: `api/index.py` hardcodes `_RATE_LIMIT_ENABLED = False` (the env-var read is commented out), despite `api/rate_limit.py` and `load_test.py` assuming it is active.
+- `local_piston.py` is an unsandboxed local-only judge stub — never expose it.

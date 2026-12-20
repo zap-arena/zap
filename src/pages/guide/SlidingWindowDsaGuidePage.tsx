@@ -14,6 +14,8 @@ import {
 } from "../../components/guide/slidingWindowVisualizations";
 import Navbar from "../../components/Navbar";
 import ConceptStoryDeck from "../../components/guide/ConceptStoryDeck";
+import { SlidingWindow0Java, SlidingWindow10Java, SlidingWindow11Py, SlidingWindow12Java, SlidingWindow13Py, SlidingWindow14Java, SlidingWindow15Py, SlidingWindow16Java, SlidingWindow17Py, SlidingWindow18Java, SlidingWindow19Py, SlidingWindow1Py, SlidingWindow20Java, SlidingWindow21Py, SlidingWindow22Java, SlidingWindow23Py, SlidingWindow24, SlidingWindow25Java, SlidingWindow26Py, SlidingWindow27Java, SlidingWindow28Py, SlidingWindow29, SlidingWindow2Java, SlidingWindow30Java, SlidingWindow31Py, SlidingWindow32Java, SlidingWindow33Py, SlidingWindow34Java, SlidingWindow35Py, SlidingWindow36Java, SlidingWindow37Py, SlidingWindow38Java, SlidingWindow39Py, SlidingWindow3Py, SlidingWindow40Java, SlidingWindow41Py, SlidingWindow42Java, SlidingWindow43Py, SlidingWindow44Java, SlidingWindow45Py, SlidingWindow4Java, SlidingWindow5Py, SlidingWindow6Java, SlidingWindow7Py, SlidingWindow8Java, SlidingWindow9Py } from "../../data/htmlCodeBlocks";
+
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 import { FEATURES } from "../../config/features";
 
@@ -215,8 +217,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-fixed-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="tp">int</span> windowSum = 0;\n<span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; k; i++) windowSum += arr[i];   <span class="cm">// build the first window</span>\n<span class="tp">int</span> best = windowSum;\n<span class="kw">for</span> (<span class="tp">int</span> i = k; i &lt; arr.length; i++) {\n    windowSum += arr[i] - arr[i - k];   <span class="cm">// slide: add the new element, drop the old one</span>\n    best = Math.max(best, windowSum);\n}',
+                            __html: SlidingWindow0Java,
                           }}
                         ></code>
                       </pre>
@@ -226,8 +227,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-fixed-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              'window_sum = <span class="kw">sum</span>(arr[:k])   <span class="cm"># build the first window</span>\nbest = window_sum\n<span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(k, <span class="kw">len</span>(arr)):\n    window_sum += arr[i] - arr[i - k]   <span class="cm"># slide: add the new element, drop the old one</span>\n    best = <span class="kw">max</span>(best, window_sum)',
+                            __html: SlidingWindow1Py,
                           }}
                         ></code>
                       </pre>
@@ -248,8 +248,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-variable-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="tp">int</span> left = 0;\n<span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; arr.length; right++) {\n    <span class="cm">// expand: bring arr[right] into the window</span>\n    <span class="kw">while</span> (<span class="cm">/* window has broken some rule */</span> <span class="kw">false</span>) {\n        <span class="cm">// shrink: remove arr[left] from the window</span>\n        left++;\n    }\n    <span class="cm">// window [left, right] is valid here \u2014 update the answer</span>\n}',
+                            __html: SlidingWindow2Java,
                           }}
                         ></code>
                       </pre>
@@ -259,8 +258,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="toolkit-variable-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              'left = 0\n<span class="kw">for</span> right <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(arr)):\n    <span class="cm"># expand: bring arr[right] into the window</span>\n    <span class="kw">while</span> <span class="kw">False</span>:  <span class="cm"># replace with: window has broken some rule</span>\n        <span class="cm"># shrink: remove arr[left] from the window</span>\n        left += 1\n    <span class="cm"># window [left, right] is valid here \u2014 update the answer</span>',
+                            __html: SlidingWindow3Py,
                           }}
                         ></code>
                       </pre>
@@ -329,8 +327,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q1-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> maxSumSubarray(<span class="tp">int</span>[] nums, <span class="tp">int</span> k) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="tp">int</span> maxSum = Integer.MIN_VALUE;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt;= n - k; i++) {\n        <span class="tp">int</span> sum = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; i + k; j++) {\n            sum += nums[j];\n        }\n        maxSum = Math.max(maxSum, sum);\n    }\n    <span class="kw">return</span> maxSum;\n}',
+                            __html: SlidingWindow4Java,
                           }}
                         ></code>
                       </pre>
@@ -340,8 +337,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q1-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> max_sum_subarray(nums, k):\n    n = <span class="kw">len</span>(nums)\n    max_sum = <span class="kw">float</span>(<span class="st">\'-inf\'</span>)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n - k + 1):\n        window_sum = <span class="kw">sum</span>(nums[i:i + k])\n        max_sum = <span class="kw">max</span>(max_sum, window_sum)\n    <span class="kw">return</span> max_sum',
+                            __html: SlidingWindow5Py,
                           }}
                         ></code>
                       </pre>
@@ -361,8 +357,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q1-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> maxSumSubarray(<span class="tp">int</span>[] nums, <span class="tp">int</span> k) {\n    <span class="tp">int</span> windowSum = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; k; i++) {\n        windowSum += nums[i];\n    }\n    <span class="tp">int</span> maxSum = windowSum;\n    <span class="kw">for</span> (<span class="tp">int</span> i = k; i &lt; nums.length; i++) {\n        windowSum += nums[i] - nums[i - k];\n        maxSum = Math.max(maxSum, windowSum);\n    }\n    <span class="kw">return</span> maxSum;\n}',
+                            __html: SlidingWindow6Java,
                           }}
                         ></code>
                       </pre>
@@ -372,8 +367,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q1-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> max_sum_subarray(nums, k):\n    window_sum = <span class="kw">sum</span>(nums[:k])\n    max_sum = window_sum\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(k, <span class="kw">len</span>(nums)):\n        window_sum += nums[i] - nums[i - k]\n        max_sum = <span class="kw">max</span>(max_sum, window_sum)\n    <span class="kw">return</span> max_sum',
+                            __html: SlidingWindow7Py,
                           }}
                         ></code>
                       </pre>
@@ -441,8 +435,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q2-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public double</span> findMaxAverage(<span class="tp">int</span>[] nums, <span class="tp">int</span> k) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="tp">double</span> maxAvg = Double.NEGATIVE_INFINITY;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt;= n - k; i++) {\n        <span class="tp">int</span> sum = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; i + k; j++) {\n            sum += nums[j];\n        }\n        maxAvg = Math.max(maxAvg, (<span class="tp">double</span>) sum / k);\n    }\n    <span class="kw">return</span> maxAvg;\n}',
+                            __html: SlidingWindow8Java,
                           }}
                         ></code>
                       </pre>
@@ -452,8 +445,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q2-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> find_max_average(nums, k):\n    n = <span class="kw">len</span>(nums)\n    max_avg = <span class="kw">float</span>(<span class="st">\'-inf\'</span>)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n - k + 1):\n        window_sum = <span class="kw">sum</span>(nums[i:i + k])\n        max_avg = <span class="kw">max</span>(max_avg, window_sum / k)\n    <span class="kw">return</span> max_avg',
+                            __html: SlidingWindow9Py,
                           }}
                         ></code>
                       </pre>
@@ -472,8 +464,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q2-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public double</span> findMaxAverage(<span class="tp">int</span>[] nums, <span class="tp">int</span> k) {\n    <span class="tp">int</span> windowSum = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; k; i++) {\n        windowSum += nums[i];\n    }\n    <span class="tp">int</span> maxSum = windowSum;\n    <span class="kw">for</span> (<span class="tp">int</span> i = k; i &lt; nums.length; i++) {\n        windowSum += nums[i] - nums[i - k];\n        maxSum = Math.max(maxSum, windowSum);\n    }\n    <span class="kw">return</span> (<span class="tp">double</span>) maxSum / k;\n}',
+                            __html: SlidingWindow10Java,
                           }}
                         ></code>
                       </pre>
@@ -483,8 +474,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q2-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> find_max_average(nums, k):\n    window_sum = <span class="kw">sum</span>(nums[:k])\n    max_sum = window_sum\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(k, <span class="kw">len</span>(nums)):\n        window_sum += nums[i] - nums[i - k]\n        max_sum = <span class="kw">max</span>(max_sum, window_sum)\n    <span class="kw">return</span> max_sum / k',
+                            __html: SlidingWindow11Py,
                           }}
                         ></code>
                       </pre>
@@ -552,8 +542,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q3-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> minSubArrayLen(<span class="tp">int</span> target, <span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="tp">int</span> minLen = Integer.MAX_VALUE;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="tp">int</span> sum = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n; j++) {\n            sum += nums[j];\n            <span class="kw">if</span> (sum &gt;= target) {\n                minLen = Math.min(minLen, j - i + 1);\n                <span class="kw">break</span>;\n            }\n        }\n    }\n    <span class="kw">return</span> minLen == Integer.MAX_VALUE ? 0 : minLen;\n}',
+                            __html: SlidingWindow12Java,
                           }}
                         ></code>
                       </pre>
@@ -563,8 +552,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q3-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_sub_array_len(target, nums):\n    n = <span class="kw">len</span>(nums)\n    min_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        total = 0\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, n):\n            total += nums[j]\n            <span class="kw">if</span> total &gt;= target:\n                min_len = <span class="kw">min</span>(min_len, j - i + 1)\n                <span class="kw">break</span>\n    <span class="kw">return</span> 0 <span class="kw">if</span> min_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> min_len',
+                            __html: SlidingWindow13Py,
                           }}
                         ></code>
                       </pre>
@@ -583,8 +571,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q3-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> minSubArrayLen(<span class="tp">int</span> target, <span class="tp">int</span>[] nums) {\n    <span class="tp">int</span> left = 0, sum = 0;\n    <span class="tp">int</span> minLen = Integer.MAX_VALUE;\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; nums.length; right++) {\n        sum += nums[right];\n        <span class="kw">while</span> (sum &gt;= target) {\n            minLen = Math.min(minLen, right - left + 1);\n            sum -= nums[left];\n            left++;\n        }\n    }\n    <span class="kw">return</span> minLen == Integer.MAX_VALUE ? 0 : minLen;\n}',
+                            __html: SlidingWindow14Java,
                           }}
                         ></code>
                       </pre>
@@ -594,8 +581,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q3-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_sub_array_len(target, nums):\n    left = 0\n    total = 0\n    min_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    <span class="kw">for</span> right <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(nums)):\n        total += nums[right]\n        <span class="kw">while</span> total &gt;= target:\n            min_len = <span class="kw">min</span>(min_len, right - left + 1)\n            total -= nums[left]\n            left += 1\n    <span class="kw">return</span> 0 <span class="kw">if</span> min_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> min_len',
+                            __html: SlidingWindow15Py,
                           }}
                         ></code>
                       </pre>
@@ -661,8 +647,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q4-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> lengthOfLongestSubstring(String s) {\n    <span class="tp">int</span> n = s.length();\n    <span class="tp">int</span> maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="tp">boolean</span>[] seen = <span class="kw">new boolean</span>[128];\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n; j++) {\n            <span class="tp">char</span> c = s.charAt(j);\n            <span class="kw">if</span> (seen[c]) <span class="kw">break</span>;\n            seen[c] = <span class="kw">true</span>;\n            maxLen = Math.max(maxLen, j - i + 1);\n        }\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow16Java,
                           }}
                         ></code>
                       </pre>
@@ -672,8 +657,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q4-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> length_of_longest_substring(s):\n    n = <span class="kw">len</span>(s)\n    max_len = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        seen = [<span class="kw">False</span>] * 128\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, n):\n            c = s[j]\n            <span class="kw">if</span> seen[<span class="kw">ord</span>(c)]:\n                <span class="kw">break</span>\n            seen[<span class="kw">ord</span>(c)] = <span class="kw">True</span>\n            max_len = <span class="kw">max</span>(max_len, j - i + 1)\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow17Py,
                           }}
                         ></code>
                       </pre>
@@ -693,8 +677,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q4-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> lengthOfLongestSubstring(String s) {\n    <span class="tp">int</span>[] lastSeen = <span class="kw">new int</span>[128];\n    Arrays.fill(lastSeen, -1);\n    <span class="tp">int</span> left = 0, maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        <span class="kw">if</span> (lastSeen[c] &gt;= left) {\n            left = lastSeen[c] + 1;\n        }\n        lastSeen[c] = right;\n        maxLen = Math.max(maxLen, right - left + 1);\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow18Java,
                           }}
                         ></code>
                       </pre>
@@ -704,8 +687,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q4-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> length_of_longest_substring(s):\n    last_seen = [-1] * 128\n    left = 0\n    max_len = 0\n    <span class="kw">for</span> right, c <span class="kw">in</span> <span class="kw">enumerate</span>(s):\n        idx = <span class="kw">ord</span>(c)\n        <span class="kw">if</span> last_seen[idx] &gt;= left:\n            left = last_seen[idx] + 1\n        last_seen[idx] = right\n        max_len = <span class="kw">max</span>(max_len, right - left + 1)\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow19Py,
                           }}
                         ></code>
                       </pre>
@@ -773,8 +755,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q5-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> lengthOfLongestSubstringKDistinct(String s, <span class="tp">int</span> k) {\n    <span class="tp">int</span> n = s.length();\n    <span class="tp">int</span> maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="tp">int</span>[] freq = <span class="kw">new int</span>[128];\n        <span class="tp">int</span> distinct = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n; j++) {\n            <span class="tp">char</span> c = s.charAt(j);\n            <span class="kw">if</span> (freq[c] == 0) distinct++;\n            freq[c]++;\n            <span class="kw">if</span> (distinct &gt; k) <span class="kw">break</span>;\n            maxLen = Math.max(maxLen, j - i + 1);\n        }\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow20Java,
                           }}
                         ></code>
                       </pre>
@@ -784,8 +765,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q5-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> length_of_longest_substring_k_distinct(s, k):\n    n = <span class="kw">len</span>(s)\n    max_len = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        freq = [0] * 128\n        distinct = 0\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, n):\n            c = s[j]\n            <span class="kw">if</span> freq[<span class="kw">ord</span>(c)] == 0:\n                distinct += 1\n            freq[<span class="kw">ord</span>(c)] += 1\n            <span class="kw">if</span> distinct &gt; k:\n                <span class="kw">break</span>\n            max_len = <span class="kw">max</span>(max_len, j - i + 1)\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow21Py,
                           }}
                         ></code>
                       </pre>
@@ -805,8 +785,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q5-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> lengthOfLongestSubstringKDistinct(String s, <span class="tp">int</span> k) {\n    <span class="tp">int</span>[] freq = <span class="kw">new int</span>[128];\n    <span class="tp">int</span> distinct = 0, left = 0, maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        <span class="kw">if</span> (freq[c] == 0) distinct++;\n        freq[c]++;\n        <span class="kw">while</span> (distinct &gt; k) {\n            <span class="tp">char</span> leftChar = s.charAt(left);\n            freq[leftChar]--;\n            <span class="kw">if</span> (freq[leftChar] == 0) distinct--;\n            left++;\n        }\n        maxLen = Math.max(maxLen, right - left + 1);\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow22Java,
                           }}
                         ></code>
                       </pre>
@@ -816,8 +795,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q5-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> length_of_longest_substring_k_distinct(s, k):\n    freq = [0] * 128\n    distinct = 0\n    left = 0\n    max_len = 0\n    <span class="kw">for</span> right, c <span class="kw">in</span> <span class="kw">enumerate</span>(s):\n        idx = <span class="kw">ord</span>(c)\n        <span class="kw">if</span> freq[idx] == 0:\n            distinct += 1\n        freq[idx] += 1\n        <span class="kw">while</span> distinct &gt; k:\n            left_idx = <span class="kw">ord</span>(s[left])\n            freq[left_idx] -= 1\n            <span class="kw">if</span> freq[left_idx] == 0:\n                distinct -= 1\n            left += 1\n        max_len = <span class="kw">max</span>(max_len, right - left + 1)\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow23Py,
                           }}
                         ></code>
                       </pre>
@@ -848,7 +826,7 @@ export default function SlidingWindowDsaGuidePage() {
                 contains every character of{" "}
                 <code dangerouslySetInnerHTML={{ __html: "t" }}></code>,
                 including repeats. Return{" "}
-                <code dangerouslySetInnerHTML={{ __html: '""' }}></code> if none
+                <code dangerouslySetInnerHTML={{ __html: SlidingWindow24}}></code> if none
                 exists.
               </p>
               <div className="example">
@@ -887,8 +865,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q6-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    <span class="tp">int</span>[] need = <span class="kw">new int</span>[128];\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need[c]++;\n    <span class="tp">int</span> n = s.length();\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="tp">int</span>[] have = <span class="kw">new int</span>[128];\n        <span class="tp">int</span> matched = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n; j++) {\n            <span class="tp">char</span> c = s.charAt(j);\n            <span class="kw">if</span> (need[c] &gt; 0) {\n                have[c]++;\n                <span class="kw">if</span> (have[c] &lt;= need[c]) matched++;\n            }\n            <span class="kw">if</span> (matched == t.length()) {\n                <span class="kw">if</span> (j - i + 1 &lt; bestLen) {\n                    bestLen = j - i + 1;\n                    bestStart = i;\n                }\n                <span class="kw">break</span>;\n            }\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                            __html: SlidingWindow25Java,
                           }}
                         ></code>
                       </pre>
@@ -898,8 +875,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q6-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    need = [0] * 128\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[<span class="kw">ord</span>(c)] += 1\n    n = <span class="kw">len</span>(s)\n    best_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    best_start = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        have = [0] * 128\n        matched = 0\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, n):\n            idx = <span class="kw">ord</span>(s[j])\n            <span class="kw">if</span> need[idx] &gt; 0:\n                have[idx] += 1\n                <span class="kw">if</span> have[idx] &lt;= need[idx]:\n                    matched += 1\n            <span class="kw">if</span> matched == <span class="kw">len</span>(t):\n                <span class="kw">if</span> j - i + 1 &lt; best_len:\n                    best_len = j - i + 1\n                    best_start = i\n                <span class="kw">break</span>\n    <span class="kw">return</span> <span class="st">""</span> <span class="kw">if</span> best_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> s[best_start:best_start + best_len]',
+                            __html: SlidingWindow26Py,
                           }}
                         ></code>
                       </pre>
@@ -919,8 +895,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q6-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> String minWindow(String s, String t) {\n    <span class="tp">int</span>[] need = <span class="kw">new int</span>[128];\n    <span class="kw">for</span> (<span class="tp">char</span> c : t.toCharArray()) need[c]++;\n    <span class="tp">int</span> required = t.length();\n    <span class="tp">int</span>[] have = <span class="kw">new int</span>[128];\n    <span class="tp">int</span> matched = 0, left = 0;\n    <span class="tp">int</span> bestLen = Integer.MAX_VALUE, bestStart = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">char</span> c = s.charAt(right);\n        <span class="kw">if</span> (need[c] &gt; 0) {\n            have[c]++;\n            <span class="kw">if</span> (have[c] &lt;= need[c]) matched++;\n        }\n        <span class="kw">while</span> (matched == required) {\n            <span class="kw">if</span> (right - left + 1 &lt; bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            <span class="tp">char</span> leftChar = s.charAt(left);\n            <span class="kw">if</span> (need[leftChar] &gt; 0) {\n                <span class="kw">if</span> (have[leftChar] &lt;= need[leftChar]) matched--;\n                have[leftChar]--;\n            }\n            left++;\n        }\n    }\n    <span class="kw">return</span> bestLen == Integer.MAX_VALUE ? <span class="st">""</span> : s.substring(bestStart, bestStart + bestLen);\n}',
+                            __html: SlidingWindow27Java,
                           }}
                         ></code>
                       </pre>
@@ -930,8 +905,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q6-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> min_window(s, t):\n    need = [0] * 128\n    <span class="kw">for</span> c <span class="kw">in</span> t:\n        need[<span class="kw">ord</span>(c)] += 1\n    required = <span class="kw">len</span>(t)\n    have = [0] * 128\n    matched = 0\n    left = 0\n    best_len = <span class="kw">float</span>(<span class="st">\'inf\'</span>)\n    best_start = 0\n    <span class="kw">for</span> right, c <span class="kw">in</span> <span class="kw">enumerate</span>(s):\n        idx = <span class="kw">ord</span>(c)\n        <span class="kw">if</span> need[idx] &gt; 0:\n            have[idx] += 1\n            <span class="kw">if</span> have[idx] &lt;= need[idx]:\n                matched += 1\n        <span class="kw">while</span> matched == required:\n            <span class="kw">if</span> right - left + 1 &lt; best_len:\n                best_len = right - left + 1\n                best_start = left\n            left_idx = <span class="kw">ord</span>(s[left])\n            <span class="kw">if</span> need[left_idx] &gt; 0:\n                <span class="kw">if</span> have[left_idx] &lt;= need[left_idx]:\n                    matched -= 1\n                have[left_idx] -= 1\n            left += 1\n    <span class="kw">return</span> <span class="st">""</span> <span class="kw">if</span> best_len == <span class="kw">float</span>(<span class="st">\'inf\'</span>) <span class="kw">else</span> s[best_start:best_start + best_len]',
+                            __html: SlidingWindow28Py,
                           }}
                         ></code>
                       </pre>
@@ -943,7 +917,7 @@ export default function SlidingWindowDsaGuidePage() {
                 <strong>One step further:</strong> If{" "}
                 <code dangerouslySetInnerHTML={{ __html: "t" }}></code> has
                 repeated characters, like{" "}
-                <code dangerouslySetInnerHTML={{ __html: '"AABC"' }}></code>,
+                <code dangerouslySetInnerHTML={{ __html: SlidingWindow29}}></code>,
                 why does counting{" "}
                 <code dangerouslySetInnerHTML={{ __html: "matched" }}></code>{" "}
                 characters (not just distinct ones) matter here?
@@ -1001,8 +975,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q7-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> List&lt;Integer&gt; findAnagrams(String s, String p) {\n    List&lt;Integer&gt; result = <span class="kw">new</span> ArrayList&lt;&gt;();\n    <span class="tp">int</span> n = s.length(), m = p.length();\n    <span class="kw">if</span> (m &gt; n) <span class="kw">return</span> result;\n    <span class="tp">int</span>[] need = <span class="kw">new int</span>[128];\n    <span class="kw">for</span> (<span class="tp">char</span> c : p.toCharArray()) need[c]++;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt;= n - m; i++) {\n        <span class="tp">int</span>[] window = <span class="kw">new int</span>[128];\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; i + m; j++) {\n            window[s.charAt(j)]++;\n        }\n        <span class="kw">if</span> (Arrays.equals(window, need)) {\n            result.add(i);\n        }\n    }\n    <span class="kw">return</span> result;\n}',
+                            __html: SlidingWindow30Java,
                           }}
                         ></code>
                       </pre>
@@ -1012,8 +985,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q7-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> find_anagrams(s, p):\n    result = []\n    n, m = <span class="kw">len</span>(s), <span class="kw">len</span>(p)\n    <span class="kw">if</span> m &gt; n:\n        <span class="kw">return</span> result\n    need = [0] * 128\n    <span class="kw">for</span> c <span class="kw">in</span> p:\n        need[<span class="kw">ord</span>(c)] += 1\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n - m + 1):\n        window = [0] * 128\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, i + m):\n            window[<span class="kw">ord</span>(s[j])] += 1\n        <span class="kw">if</span> window == need:\n            result.append(i)\n    <span class="kw">return</span> result',
+                            __html: SlidingWindow31Py,
                           }}
                         ></code>
                       </pre>
@@ -1033,8 +1005,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q7-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public</span> List&lt;Integer&gt; findAnagrams(String s, String p) {\n    List&lt;Integer&gt; result = <span class="kw">new</span> ArrayList&lt;&gt;();\n    <span class="tp">int</span> n = s.length(), m = p.length();\n    <span class="kw">if</span> (m &gt; n) <span class="kw">return</span> result;\n    <span class="tp">int</span>[] need = <span class="kw">new int</span>[128];\n    <span class="kw">for</span> (<span class="tp">char</span> c : p.toCharArray()) need[c]++;\n    <span class="tp">int</span>[] window = <span class="kw">new int</span>[128];\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        window[s.charAt(i)]++;\n        <span class="kw">if</span> (i &gt;= m) {\n            window[s.charAt(i - m)]--;\n        }\n        <span class="kw">if</span> (i &gt;= m - 1 &amp;&amp; Arrays.equals(window, need)) {\n            result.add(i - m + 1);\n        }\n    }\n    <span class="kw">return</span> result;\n}',
+                            __html: SlidingWindow32Java,
                           }}
                         ></code>
                       </pre>
@@ -1044,8 +1015,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q7-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> find_anagrams(s, p):\n    result = []\n    n, m = <span class="kw">len</span>(s), <span class="kw">len</span>(p)\n    <span class="kw">if</span> m &gt; n:\n        <span class="kw">return</span> result\n    need = [0] * 128\n    <span class="kw">for</span> c <span class="kw">in</span> p:\n        need[<span class="kw">ord</span>(c)] += 1\n    window = [0] * 128\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        window[<span class="kw">ord</span>(s[i])] += 1\n        <span class="kw">if</span> i &gt;= m:\n            window[<span class="kw">ord</span>(s[i - m])] -= 1\n        <span class="kw">if</span> i &gt;= m - 1 <span class="kw">and</span> window == need:\n            result.append(i - m + 1)\n    <span class="kw">return</span> result',
+                            __html: SlidingWindow33Py,
                           }}
                         ></code>
                       </pre>
@@ -1108,8 +1078,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q8-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> totalFruit(<span class="tp">int</span>[] fruits) {\n    <span class="tp">int</span> n = fruits.length;\n    <span class="tp">int</span> maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        Map&lt;Integer, Integer&gt; count = <span class="kw">new</span> HashMap&lt;&gt;();\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n; j++) {\n            count.merge(fruits[j], 1, Integer::sum);\n            <span class="kw">if</span> (count.size() &gt; 2) <span class="kw">break</span>;\n            maxLen = Math.max(maxLen, j - i + 1);\n        }\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow34Java,
                           }}
                         ></code>
                       </pre>
@@ -1119,8 +1088,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q8-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> total_fruit(fruits):\n    n = <span class="kw">len</span>(fruits)\n    max_len = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        count = {}\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, n):\n            count[fruits[j]] = count.get(fruits[j], 0) + 1\n            <span class="kw">if</span> <span class="kw">len</span>(count) &gt; 2:\n                <span class="kw">break</span>\n            max_len = <span class="kw">max</span>(max_len, j - i + 1)\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow35Py,
                           }}
                         ></code>
                       </pre>
@@ -1140,8 +1108,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q8-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> totalFruit(<span class="tp">int</span>[] fruits) {\n    Map&lt;Integer, Integer&gt; count = <span class="kw">new</span> HashMap&lt;&gt;();\n    <span class="tp">int</span> left = 0, maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; fruits.length; right++) {\n        count.merge(fruits[right], 1, Integer::sum);\n        <span class="kw">while</span> (count.size() &gt; 2) {\n            <span class="tp">int</span> leftType = fruits[left];\n            count.put(leftType, count.get(leftType) - 1);\n            <span class="kw">if</span> (count.get(leftType) == 0) count.remove(leftType);\n            left++;\n        }\n        maxLen = Math.max(maxLen, right - left + 1);\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow36Java,
                           }}
                         ></code>
                       </pre>
@@ -1151,8 +1118,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q8-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> total_fruit(fruits):\n    count = {}\n    left = 0\n    max_len = 0\n    <span class="kw">for</span> right, fruit <span class="kw">in</span> <span class="kw">enumerate</span>(fruits):\n        count[fruit] = count.get(fruit, 0) + 1\n        <span class="kw">while</span> <span class="kw">len</span>(count) &gt; 2:\n            left_fruit = fruits[left]\n            count[left_fruit] -= 1\n            <span class="kw">if</span> count[left_fruit] == 0:\n                <span class="kw">del</span> count[left_fruit]\n            left += 1\n        max_len = <span class="kw">max</span>(max_len, right - left + 1)\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow37Py,
                           }}
                         ></code>
                       </pre>
@@ -1228,8 +1194,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q9-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public boolean</span> containsNearbyDuplicate(<span class="tp">int</span>[] nums, <span class="tp">int</span> k) {\n    <span class="tp">int</span> n = nums.length;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="kw">for</span> (<span class="tp">int</span> j = i + 1; j &lt;= Math.min(i + k, n - 1); j++) {\n            <span class="kw">if</span> (nums[i] == nums[j]) {\n                <span class="kw">return true</span>;\n            }\n        }\n    }\n    <span class="kw">return false</span>;\n}',
+                            __html: SlidingWindow38Java,
                           }}
                         ></code>
                       </pre>
@@ -1239,8 +1204,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q9-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> contains_nearby_duplicate(nums, k):\n    n = <span class="kw">len</span>(nums)\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i + 1, <span class="kw">min</span>(i + k, n - 1) + 1):\n            <span class="kw">if</span> nums[i] == nums[j]:\n                <span class="kw">return True</span>\n    <span class="kw">return False</span>',
+                            __html: SlidingWindow39Py,
                           }}
                         ></code>
                       </pre>
@@ -1260,8 +1224,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q9-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public boolean</span> containsNearbyDuplicate(<span class="tp">int</span>[] nums, <span class="tp">int</span> k) {\n    Set&lt;Integer&gt; window = <span class="kw">new</span> HashSet&lt;&gt;();\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; nums.length; i++) {\n        <span class="kw">if</span> (window.contains(nums[i])) {\n            <span class="kw">return true</span>;\n        }\n        window.add(nums[i]);\n        <span class="kw">if</span> (window.size() &gt; k) {\n            window.remove(nums[i - k]);\n        }\n    }\n    <span class="kw">return false</span>;\n}',
+                            __html: SlidingWindow40Java,
                           }}
                         ></code>
                       </pre>
@@ -1271,8 +1234,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q9-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> contains_nearby_duplicate(nums, k):\n    window = <span class="kw">set</span>()\n    <span class="kw">for</span> i, num <span class="kw">in</span> <span class="kw">enumerate</span>(nums):\n        <span class="kw">if</span> num <span class="kw">in</span> window:\n            <span class="kw">return True</span>\n        window.add(num)\n        <span class="kw">if</span> <span class="kw">len</span>(window) &gt; k:\n            window.remove(nums[i - k])\n    <span class="kw">return False</span>',
+                            __html: SlidingWindow41Py,
                           }}
                         ></code>
                       </pre>
@@ -1343,8 +1305,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q10-brute-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> characterReplacement(String s, <span class="tp">int</span> k) {\n    <span class="tp">int</span> n = s.length();\n    <span class="tp">int</span> maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; n; i++) {\n        <span class="tp">int</span>[] freq = <span class="kw">new int</span>[26];\n        <span class="tp">int</span> maxFreq = 0;\n        <span class="kw">for</span> (<span class="tp">int</span> j = i; j &lt; n; j++) {\n            freq[s.charAt(j) - <span class="st">\'A\'</span>]++;\n            maxFreq = Math.max(maxFreq, freq[s.charAt(j) - <span class="st">\'A\'</span>]);\n            <span class="tp">int</span> windowLen = j - i + 1;\n            <span class="kw">if</span> (windowLen - maxFreq &lt;= k) {\n                maxLen = Math.max(maxLen, windowLen);\n            } <span class="kw">else</span> {\n                <span class="kw">break</span>;\n            }\n        }\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow42Java,
                           }}
                         ></code>
                       </pre>
@@ -1354,8 +1315,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q10-brute-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> character_replacement(s, k):\n    n = <span class="kw">len</span>(s)\n    max_len = 0\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(n):\n        freq = [0] * 26\n        max_freq = 0\n        <span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(i, n):\n            idx = <span class="kw">ord</span>(s[j]) - <span class="kw">ord</span>(<span class="st">\'A\'</span>)\n            freq[idx] += 1\n            max_freq = <span class="kw">max</span>(max_freq, freq[idx])\n            window_len = j - i + 1\n            <span class="kw">if</span> window_len - max_freq &lt;= k:\n                max_len = <span class="kw">max</span>(max_len, window_len)\n            <span class="kw">else</span>:\n                <span class="kw">break</span>\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow43Py,
                           }}
                         ></code>
                       </pre>
@@ -1375,8 +1335,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q10-opt-java">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">public int</span> characterReplacement(String s, <span class="tp">int</span> k) {\n    <span class="tp">int</span>[] freq = <span class="kw">new int</span>[26];\n    <span class="tp">int</span> left = 0, maxFreq = 0, maxLen = 0;\n    <span class="kw">for</span> (<span class="tp">int</span> right = 0; right &lt; s.length(); right++) {\n        <span class="tp">int</span> idx = s.charAt(right) - <span class="st">\'A\'</span>;\n        freq[idx]++;\n        maxFreq = Math.max(maxFreq, freq[idx]);\n        <span class="kw">if</span> (right - left + 1 - maxFreq &gt; k) {\n            freq[s.charAt(left) - <span class="st">\'A\'</span>]--;\n            left++;\n        }\n        maxLen = Math.max(maxLen, right - left + 1);\n    }\n    <span class="kw">return</span> maxLen;\n}',
+                            __html: SlidingWindow44Java,
                           }}
                         ></code>
                       </pre>
@@ -1386,8 +1345,7 @@ export default function SlidingWindowDsaGuidePage() {
                       <pre className="code-panel" id="q10-opt-py">
                         <code
                           dangerouslySetInnerHTML={{
-                            __html:
-                              '<span class="kw">def</span> character_replacement(s, k):\n    freq = [0] * 26\n    left = 0\n    max_freq = 0\n    max_len = 0\n    <span class="kw">for</span> right, c <span class="kw">in</span> <span class="kw">enumerate</span>(s):\n        idx = <span class="kw">ord</span>(c) - <span class="kw">ord</span>(<span class="st">\'A\'</span>)\n        freq[idx] += 1\n        max_freq = <span class="kw">max</span>(max_freq, freq[idx])\n        <span class="kw">if</span> right - left + 1 - max_freq &gt; k:\n            freq[<span class="kw">ord</span>(s[left]) - <span class="kw">ord</span>(<span class="st">\'A\'</span>)] -= 1\n            left += 1\n        max_len = <span class="kw">max</span>(max_len, right - left + 1)\n    <span class="kw">return</span> max_len',
+                            __html: SlidingWindow45Py,
                           }}
                         ></code>
                       </pre>

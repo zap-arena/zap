@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const STORAGE_KEY = "zap-theme";
 const ACCENT_KEY = "zap-accent";
 
-type Theme = "dark" | "light";
+type Theme = "light" | "dark" | "cloud";
 
 const getInitial = (): Theme => {
   if (typeof window === "undefined") return "dark";
@@ -12,6 +12,11 @@ const getInitial = (): Theme => {
 
 const applyTheme = (theme: Theme) => {
   const root = document.documentElement;
+  if (theme === "cloud") {
+    root.setAttribute("data-background", "cloud");
+  } else {
+    root.removeAttribute("data-background");
+  }
   if (theme === "dark") {
     root.classList.add("dark");
     root.classList.remove("light");
@@ -35,7 +40,8 @@ const notify = () =>
 export const themeStore = {
   get: () => _theme,
   toggle: () => {
-    _theme = _theme === "dark" ? "light" : "dark";
+    _theme =
+      _theme === "dark" ? "cloud" : _theme === "cloud" ? "light" : "dark";
     applyTheme(_theme);
     applyAccent(_accent); // re-apply so the accent picks the new mode's shade
     notify();

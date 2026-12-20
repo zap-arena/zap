@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const programs = [
   {
     icon: "🧠",
@@ -14,6 +16,8 @@ const programs = [
     gradient: "from-primary/20 to-accent/10",
     border: "border-primary/30",
     badge: "bg-primary/20 text-primary",
+    href: "/curriculum/dsa",
+    external: false,
   },
   {
     icon: "🎯",
@@ -30,6 +34,8 @@ const programs = [
     gradient: "from-amber-500/15 to-orange-400/10",
     border: "border-amber-500/30",
     badge: "bg-amber-500/20 text-amber-400",
+    href: "/curriculum/dsa",
+    external: false,
   },
   {
     icon: "📚",
@@ -46,6 +52,8 @@ const programs = [
     gradient: "from-purple-500/15 to-indigo-500/10",
     border: "border-purple-500/30",
     badge: "bg-purple-500/20 text-purple-400",
+    href: "/curriculum/dsa",
+    external: false,
   },
   {
     icon: "🎮",
@@ -62,6 +70,8 @@ const programs = [
     gradient: "from-cyan-500/15 to-teal-400/10",
     border: "border-cyan-500/30",
     badge: "bg-cyan-500/20 text-cyan-400",
+    href: "/codewar",
+    external: false,
   },
   {
     icon: "🏆",
@@ -78,6 +88,8 @@ const programs = [
     gradient: "from-rose-500/15 to-pink-400/10",
     border: "border-rose-500/30",
     badge: "bg-rose-500/20 text-rose-400",
+    href: "https://run.codezap.in",
+    external: true,
   },
   {
     icon: "📝",
@@ -94,6 +106,8 @@ const programs = [
     gradient: "from-green-500/15 to-emerald-400/10",
     border: "border-green-500/30",
     badge: "bg-green-500/20 text-green-400",
+    href: "/quizzes",
+    external: false,
   },
 ];
 
@@ -118,54 +132,113 @@ export default function HomeProgramsSection() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {programs.map((p) => (
-            <div
-              key={p.title}
-              className={`feature-card relative rounded-2xl bg-gradient-to-br ${p.gradient} ${p.border} border p-6 overflow-hidden cursor-pointer`}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="text-4xl">{p.icon}</div>
-                <span
-                  className={`text-xs font-bold px-3 py-1 rounded-full ${p.badge}`}
+          {programs.map((p) => {
+            if (p.external) {
+              return (
+                <a
+                  key={p.title}
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`feature-card relative rounded-2xl bg-gradient-to-br ${p.gradient} ${p.border} border p-6 overflow-hidden cursor-pointer group`}
                 >
-                  {p.tag}
-                </span>
-              </div>
-
-              <h3 className="font-display text-xl font-black text-foreground mb-1">
-                {p.title}
-              </h3>
-              <div className="text-muted-foreground text-xs font-mono mb-3">
-                {p.subtitle}
-              </div>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                {p.desc}
-              </p>
-
-              <ul className="space-y-2 mb-6">
-                {p.features.map((f) => (
-                  <li
-                    key={f}
-                    className="flex items-center gap-2 text-sm text-foreground/80"
-                  >
-                    <span className="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <span className="text-primary text-[10px]">✓</span>
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="text-4xl">{p.icon}</div>
+                    <span
+                      className={`text-xs font-bold px-3 py-1 rounded-full ${p.badge}`}
+                    >
+                      {p.tag}
                     </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
+                  </div>
 
-              <button
-                type="button"
-                className="w-full py-2.5 rounded-xl border border-foreground/20 text-foreground/80 text-sm font-semibold hover:bg-foreground/10 transition-all duration-200"
+                  <h3 className="font-display text-xl font-black text-foreground mb-1">
+                    {p.title}
+                  </h3>
+                  <div className="text-muted-foreground text-xs font-mono mb-3">
+                    {p.subtitle}
+                  </div>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                    {p.desc}
+                  </p>
+
+                  <ul className="space-y-2 mb-6">
+                    {p.features.map((f) => (
+                      <li
+                        key={f}
+                        className="flex items-center gap-2 text-sm text-foreground/80"
+                      >
+                        <span className="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <span className="text-primary text-[10px]">✓</span>
+                        </span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    type="button"
+                    className="w-full py-2.5 rounded-xl border border-foreground/20 text-foreground/80 text-sm font-semibold hover:bg-foreground/10 transition-all duration-200"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Learn More →
+                  </button>
+
+                  <div className="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-foreground/5" />
+                </a>
+              );
+            }
+
+            return (
+              <Link
+                key={p.title}
+                to={p.href}
+                className={`feature-card relative rounded-2xl bg-gradient-to-br ${p.gradient} ${p.border} border p-6 overflow-hidden cursor-pointer group`}
               >
-                Learn More →
-              </button>
+                <div className="flex items-start justify-between mb-4">
+                  <div className="text-4xl">{p.icon}</div>
+                  <span
+                    className={`text-xs font-bold px-3 py-1 rounded-full ${p.badge}`}
+                  >
+                    {p.tag}
+                  </span>
+                </div>
 
-              <div className="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-foreground/5" />
-            </div>
-          ))}
+                <h3 className="font-display text-xl font-black text-foreground mb-1">
+                  {p.title}
+                </h3>
+                <div className="text-muted-foreground text-xs font-mono mb-3">
+                  {p.subtitle}
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                  {p.desc}
+                </p>
+
+                <ul className="space-y-2 mb-6">
+                  {p.features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-center gap-2 text-sm text-foreground/80"
+                    >
+                      <span className="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                        <span className="text-primary text-[10px]">✓</span>
+                      </span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  className="w-full py-2.5 rounded-xl border border-foreground/20 text-foreground/80 text-sm font-semibold hover:bg-foreground/10 transition-all duration-200"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Learn More →
+                </button>
+
+                <div className="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-foreground/5" />
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

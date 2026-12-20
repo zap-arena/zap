@@ -3,6 +3,8 @@ import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { prefixExistsApproaches } from "../trieBasicVisualizations";
 
+import { q3Approach1Java, q3Approach1Python, q3Approach2Java, q3Approach2Python } from "./data";
+
 export default function Q3PrefixExists() {
   return (
     <section className="question" id="q3">
@@ -51,78 +53,11 @@ export default function Q3PrefixExists() {
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-        }
-        current.isEndOfWord = true;
-    }
-
-    public boolean startsWith(String prefix) {
-        TrieNode current = root;
-        for (char ch : prefix.toCharArray()) {
-            if (!current.children.containsKey(ch)) return false;
-            current = current.children.get(ch);
-        }
-        return true;
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        System.out.println(trie.startsWith("ap")); // true
-        System.out.println(trie.startsWith("at")); // false
-    }
-}`}
+            code={q3Approach1Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-        current.is_end_of_word = True
-
-    def startsWith(self, prefix):
-        current = self.root
-        for char in prefix:
-            if char not in current.children:
-                return False
-            current = current.children[char]
-        return True
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    print(trie.startsWith("ap"))  # True
-    print(trie.startsWith("at"))  # False`}
+            code={q3Approach1Python}
           />
         </div>
       </div>
@@ -140,85 +75,11 @@ if __name__ == "__main__":
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Trie {
-    private final TrieNode root = new TrieNode();
-
-    public void insert(String word) {
-        TrieNode current = root;
-        for (char ch : word.toCharArray()) {
-            if (!current.children.containsKey(ch)) {
-                current.children.put(ch, new TrieNode());
-            }
-            current = current.children.get(ch);
-        }
-        current.isEndOfWord = true;
-    }
-
-    public boolean startsWith(String prefix) {
-        return startsWithFrom(root, prefix, 0);
-    }
-
-    private boolean startsWithFrom(TrieNode current, String prefix, int index) {
-        if (current == null) return false;
-        if (index == prefix.length()) return true;
-        char ch = prefix.charAt(index);
-        return startsWithFrom(current.children.get(ch), prefix, index + 1);
-    }
-
-    public static void main(String[] args) {
-        Trie trie = new Trie();
-        trie.insert("apple");
-        trie.insert("app");
-        System.out.println(trie.startsWith("ap")); // true
-        System.out.println(trie.startsWith("at")); // false
-    }
-}`}
+            code={q3Approach2Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-
-    def insert(self, word):
-        current = self.root
-        for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-            current = current.children[char]
-        current.is_end_of_word = True
-
-    def startsWith(self, prefix):
-        return self._starts_with_from(self.root, prefix, 0)
-
-    def _starts_with_from(self, current, prefix, index):
-        if current is None:
-            return False
-        if index == len(prefix):
-            return True
-        char = prefix[index]
-        return self._starts_with_from(
-            current.children.get(char), prefix, index + 1
-        )
-
-
-if __name__ == "__main__":
-    trie = Trie()
-    trie.insert("apple")
-    trie.insert("app")
-    print(trie.startsWith("ap"))  # True
-    print(trie.startsWith("at"))  # False`}
+            code={q3Approach2Python}
           />
         </div>
       </div>

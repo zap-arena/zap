@@ -11,6 +11,8 @@ import {
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { q1bruteJAVA, q1brutePY, q1optJAVA, q1optPY, q2bruteJAVA, q2brutePY, q2optJAVA, q2optPY, q3bruteJAVA, q3brutePY, q3optJAVA, q3optPY, q4bruteJAVA, q4brutePY, q4optJAVA, q4optPY, q5bruteJAVA, q5brutePY, q5optJAVA, q5optPY, q6bruteJAVA, q6brutePY, q6optJAVA, q6optPY } from "../../data/LinkedListDsaGuidePageCode";
+
 export default function LinkedListDsaGuidePage() {
   useGuideLogic();
   return (
@@ -165,31 +167,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode reverseList(ListNode head) {
-    List<Integer> vals = new ArrayList<>();
-    for (ListNode n = head; n != null; n = n.next) vals.add(n.val);
-    Collections.reverse(vals);
-    ListNode dummy = new ListNode(0), cur = dummy;
-    for (int v : vals) { cur.next = new ListNode(v); cur = cur.next; }
-    return dummy.next;
-}`}</code>
+                        <code>{q1bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def reverse_list(head):
-    vals = []
-    n = head
-    while n:
-        vals.append(n.val)
-        n = n.next
-    vals.reverse()
-    dummy = cur = ListNode(0)
-    for v in vals:
-        cur.next = ListNode(v)
-        cur = cur.next
-    return dummy.next`}</code>
+                        <code>{q1brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -203,29 +187,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode reverseList(ListNode head) {
-    ListNode prev = null, cur = head;
-    while (cur != null) {
-        ListNode next = cur.next;
-        cur.next = prev;
-        prev = cur;
-        cur = next;
-    }
-    return prev;
-}`}</code>
+                        <code>{q1optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def reverse_list(head):
-    prev, cur = None, head
-    while cur:
-        nxt = cur.next
-        cur.next = prev
-        prev = cur
-        cur = nxt
-    return prev`}</code>
+                        <code>{q1optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -280,27 +248,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public boolean hasCycle(ListNode head) {
-    Set<ListNode> seen = new HashSet<>();
-    for (ListNode n = head; n != null; n = n.next) {
-        if (!seen.add(n)) return true;
-    }
-    return false;
-}`}</code>
+                        <code>{q2bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def has_cycle(head):
-    seen = set()
-    n = head
-    while n:
-        if n in seen:
-            return True
-        seen.add(n)
-        n = n.next
-    return False`}</code>
+                        <code>{q2brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -314,28 +268,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public boolean hasCycle(ListNode head) {
-    ListNode slow = head, fast = head;
-    while (fast != null && fast.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
-        if (slow == fast) return true;
-    }
-    return false;
-}`}</code>
+                        <code>{q2optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def has_cycle(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow = slow.next
-        fast = fast.next.next
-        if slow is fast:
-            return True
-    return False`}</code>
+                        <code>{q2optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -390,32 +329,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode mergeTwoLists(ListNode l1, ListNode l2) {
-    List<Integer> all = new ArrayList<>();
-    for (ListNode n = l1; n != null; n = n.next) all.add(n.val);
-    for (ListNode n = l2; n != null; n = n.next) all.add(n.val);
-    Collections.sort(all);
-    ListNode dummy = new ListNode(0), cur = dummy;
-    for (int v : all) { cur.next = new ListNode(v); cur = cur.next; }
-    return dummy.next;
-}`}</code>
+                        <code>{q3bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def merge_two_lists(l1, l2):
-    vals = []
-    for n in (l1, l2):
-        while n:
-            vals.append(n.val)
-            n = n.next
-    vals.sort()
-    dummy = cur = ListNode(0)
-    for v in vals:
-        cur.next = ListNode(v)
-        cur = cur.next
-    return dummy.next`}</code>
+                        <code>{q3brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -429,31 +349,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode mergeTwoLists(ListNode l1, ListNode l2) {
-    ListNode dummy = new ListNode(0), tail = dummy;
-    while (l1 != null && l2 != null) {
-        if (l1.val <= l2.val) { tail.next = l1; l1 = l1.next; }
-        else { tail.next = l2; l2 = l2.next; }
-        tail = tail.next;
-    }
-    tail.next = (l1 != null) ? l1 : l2;
-    return dummy.next;
-}`}</code>
+                        <code>{q3optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def merge_two_lists(l1, l2):
-    dummy = tail = ListNode(0)
-    while l1 and l2:
-        if l1.val <= l2.val:
-            tail.next, l1 = l1, l1.next
-        else:
-            tail.next, l2 = l2, l2.next
-        tail = tail.next
-    tail.next = l1 or l2
-    return dummy.next`}</code>
+                        <code>{q3optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -508,31 +410,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode removeNthFromEnd(ListNode head, int n) {
-    int len = 0;
-    for (ListNode cur = head; cur != null; cur = cur.next) len++;
-    ListNode dummy = new ListNode(0, head), cur = dummy;
-    for (int i = 0; i < len - n; i++) cur = cur.next;
-    cur.next = cur.next.next;
-    return dummy.next;
-}`}</code>
+                        <code>{q4bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def remove_nth_from_end(head, n):
-    length = 0
-    cur = head
-    while cur:
-        length += 1
-        cur = cur.next
-    dummy = ListNode(0, head)
-    cur = dummy
-    for _ in range(length - n):
-        cur = cur.next
-    cur.next = cur.next.next
-    return dummy.next`}</code>
+                        <code>{q4brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -546,32 +430,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode removeNthFromEnd(ListNode head, int n) {
-    ListNode dummy = new ListNode(0, head);
-    ListNode lead = dummy, trail = dummy;
-    for (int i = 0; i < n; i++) lead = lead.next;
-    while (lead.next != null) {
-        lead = lead.next;
-        trail = trail.next;
-    }
-    trail.next = trail.next.next;
-    return dummy.next;
-}`}</code>
+                        <code>{q4optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def remove_nth_from_end(head, n):
-    dummy = ListNode(0, head)
-    lead = trail = dummy
-    for _ in range(n):
-        lead = lead.next
-    while lead.next:
-        lead = lead.next
-        trail = trail.next
-    trail.next = trail.next.next
-    return dummy.next`}</code>
+                        <code>{q4optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -624,28 +489,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode middleNode(ListNode head) {
-    int len = 0;
-    for (ListNode n = head; n != null; n = n.next) len++;
-    ListNode cur = head;
-    for (int i = 0; i < len / 2; i++) cur = cur.next;
-    return cur;
-}`}</code>
+                        <code>{q5bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def middle_node(head):
-    length = 0
-    n = head
-    while n:
-        length += 1
-        n = n.next
-    cur = head
-    for _ in range(length // 2):
-        cur = cur.next
-    return cur`}</code>
+                        <code>{q5brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -659,25 +509,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public ListNode middleNode(ListNode head) {
-    ListNode slow = head, fast = head;
-    while (fast != null && fast.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
-    }
-    return slow;
-}`}</code>
+                        <code>{q5optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def middle_node(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow = slow.next
-        fast = fast.next.next
-    return slow`}</code>
+                        <code>{q5optPY}</code>
                       </pre>
                     </div>
                   </div>
@@ -730,28 +568,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public boolean isPalindrome(ListNode head) {
-    List<Integer> vals = new ArrayList<>();
-    for (ListNode n = head; n != null; n = n.next) vals.add(n.val);
-    int i = 0, j = vals.size() - 1;
-    while (i < j) {
-        if (!vals.get(i).equals(vals.get(j))) return false;
-        i++; j--;
-    }
-    return true;
-}`}</code>
+                        <code>{q6bruteJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def is_palindrome(head):
-    vals = []
-    n = head
-    while n:
-        vals.append(n.val)
-        n = n.next
-    return vals == vals[::-1]`}</code>
+                        <code>{q6brutePY}</code>
                       </pre>
                     </div>
                   </div>
@@ -765,37 +588,13 @@ export default function LinkedListDsaGuidePage() {
                     <div className="code-col col-java">
                       <div className="code-label java">Java</div>
                       <pre className="code-panel">
-                        <code>{`public boolean isPalindrome(ListNode head) {
-    ListNode slow = head, fast = head;
-    while (fast != null && fast.next != null) {
-        slow = slow.next; fast = fast.next.next;
-    }
-    ListNode secondHalf = reverse(slow);
-    ListNode first = head, second = secondHalf;
-    while (second != null) {
-        if (first.val != second.val) return false;
-        first = first.next; second = second.next;
-    }
-    return true;
-}`}</code>
+                        <code>{q6optJAVA}</code>
                       </pre>
                     </div>
                     <div className="code-col col-py">
                       <div className="code-label py">Python</div>
                       <pre className="code-panel">
-                        <code>{`def is_palindrome(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow = slow.next
-        fast = fast.next.next
-    second = reverse(slow)
-    first = head
-    while second:
-        if first.val != second.val:
-            return False
-        first = first.next
-        second = second.next
-    return True`}</code>
+                        <code>{q6optPY}</code>
                       </pre>
                     </div>
                   </div>

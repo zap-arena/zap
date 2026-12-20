@@ -3,6 +3,8 @@ import QuickLangSwitch from "../QuickLangSwitch";
 import TrieVisualizer from "../TrieVisualizer";
 import { searchSuggestionsApproaches } from "../trieVisualizations";
 
+import { q8Approach1Java, q8Approach1Python, q8Approach2Java, q8Approach2Python } from "./data";
+
 export default function Q8Autocomplete() {
   return (
     <section className="question" id="q8">
@@ -55,113 +57,11 @@ export default function Q8Autocomplete() {
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class TrieNode {
-    Map<Character, TrieNode> children = new HashMap<>();
-    boolean isEndOfWord = false;
-}
-
-class Solution {
-    public List<List<String>> suggestedProducts(
-            String[] products, String searchWord) {
-        TrieNode root = new TrieNode();
-        for (String product : products) {
-            TrieNode current = root;
-            for (char ch : product.toCharArray()) {
-                if (!current.children.containsKey(ch)) {
-                    current.children.put(ch, new TrieNode());
-                }
-                current = current.children.get(ch);
-            }
-            current.isEndOfWord = true;
-        }
-
-        List<List<String>> answer = new ArrayList<>();
-        TrieNode current = root;
-        StringBuilder prefix = new StringBuilder();
-        for (char ch : searchWord.toCharArray()) {
-            prefix.append(ch);
-            current = current == null ? null : current.children.get(ch);
-            List<String> suggestions = new ArrayList<>();
-            if (current != null) {
-                collect(current, new StringBuilder(prefix), suggestions);
-            }
-            answer.add(suggestions);
-        }
-        return answer;
-    }
-
-    private void collect(TrieNode current, StringBuilder prefix,
-                         List<String> result) {
-        if (result.size() == 3) return;
-        if (current.isEndOfWord) result.add(prefix.toString());
-        List<Character> keys = new ArrayList<>(current.children.keySet());
-        Collections.sort(keys);
-        for (char ch : keys) {
-            prefix.append(ch);
-            collect(current.children.get(ch), prefix, result);
-            prefix.deleteCharAt(prefix.length() - 1);
-        }
-    }
-
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        String[] products = {
-            "mobile", "mouse", "moneypot", "monitor", "mousepad"
-        };
-        System.out.println(
-            solution.suggestedProducts(products, "mouse")
-        );
-        // [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-        //  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]
-    }
-}`}
+            code={q8Approach1Java}
           />
           <CodeColumn
             lang="py"
-            code={`class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end_of_word = False
-
-
-class Solution:
-    def suggestedProducts(self, products, searchWord):
-        root = TrieNode()
-        for product in products:
-            current = root
-            for char in product:
-                if char not in current.children:
-                    current.children[char] = TrieNode()
-                current = current.children[char]
-            current.is_end_of_word = True
-
-        def collect(current, prefix, result):
-            if len(result) == 3:
-                return
-            if current.is_end_of_word:
-                result.append(prefix)
-            for char in sorted(current.children):
-                collect(current.children[char], prefix + char, result)
-
-        answer = []
-        current = root
-        prefix = ""
-        for char in searchWord:
-            prefix += char
-            current = current.children.get(char) if current else None
-            suggestions = []
-            if current is not None:
-                collect(current, prefix, suggestions)
-            answer.append(suggestions)
-        return answer
-
-
-if __name__ == "__main__":
-    solution = Solution()
-    products = ["mobile", "mouse", "moneypot", "monitor", "mousepad"]
-    print(solution.suggestedProducts(products, "mouse"))
-    # [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-    #  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]`}
+            code={q8Approach1Python}
           />
         </div>
       </div>
@@ -179,80 +79,11 @@ if __name__ == "__main__":
         <div className="lang-wrapper code-split">
           <CodeColumn
             lang="java"
-            code={`class Solution {
-    public List<List<String>> suggestedProducts(
-            String[] products, String searchWord) {
-        Arrays.sort(products);
-        List<List<String>> answer = new ArrayList<>();
-        StringBuilder prefix = new StringBuilder();
-        for (char ch : searchWord.toCharArray()) {
-            prefix.append(ch);
-            String key = prefix.toString();
-            int low = 0;
-            int high = products.length;
-            while (low < high) {
-                int mid = (low + high) / 2;
-                if (products[mid].compareTo(key) < 0) {
-                    low = mid + 1;
-                } else {
-                    high = mid;
-                }
-            }
-            List<String> suggestions = new ArrayList<>();
-            for (int i = low;
-                    i < products.length && suggestions.size() < 3; i++) {
-                if (!products[i].startsWith(key)) break;
-                suggestions.add(products[i]);
-            }
-            answer.add(suggestions);
-        }
-        return answer;
-    }
-
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        String[] products = {
-            "mobile", "mouse", "moneypot", "monitor", "mousepad"
-        };
-        System.out.println(
-            solution.suggestedProducts(products, "mouse")
-        );
-        // [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-        //  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]
-    }
-}`}
+            code={q8Approach2Java}
           />
           <CodeColumn
             lang="py"
-            code={`class Solution:
-    def suggestedProducts(self, products, searchWord):
-        products = sorted(products)
-        answer = []
-        prefix = ""
-        for char in searchWord:
-            prefix += char
-            low, high = 0, len(products)
-            while low < high:
-                mid = (low + high) // 2
-                if products[mid] < prefix:
-                    low = mid + 1
-                else:
-                    high = mid
-            suggestions = []
-            for product in products[low:]:
-                if not product.startswith(prefix) or len(suggestions) == 3:
-                    break
-                suggestions.append(product)
-            answer.append(suggestions)
-        return answer
-
-
-if __name__ == "__main__":
-    solution = Solution()
-    products = ["mobile", "mouse", "moneypot", "monitor", "mousepad"]
-    print(solution.suggestedProducts(products, "mouse"))
-    # [[mobile, moneypot, monitor], [mobile, moneypot, monitor],
-    #  [mouse, mousepad], [mouse, mousepad], [mouse, mousepad]]`}
+            code={q8Approach2Python}
           />
         </div>
       </div>

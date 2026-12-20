@@ -16,3 +16,15 @@
 - **Mobile Viewports**: Test components on small screens (~390px width / Pixel / iPhone).
 - **Portal Rendering**: Overlays and fullscreen players (like `AlgoReelsPlayer`) must render via `createPortal(..., document.body)` with `100dvh` to escape parent CSS `overflow`, `contain`, or `transform` clipping.
 - **Theme Contrast**: Always use semantic Tailwind classes (`bg-background text-foreground border-border`) or custom tokens. Avoid hardcoded hex colors that fail in light mode.
+
+## 4. Chains, DP, and code fidelity
+
+- Progressive/chain problems must advance one stage at a time, and every stage
+  must be independently solvable. Don't hide the epiphany behind a later stage;
+  each unlock should teach something new.
+- Bespoke DP visualizers live in `src/components/guide/dp/` and share
+  `DpVisualizerShell`. Their `simulate()` steps must mirror the exact Python
+  shown in `pythonCode` line by line — no invented pseudo-language, no skipped
+  helper lines.
+- A visualization that stops mid-recursion or ends without a `finished` summary
+  is a bug. Always close with the final state and a takeaway.

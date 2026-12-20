@@ -2,6 +2,8 @@ import { CompareTable, FlowDiagram } from "../../components/guide/OopsDiagrams";
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
+import { code0CODE, code1CODE, code2CODE, code3CODE } from "../../data/AIBasicsGuidePageCode";
+
 export default function AIBasicsGuidePage() {
   useGuideLogic();
 
@@ -477,13 +479,7 @@ export default function AIBasicsGuidePage() {
                 <div className="approach-panel active">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`Temperature: Controls the randomness of the output (usually 0.0 to 2.0).
-- 0.0: Highly deterministic. The model will almost always pick the most probable next word. Best for coding, math, and strict data extraction.
-- 0.7: Balanced. Good for conversational chatbots or drafting emails.
-- 1.5+: Highly creative, unpredictable, and prone to hallucinations. Best for poetry or wild brainstorming.
-
-Top-P / Top-K: 
-- Controls the pool of words the model considers. Instead of considering the entire dictionary, Top-P restricts the model to only the words that make up the top P% of probable next words.`}</code>
+                      <code>{code0CODE}</code>
                     </pre>
                   </div>
                 </div>
@@ -509,22 +505,7 @@ Top-P / Top-K:
                 <div className="approach-panel active">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`1. Architecture & Planning:
-   - I manually design the system architecture, database schema, and tech stack.
-   - I use AI as a sounding board to critique my architecture or suggest alternatives.
-
-2. Scaffolding:
-   - I use standard CLI tools (like Vite or Create-React-App) to scaffold the project reliably.
-
-3. Iterative Generation:
-   - I tackle one feature at a time. I prompt the AI to generate specific components (e.g., "Write a React component for a Login form using Tailwind").
-   - I review, test, and integrate the code manually.
-
-4. Using Agentic Tools:
-   - For massive refactors or writing unit tests across 50 files, I use Agentic tools (like an IDE-integrated agent) to automate the repetitive work.
-
-5. Human-in-the-loop:
-   - I never blindly copy-paste. I remain the lead engineer; the AI is my highly efficient pair-programmer.`}</code>
+                      <code>{code1CODE}</code>
                     </pre>
                   </div>
                 </div>
@@ -581,20 +562,7 @@ Top-P / Top-K:
                 <div className="approach-panel active">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`Zero-Shot Prompting:
-- Asking the model to do something without giving any examples.
-- "Write a python function to reverse a string."
-
-Few-Shot Prompting:
-- Providing 2-3 examples of the desired input/output format before asking the question. 
-- Great for enforcing specific JSON structures or tone.
-
-Chain-of-Thought (CoT):
-- Asking the model to "think step-by-step". 
-- This forces the LLM to output its reasoning before the final answer, drastically reducing logical errors in complex math or coding problems.
-
-Role-Playing Prompts:
-- "Act as a Senior Database Administrator..." This helps narrow the model's statistical weights to focus on domain-specific vocabulary and best practices.`}</code>
+                      <code>{code2CODE}</code>
                     </pre>
                   </div>
                 </div>
@@ -660,24 +628,7 @@ Role-Playing Prompts:
                 <div className="approach-panel active">
                   <div className="code-col">
                     <pre className="code-panel">
-                      <code>{`1. Map the Data Flow (The Foundation)
-- Don't start by looking at complex UI code. Start with the database.
-- Understand what data is being stored (e.g., Users, Posts, Comments). If you understand the data, the rest of the app makes sense.
-
-2. Follow the Breadcrumbs (Trace a Single Feature)
-- Pick one core feature (e.g., 'User Login' or 'Adding to Cart').
-- Trace the flow manually: What happens when the button is clicked? Which file handles the click? Which file talks to the database?
-
-3. Analyze the Folder Structure (The Map)
-- AI usually groups code into logical folders.
-- Identify where the UI components live (e.g., /components), where the pages are (/pages), and where the database logic is.
-
-4. Break the Code Intentionally (The Sandbox)
-- The fastest way to learn code you didn't write is to break it.
-- Change some text, remove a line of code, or change a variable. Watch how the app breaks, then try to fix it.
-
-5. Have the AI Explain Itself (The Tutor)
-- Pass the generated code back to the AI and prompt: "Explain how this codebase works. Which file is doing what, and how does data move between them?"`}</code>
+                      <code>{code3CODE}</code>
                     </pre>
                   </div>
                 </div>
