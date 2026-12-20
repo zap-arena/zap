@@ -393,7 +393,7 @@ export default function CurriculumDSAPage() {
                 <div>
                   <div className="card-header">
                     <div className="module-icon">🕸️</div>
-                    <span className="module-badge">7 Core Topics</span>
+                    <span className="module-badge">9 Core Topics</span>
                   </div>
                   <h3 className="module-title">Graphs</h3>
                   <p className="module-desc">
@@ -409,6 +409,8 @@ export default function CurriculumDSAPage() {
                     <li className="topic-tag">Topological Sort</li>
                     <li className="topic-tag">Connected Components</li>
                     <li className="topic-tag">Dijkstra</li>
+                    <li className="topic-tag">Number of Islands</li>
+                    <li className="topic-tag">Rotten Oranges</li>
                   </ul>
                 </div>
                 <a href="/curriculum/dsa/graphs" className="btn-open">

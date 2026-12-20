@@ -63,6 +63,9 @@ export default function GraphDsaGuidePage() {
             <a className="side-link" href="#q8">
               08 · Number of Islands (LC 200)
             </a>
+            <a className="side-link" href="#q9">
+              09 · Rotten Oranges
+            </a>
           </div>
         </nav>
 
@@ -1429,6 +1432,314 @@ void sink(char[][] grid, int i, int j, int m, int n) {
                 fill with an explicit BFS <code>deque</code> (and notice the
                 difference in peak memory: BFS holds only the perimeter wave,
                 roughly <code>min(M, N)</code>, rather than <code>M × N</code>).
+              </div>
+            </section>
+
+            {/* ---------------------------------------------- Q9 */}
+            <section className="question" id="q9">
+              <div className="q-head">
+                <span className="q-index">09</span>
+                <h2>Rotten Oranges</h2>
+                <span className="level-badge medium">Medium</span>
+              </div>
+              <p className="prompt">
+                A warehouse floor is an m × n grid: 0 is an empty cell, 1 is a
+                fresh orange and 2 is a rotten one. Every minute, each fresh
+                orange that is 4-directionally adjacent to a rotten orange
+                becomes rotten. Return the minimum minutes until no fresh orange
+                remains, or -1 if some orange can never rot.
+              </p>
+              <p className="prompt">
+                <b>Core logic:</b> this is a multi-source BFS. Seed the queue
+                with every rotten cell at time 0, then expand one full queue
+                layer per minute: each layer rots every fresh neighbour it can
+                reach. The number of layers that actually rotted something is
+                the answer. If any cell is still fresh afterwards, it was
+                unreachable, so return -1.
+              </p>
+              <div className="example">
+                Input: mat = [[2,1,0,2,1],[1,0,1,2,1],[1,0,0,2,1]] → Output: 2
+                (all fresh oranges rot in two waves)
+              </div>
+
+              <div className="tabs-wrapper">
+                <div className="approach-tabs" data-tabgroup="q9-approach">
+                  <button
+                    className="tab-btn brute active"
+                    data-target="q9-brute"
+                  >
+                    Minute Scan
+                  </button>
+                  <button className="tab-btn optimal" data-target="q9-opt">
+                    Multi-Source BFS
+                  </button>
+                </div>
+                <div className="approach-panel active" id="q9-brute">
+                  <div className="complexity">
+                    Time: <b>O((n·m)²)</b> worst case · Space: <b>O(n·m)</b> —
+                    each minute rescans the whole grid and copies it, and a long
+                    chain can need O(n·m) minutes
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`class Solution {
+
+    static int orangesRot(int[][] mat) {
+        int n = mat.length;
+        int m = mat[0].length;
+        int minutes = 0;
+
+        while (true) {
+            boolean changed = false;
+            int[][] next = new int[n][m];
+            for (int i = 0; i < n; i++) {
+                next[i] = mat[i].clone();
+            }
+
+            // Rot every orange that touches a rotten one right now.
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < m; j++) {
+                    if (mat[i][j] != 1) continue;
+                    if ((i > 0 && mat[i - 1][j] == 2)
+                            || (i < n - 1 && mat[i + 1][j] == 2)
+                            || (j > 0 && mat[i][j - 1] == 2)
+                            || (j < m - 1 && mat[i][j + 1] == 2)) {
+                        next[i][j] = 2;      // apply after the full scan
+                        changed = true;
+                    }
+                }
+            }
+
+            if (!changed) break;
+            for (int i = 0; i < n; i++) {
+                mat[i] = next[i];
+            }
+            minutes++;
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (mat[i][j] == 1) return -1;
+            }
+        }
+        return minutes;
+    }
+
+    public static void main(String[] args) {
+        int[][] mat = {{2, 1, 0, 2, 1},
+                       {1, 0, 1, 2, 1},
+                       {1, 0, 0, 2, 1}};
+        System.out.println(orangesRot(mat));
+    }
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def oranges_rot(mat):
+    n, m = len(mat), len(mat[0])
+    minutes = 0
+
+    while True:
+        changed = False
+        nxt = [row[:] for row in mat]
+
+        # Rot every orange that touches a rotten one right now.
+        for i in range(n):
+            for j in range(m):
+                if mat[i][j] != 1:
+                    continue
+                if ((i > 0 and mat[i - 1][j] == 2)
+                        or (i < n - 1 and mat[i + 1][j] == 2)
+                        or (j > 0 and mat[i][j - 1] == 2)
+                        or (j < m - 1 and mat[i][j + 1] == 2)):
+                    nxt[i][j] = 2          # apply after the full scan
+                    changed = True
+
+        if not changed:
+            break
+        mat = nxt
+        minutes += 1
+
+    for row in mat:
+        if 1 in row:
+            return -1
+    return minutes
+
+
+if __name__ == "__main__":
+    grid = [[2, 1, 0, 2, 1],
+            [1, 0, 1, 2, 1],
+            [1, 0, 0, 2, 1]]
+    print(oranges_rot(grid))`}</code>
+                      </pre>
+                    </div>
+                  </div>
+                </div>
+                <div className="approach-panel" id="q9-opt">
+                  <div className="complexity">
+                    Time: <b>O(n·m)</b> · Space: <b>O(n·m)</b> — every cell
+                    enters the queue at most once, and each BFS level is exactly
+                    one minute
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`import java.util.Queue;
+import java.util.LinkedList;
+
+class Solution {
+
+    // isSafe: to control boundaries
+    static boolean isSafe(int i, int j, int n, int m) {
+        return (i >= 0 && i < n && j >= 0 && j < m);
+    }
+
+    // code starts here
+    static int orangesRot(int[][] mat) {
+        int n = mat.length;
+        int m = mat[0].length;
+
+        Queue<int[]> q = new LinkedList<>();
+
+        int elapsedTime = 0;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (mat[i][j] == 2) {
+                    q.add(new int[]{i, j});
+                }
+            }
+        }
+
+        // directions for all four adjacent cells - top, bottom, left, right
+        int[][] directions = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+
+        while (!q.isEmpty()) {
+            int size = q.size();
+            boolean flag = false;
+
+            for (int i = 0; i < size; i++) {
+                int[] cell = q.poll();
+                int x = cell[0];
+                int y = cell[1];
+
+                for (int[] dir : directions) {
+                    int nx = x + dir[0];
+                    int ny = y + dir[1];
+
+                    if (isSafe(nx, ny, n, m) && mat[nx][ny] == 1) {
+                        mat[nx][ny] = 2;
+                        q.add(new int[]{nx, ny});
+                        flag = true;
+                    }
+                }
+            }
+
+            if (flag)
+                elapsedTime++;
+        }
+
+        // return -1 if any fresh oranges present
+        // even after the process
+        // then that orange won't be affected at all
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (mat[i][j] == 1)
+                    return -1;
+            }
+        }
+
+        return elapsedTime;
+    }
+
+    public static void main(String[] args) {
+        int[][] mat = {{2, 1, 0, 2, 1},
+                       {1, 0, 1, 2, 1},
+                       {1, 0, 0, 2, 1}};
+        System.out.println(orangesRot(mat));
+    }
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`from collections import deque
+
+
+# is_safe: to control boundaries
+def is_safe(i, j, n, m):
+    return 0 <= i < n and 0 <= j < m
+
+
+# code starts here
+def oranges_rot(mat):
+    n = len(mat)
+    m = len(mat[0])
+
+    q = deque()
+
+    elapsed_time = 0
+
+    for i in range(n):
+        for j in range(m):
+            if mat[i][j] == 2:
+                q.append((i, j))
+
+    # directions for all four adjacent cells - top, bottom, left, right
+    directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+
+    while q:
+        size = len(q)
+        flag = False
+
+        for _ in range(size):
+            x, y = q.popleft()
+
+            for dx, dy in directions:
+                nx = x + dx
+                ny = y + dy
+
+                if is_safe(nx, ny, n, m) and mat[nx][ny] == 1:
+                    mat[nx][ny] = 2
+                    q.append((nx, ny))
+                    flag = True
+
+        if flag:
+            elapsed_time += 1
+
+    # return -1 if any fresh oranges present
+    # even after the process
+    # then that orange won't be affected at all
+    for i in range(n):
+        for j in range(m):
+            if mat[i][j] == 1:
+                return -1
+
+    return elapsed_time
+
+
+if __name__ == "__main__":
+    grid = [[2, 1, 0, 2, 1],
+            [1, 0, 1, 2, 1],
+            [1, 0, 0, 2, 1]]
+    print(oranges_rot(grid))`}</code>
+                      </pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="twist">
+                <strong>One step further:</strong> The BFS increments the minute
+                counter only when a layer actually rots something. Why is that
+                condition needed, and what would the answer be for [[2,2,1]] if
+                you incremented for every layer instead? Then try [[1]] and
+                explain why the final fresh-cell check is unavoidable.
               </div>
             </section>
           </div>
