@@ -10,15 +10,14 @@ export default function ThemeColorPicker({
   size?: "sm" | "xs";
 }) {
   const { accent, setAccent, accents } = useAccent();
-
   return (
     <Popover>
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
           size="icon"
-          title="Change theme color"
-          aria-label="Change theme color"
+          title="Theme color"
+          aria-label="Theme color"
           className={cn(
             size === "xs" ? "h-7 w-7" : "h-8 w-8",
             "text-muted-foreground hover:text-foreground transition-colors",
@@ -27,9 +26,9 @@ export default function ThemeColorPicker({
           <Palette size={size === "xs" ? 13 : 15} />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-64 p-3">
+      <PopoverContent align="end" className="w-72 p-3">
         <p className="mb-2.5 text-xs font-semibold text-foreground">
-          Select Color
+          Accent color
         </p>
         <div className="grid max-h-72 grid-cols-2 gap-2 overflow-y-auto pr-0.5">
           {accents.map((a) => {

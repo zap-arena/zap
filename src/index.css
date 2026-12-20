@@ -5201,3 +5201,458 @@ body[data-lang="py"] .code-split {
   overflow-wrap: normal;
   word-break: normal;
 }
+
+/* ---------- Visualizer fullscreen ---------- */
+.viz-fullscreen-active:fullscreen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  overflow-y: auto;
+  background: hsl(var(--card));
+}
+
+.viz-fs-fallback {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 200;
+  width: 100vw !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  overflow-y: auto;
+  background: hsl(var(--card));
+}
+
+.visualizer-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: clamp(16rem, 42vh, 24rem);
+  overflow: auto;
+}
+
+.visualizer-shell,
+.visualizer-grid,
+.visualizer-left,
+.visualizer-panel,
+.code-panel,
+.state-panel {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.visualizer-fit {
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.visualizer-content {
+  width: max-content;
+  max-width: none;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 180ms ease-out;
+}
+
+/* ---------- Hashmap visualizer ---------- */
+.hashmap-stage {
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: 1rem;
+  background: hsl(var(--card) / 0.8);
+  padding: clamp(1rem, 2vw, 1.25rem);
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04);
+}
+
+.hashmap-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  justify-content: safe center;
+  gap: 0.625rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.hashmap-cell {
+  flex: 0 0 auto;
+  width: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.6rem;
+  border: 1.5px solid hsl(var(--border) / 0.9);
+  border-radius: 0.75rem;
+  background: hsl(var(--muted) / 0.35);
+  color: hsl(var(--foreground));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+button.hashmap-cell {
+  cursor: pointer;
+}
+
+.hashmap-cell:hover {
+  background: hsl(var(--muted) / 0.6);
+  border-color: hsl(var(--border));
+}
+
+.hashmap-cell:active {
+  transform: translateY(1px);
+}
+
+.hashmap-cell:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.hashmap-stage .hashmap-cell > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hashmap-stage .hashmap-cell > span:last-child {
+  font-size: 0.6rem;
+  opacity: 0.75;
+}
+
+.hashmap-stage .hashmap-cell.is-active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.14);
+  box-shadow:
+    0 0 0 4px hsl(var(--primary) / 0.18),
+    0 6px 18px hsl(var(--foreground) / 0.08);
+  transform: translateY(-1px);
+}
+
+.hashmap-stage .hashmap-cell.is-seen {
+  border-color: hsl(38 92% 50% / 0.55);
+  background: hsl(38 92% 50% / 0.16);
+}
+
+.hashmap-stage .hashmap-cell.is-unique {
+  border-color: hsl(160 84% 39% / 0.55);
+  background: hsl(160 84% 39% / 0.14);
+}
+
+.hashmap-stage .hashmap-cell.is-repeated,
+.hashmap-stage .hashmap-cell.is-skipped {
+  border-color: hsl(0 72% 51% / 0.55);
+  background: hsl(0 72% 51% / 0.14);
+}
+
+.hashmap-stage .rounded-md.border {
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.visualizer-shell:fullscreen,
+.visualizer-shell.viz-fs-fallback {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 0;
+  border-radius: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.visualizer-shell:fullscreen > :not(.visualizer-grid),
+.visualizer-shell.viz-fs-fallback > :not(.visualizer-grid) {
+  flex: 0 0 auto;
+}
+
+.visualizer-shell:fullscreen .visualizer-grid,
+.visualizer-shell.viz-fs-fallback .visualizer-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.visualizer-shell .code-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.visualizer-grid:fullscreen,
+.visualizer-grid.viz-fs-fallback {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.visualizer-grid:fullscreen > *,
+.visualizer-grid.viz-fs-fallback > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.visualizer-grid:fullscreen .visualizer-left,
+.visualizer-grid.viz-fs-fallback .visualizer-left {
+  flex: 1.45 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.visualizer-grid:fullscreen .visualizer-panel,
+.visualizer-grid.viz-fs-fallback .visualizer-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.visualizer-grid:fullscreen .visualizer-panel > :not(.visualizer-canvas),
+.visualizer-grid.viz-fs-fallback .visualizer-panel > :not(.visualizer-canvas) {
+  flex: 0 0 auto;
+}
+
+.visualizer-grid:fullscreen .visualizer-canvas,
+.visualizer-grid.viz-fs-fallback .visualizer-canvas {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.visualizer-grid:fullscreen .state-panel,
+.visualizer-grid.viz-fs-fallback .state-panel {
+  flex: 0 0 auto;
+  max-height: 30%;
+  overflow: auto;
+}
+
+.visualizer-grid:fullscreen .code-panel,
+.visualizer-grid.viz-fs-fallback .code-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.visualizer-grid:fullscreen .code-panel pre,
+.visualizer-grid.viz-fs-fallback .code-panel pre {
+  font-size: clamp(14px, 1.2vw, 20px);
+}
+
+@media (max-width: 900px) {
+  .visualizer-shell:fullscreen,
+  .visualizer-shell.viz-fs-fallback {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .visualizer-grid:fullscreen,
+  .visualizer-grid.viz-fs-fallback {
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .visualizer-grid:fullscreen .visualizer-left,
+  .visualizer-grid.viz-fs-fallback .visualizer-left {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .visualizer-grid:fullscreen .visualizer-panel,
+  .visualizer-grid.viz-fs-fallback .visualizer-panel {
+    min-height: 0;
+  }
+
+  .visualizer-grid:fullscreen .state-panel,
+  .visualizer-grid.viz-fs-fallback .state-panel {
+    max-height: 22vh;
+  }
+
+  .visualizer-grid:fullscreen .code-panel,
+  .visualizer-grid.viz-fs-fallback .code-panel {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 40vh;
+    overflow: auto;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hashmap-row {
+    gap: 0.5rem;
+  }
+
+  .hashmap-cell {
+    width: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .visualizer-grid:fullscreen .code-panel,
+  .visualizer-grid.viz-fs-fallback .code-panel {
+    max-height: 38vh;
+  }
+
+  .visualizer-grid:fullscreen .state-panel,
+  .visualizer-grid.viz-fs-fallback .state-panel {
+    max-height: 18vh;
+  }
+
+  .visualizer-shell {
+    padding: 0.75rem;
+  }
+
+  .visualizer-panel,
+  .state-panel,
+  .code-panel {
+    padding: 1rem;
+  }
+
+  .visualizer-canvas {
+    height: clamp(12rem, 38vh, 18rem);
+  }
+
+  .hashmap-stage {
+    padding: 0.875rem;
+  }
+
+  .hashmap-row {
+    gap: 0.5rem;
+  }
+
+  .hashmap-cell {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .hashmap-stage .hashmap-cell > span:first-child {
+    font-size: 0.85rem;
+  }
+
+  .hashmap-stage .hashmap-cell > span:last-child {
+    font-size: 0.55rem;
+  }
+
+  .hashmap-stage .rounded-md.border {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.45rem;
+  }
+}
+
+/* ---------- Light Grey background theme (shadcn CSS-variable theme) ----------
+   Toggled by [data-background="grey"] on <html> (see src/store/theme.ts).
+   Overrides the surface tokens only; foregrounds stay the shadcn defaults.
+   "white" (default / absent attribute) keeps the stock :root / .dark values. */
+:root[data-background="grey"] {
+  --background: 220 14% 96.5%;
+  --card: 220 16% 99%;
+  --popover: 220 16% 99%;
+  --secondary: 220 12% 93%;
+  --muted: 220 12% 93%;
+  --accent: 220 12% 93%;
+  --border: 220 12% 87.5%;
+  --input: 220 12% 87.5%;
+  --surface-1: 220 16% 99%;
+  --surface-2: 220 12% 93%;
+  --surface-3: 220 12% 90%;
+  --gradient-dark: linear-gradient(
+    180deg,
+    hsl(220 12% 93%),
+    hsl(220 16% 99%)
+  );
+  --guide-surface: 220 16% 99%;
+  --guide-surface-2: 220 12% 94%;
+  --guide-surface-3: 220 12% 90.5%;
+  --guide-border: 220 12% 87.5%;
+  --guide-border-strong: 220 12% 80%;
+}
+
+:root[data-background="grey"].dark {
+  --background: 220 12% 10%;
+  --card: 220 12% 13%;
+  --popover: 220 12% 13%;
+  --secondary: 220 10% 16%;
+  --muted: 220 10% 16%;
+  --accent: 220 10% 16%;
+  --border: 220 10% 23%;
+  --input: 220 10% 23%;
+  --surface-1: 220 12% 13%;
+  --surface-2: 220 10% 16%;
+  --surface-3: 220 10% 20%;
+  --gradient-dark: linear-gradient(
+    180deg,
+    hsl(220 10% 16%),
+    hsl(220 12% 10%)
+  );
+  --guide-surface: 220 12% 13%;
+  --guide-surface-2: 220 10% 16%;
+  --guide-surface-3: 220 10% 20%;
+  --guide-border: 220 10% 23%;
+  --guide-border-strong: 220 10% 30%;
+}
+
+/* ---------- Cloud / rainy background theme (lit light grey) ----------
+   Toggled by [data-background="cloud"] on <html> (see src/store/theme.ts).
+   A subtle light grey used as an alternate background to white — softer on
+   the eyes than pure white but still light (daytime rainy clouds). */
+:root[data-background="cloud"] {
+  --background: 215 12% 88%;
+  --card: 215 12% 90%;
+  --popover: 215 12% 90%;
+  --secondary: 215 12% 82%;
+  --muted: 215 12% 82%;
+  --accent: 215 12% 82%;
+  --border: 215 12% 76%;
+  --input: 215 12% 76%;
+  --surface-1: 215 12% 90%;
+  --surface-2: 215 12% 82%;
+  --surface-3: 215 12% 78%;
+  --gradient-dark: linear-gradient(
+    180deg,
+    hsl(215 12% 82%),
+    hsl(215 12% 90%)
+  );
+  --guide-surface: 215 12% 90%;
+  --guide-surface-2: 215 12% 86%;
+  --guide-surface-3: 215 12% 78%;
+  --guide-border: 215 12% 76%;
+  --guide-border-strong: 215 12% 68%;
+}
+
+/* Remove the cloud background attribute when switching away from cloud theme.
+   Handled in src/store/theme.ts applyTheme. */
