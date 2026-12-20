@@ -150,7 +150,7 @@
     transform: translateX(400%);
   }
 }
-@key zap-flash {
+@keyframes zap-flash {
   0% {
     opacity: 1;
   }
@@ -210,6 +210,18 @@
   bottom: -60px;
   right: -80px;
   animation: zap-blob-drift 10s ease-in-out infinite reverse;
+}
+.zap-loading-sky-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    hsl(0 0% 100% / 0.9) 0%,
+    hsl(200 100% 70% / 0.25) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+  animation: zap-sky-flash 0.7s ease-in-out infinite;
 }
 .zap-loading-inner {
   display: flex;
