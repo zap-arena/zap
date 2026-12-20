@@ -317,7 +317,7 @@ export default function App() {
             }
           />
           <Route
-            path="/design-systems"
+            path="/design-systems/*"
             element={
               <RequireAuth>
                 {FEATURES.designSystems.showCourse ? (

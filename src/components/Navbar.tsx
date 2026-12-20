@@ -8,7 +8,7 @@ import {
   User,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FEATURES } from "../config/features";
 import { useChristmasSeason } from "../lib/christmas";
 import { useAuth } from "../store/auth";
@@ -42,7 +42,14 @@ const NAV_LINKS = [
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const christmas = useChristmasSeason();
+
+  const isNavActive = (to: string) => {
+    if (to === "/") return pathname === "/";
+    if (to === "/curriculum/dsa") return pathname.startsWith("/curriculum");
+    return pathname === to || pathname.startsWith(`${to}/`);
+  };
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -59,15 +66,15 @@ export default function Navbar() {
   };
 
   return (
-    <>
+    <header className="sticky top-0 z-50 w-full shrink-0">
       <ChristmasBanner active={christmas} />
       <nav
-        className={`h-16 md:h-20 flex items-center px-4 sm:px-6 lg:px-10 gap-3 sm:gap-6 sticky top-0 z-50 transition-colors duration-300 ${
+        className={`relative h-16 md:h-20 flex items-center px-4 sm:px-6 lg:px-10 gap-3 sm:gap-6 transition-colors duration-300 ${
           christmas ? "christmas-nav-active" : ""
         } ${
           scrolled
             ? "bg-background/80 backdrop-blur-md border-b border-border/60 shadow-sm"
-            : "bg-transparent border-b border-transparent"
+            : "bg-background/70 backdrop-blur-sm border-b border-transparent"
         }`}
       >
         <Link
@@ -87,20 +94,27 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-8">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 whitespace-nowrap"
-            >
-              {link.label}
-              {link.badge && (
-                <span className="text-[10px] font-bold bg-emerald-400/20 text-emerald-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
-                  {link.badge}
-                </span>
-              )}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = isNavActive(link.to);
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-lg ${
+                  active
+                    ? "text-foreground font-bold bg-primary/10 border border-primary/25"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {link.label}
+                {link.badge && (
+                  <span className="text-[10px] font-bold bg-emerald-400/20 text-emerald-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                    {link.badge}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="hidden md:block flex-1" />
@@ -215,21 +229,28 @@ export default function Navbar() {
                 </div>
               )}
               <div className="flex flex-col gap-1 mt-8">
-                {NAV_LINKS.map((link) => (
-                  <SheetClose asChild key={link.to}>
-                    <Link
-                      to={link.to}
-                      className="flex items-center gap-2 px-3 py-3 rounded-lg text-sm font-medium text-foreground hover:bg-secondary transition-colors"
-                    >
-                      {link.label}
-                      {link.badge && (
-                        <span className="text-[10px] font-bold bg-emerald-400/20 text-emerald-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
-                          {link.badge}
-                        </span>
-                      )}
-                    </Link>
-                  </SheetClose>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const active = isNavActive(link.to);
+                  return (
+                    <SheetClose asChild key={link.to}>
+                      <Link
+                        to={link.to}
+                        className={`flex items-center gap-2 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
+                          active
+                            ? "bg-primary/15 text-foreground font-bold border border-primary/30"
+                            : "text-foreground hover:bg-secondary"
+                        }`}
+                      >
+                        {link.label}
+                        {link.badge && (
+                          <span className="text-[10px] font-bold bg-emerald-400/20 text-emerald-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                            {link.badge}
+                          </span>
+                        )}
+                      </Link>
+                    </SheetClose>
+                  );
+                })}
               </div>
 
               <div className="flex items-center justify-between px-3">
@@ -299,6 +320,6 @@ export default function Navbar() {
           </Sheet>
         </div>
       </nav>
-    </>
+    </header>
   );
 }

@@ -1,5 +1,10 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import ArchitectureDeepWalkthrough from "@/components/guide/ArchitectureDeepWalkthrough";
+import {
+  type DeepWalkthroughSpec,
+  getWalkthroughForScenario,
+} from "@/data/deepWalkthroughData";
 import { getRelatedHierarchyInsights } from "@/data/designSystemGraphData";
 import {
   type ArchConnector,
@@ -24,12 +29,20 @@ interface VisibilityControlProps {
 interface UberArchitectureCanvasProps {
   onBackToGraph: () => void;
   initialView?: ArchViewKey;
+  controlledViewKey?: ArchViewKey;
+  onViewChange?: (viewKey: ArchViewKey) => void;
+  controlledWalkthroughOpen?: boolean;
+  onWalkthroughChange?: (open: boolean) => void;
+  scenarioId?: string;
   scenarioLabel?: string;
+  onSwitchScenario?: (id: "uber" | "netflix" | "spotify") => void;
+  onOpenScenarioHub?: () => void;
   viewsOverride?: Record<ArchViewKey, ArchView>;
   flowsOverride?: Record<
     string,
     { label: string; steps: { nodeId: string; note: string }[] }
   >;
+  walkthroughOverride?: DeepWalkthroughSpec;
   onEditBuilder?: () => void;
   visibilityControl?: VisibilityControlProps;
 }
@@ -1266,9 +1279,17 @@ interface HoverState {
 export default function UberArchitectureCanvas({
   onBackToGraph,
   initialView = "root",
+  controlledViewKey,
+  onViewChange,
+  controlledWalkthroughOpen,
+  onWalkthroughChange,
+  scenarioId,
   scenarioLabel = "Portal Flow",
+  onSwitchScenario,
+  onOpenScenarioHub,
   viewsOverride,
   flowsOverride,
+  walkthroughOverride,
   onEditBuilder,
   visibilityControl,
 }: UberArchitectureCanvasProps) {
@@ -1278,8 +1299,14 @@ export default function UberArchitectureCanvas({
     string,
     { label: string; steps: { nodeId: string; note: string }[] }
   > = flowsOverride ?? UBER_FLOWS;
+  const activeWalkthrough = useMemo(
+    () => walkthroughOverride ?? getWalkthroughForScenario(scenarioLabel),
+    [scenarioLabel, walkthroughOverride],
+  );
 
-  const [stack, setStack] = useState<ArchViewKey[]>([initialView]);
+  const [stack, setStack] = useState<ArchViewKey[]>([
+    controlledViewKey ?? initialView,
+  ]);
   const [zoomPct, setZoomPct] = useState<number>(100);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
@@ -1287,6 +1314,37 @@ export default function UberArchitectureCanvas({
   const [flowStepIdx, setFlowStepIdx] = useState<number>(-1);
   const [sticky, setSticky] = useState<StickyState | null>(null);
   const [hoverTip, setHoverTip] = useState<HoverState | null>(null);
+  const [localWalkthroughOpen, setLocalWalkthroughOpen] = useState(false);
+  const walkthroughOpen =
+    controlledWalkthroughOpen !== undefined
+      ? controlledWalkthroughOpen
+      : localWalkthroughOpen;
+
+  const setWalkthroughState = useCallback(
+    (open: boolean) => {
+      if (onWalkthroughChange) onWalkthroughChange(open);
+      else setLocalWalkthroughOpen(open);
+    },
+    [onWalkthroughChange],
+  );
+
+  // Synchronize view stack when URL search params change (e.g. Browser Back/Forward)
+  useEffect(() => {
+    if (!controlledViewKey) return;
+    setStack((prev) => {
+      const top = prev[prev.length - 1];
+      if (top === controlledViewKey) return prev;
+      if (controlledViewKey === "root") return ["root"];
+      const existingIdx = prev.indexOf(controlledViewKey);
+      if (existingIdx >= 0) return prev.slice(0, existingIdx + 1);
+      if (!activeViews[controlledViewKey]) return prev;
+      return ["root", controlledViewKey];
+    });
+    setZoomPct(100);
+    setPan({ x: 0, y: 0 });
+    setSticky(null);
+    setHoverTip(null);
+  }, [activeViews, controlledViewKey]);
 
   const boardRef = useRef<HTMLDivElement | null>(null);
   const dragStateRef = useRef({
@@ -1330,22 +1388,28 @@ export default function UberArchitectureCanvas({
       soundEffects.playWhoosh();
       const targetView = node.childView;
       setStack((prev) => [...prev, targetView]);
+      onViewChange?.(targetView);
       setZoomPct(100);
       setPan({ x: 0, y: 0 });
       setSticky(null);
       setHoverTip(null);
     },
-    [activeViews],
+    [activeViews, onViewChange],
   );
 
-  const goToStackIndex = useCallback((index: number) => {
-    soundEffects.playPop();
-    setStack((prev) => prev.slice(0, index + 1));
-    setZoomPct(100);
-    setPan({ x: 0, y: 0 });
-    setSticky(null);
-    setHoverTip(null);
-  }, []);
+  const goToStackIndex = useCallback(
+    (index: number) => {
+      soundEffects.playPop();
+      const targetKey = stack[index] ?? "root";
+      setStack((prev) => prev.slice(0, index + 1));
+      onViewChange?.(targetKey);
+      setZoomPct(100);
+      setPan({ x: 0, y: 0 });
+      setSticky(null);
+      setHoverTip(null);
+    },
+    [onViewChange, stack],
+  );
 
   const adjustZoom = useCallback((delta: number) => {
     setZoomPct((prev) => Math.max(50, Math.min(240, prev + delta)));
@@ -1602,7 +1666,7 @@ export default function UberArchitectureCanvas({
       {/* Top-Left Back to Graph + Breadcrumbs */}
       <div
         data-arch-interactive="true"
-        className="absolute top-3 left-3 z-20 flex items-center gap-1.5 flex-wrap max-w-[calc(100vw-24px)] rounded-xl border px-2.5 py-1.5 shadow-md backdrop-blur-md"
+        className="absolute top-3 left-3 z-20 flex items-center gap-1.5 flex-nowrap overflow-x-auto md:overflow-visible md:flex-wrap max-w-[calc(100vw-24px)] rounded-xl border px-2.5 py-1.5 shadow-md backdrop-blur-md"
         style={{
           background: "var(--arch-hud-bg)",
           borderColor: "var(--arch-border)",
@@ -1621,11 +1685,84 @@ export default function UberArchitectureCanvas({
             color: "var(--arch-fg)",
           }}
         >
-          ← Back to Neon Graph
+          ← Graph
         </button>
-        <span className="text-xs font-extrabold hidden sm:inline">
+
+        {stack.length > 1 && (
+          <button
+            type="button"
+            onClick={() => goToStackIndex(stack.length - 2)}
+            className="inline-flex items-center gap-1 rounded-md border border-sky-500/60 bg-sky-500/15 px-2 py-1 text-[11px] font-extrabold text-sky-700 dark:text-sky-300 cursor-pointer"
+          >
+            ↑ Up Level
+          </button>
+        )}
+
+        {onSwitchScenario && (
+          <div className="hidden lg:inline-flex items-center rounded-md border border-border bg-card/80 p-0.5 gap-0.5">
+            {(
+              [
+                ["uber", "🚕 Uber"],
+                ["netflix", "🎬 Netflix"],
+                ["spotify", "🎵 Spotify"],
+              ] as const
+            ).map(([sid, lbl]) => {
+              const active = scenarioId === sid;
+              return (
+                <button
+                  key={sid}
+                  type="button"
+                  onClick={() => {
+                    if (!active) onSwitchScenario(sid);
+                  }}
+                  className={`rounded px-2 py-0.5 text-[10.5px] font-bold cursor-pointer transition-colors ${
+                    active
+                      ? "bg-teal-600 text-white"
+                      : "hover:bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {lbl}
+                </button>
+              );
+            })}
+            {onOpenScenarioHub && (
+              <button
+                type="button"
+                onClick={onOpenScenarioHub}
+                className="rounded px-2 py-0.5 text-[10.5px] font-bold hover:bg-muted cursor-pointer text-muted-foreground"
+              >
+                🌐 All
+              </button>
+            )}
+          </div>
+        )}
+
+        {!onSwitchScenario && onOpenScenarioHub && (
+          <button
+            type="button"
+            onClick={onOpenScenarioHub}
+            className="hidden sm:inline-flex rounded-md border border-border bg-card px-2 py-1 text-[11px] font-bold cursor-pointer"
+          >
+            🌐 Scenarios
+          </button>
+        )}
+
+        <span className="text-xs font-extrabold hidden xl:inline">
           {scenarioLabel}
         </span>
+        <button
+          type="button"
+          onClick={() => {
+            soundEffects.playWhoosh();
+            setWalkthroughState(true);
+          }}
+          className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer shadow-sm transition-transform hover:scale-[1.02]"
+          style={{
+            background: "linear-gradient(135deg, #2563eb, #7c3aed)",
+          }}
+        >
+          📖 More Details
+        </button>
         {onEditBuilder && (
           <button
             type="button"
@@ -2091,6 +2228,17 @@ export default function UberArchitectureCanvas({
             </button>
           )}
         </div>
+      )}
+
+      {walkthroughOpen && (
+        <ArchitectureDeepWalkthrough
+          spec={activeWalkthrough}
+          onClose={() => setWalkthroughState(false)}
+          onBackToGraph={() => {
+            setWalkthroughState(false);
+            onBackToGraph();
+          }}
+        />
       )}
     </div>
   );

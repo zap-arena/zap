@@ -1,4 +1,5 @@
 import type React from "react";
+import ConceptStoryDeck from "../../components/guide/ConceptStoryDeck";
 import GraphTypesGallery from "../../components/guide/GraphTypesGallery";
 import GraphVisualizer from "../../components/guide/GraphVisualizer";
 import {
@@ -13,7 +14,9 @@ import {
   graphDfsApproaches,
   topoSortApproaches,
 } from "../../components/guide/graphVisualizations";
+import NumberOfIslandsVisualizer from "../../components/guide/NumberOfIslandsVisualizer";
 import Navbar from "../../components/Navbar";
+import { FEATURES } from "../../config/features";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 
 export default function GraphDsaGuidePage() {
@@ -53,6 +56,12 @@ export default function GraphDsaGuidePage() {
             <div className="side-group-label">Weighted</div>
             <a className="side-link" href="#q7">
               07 · Shortest Path with Weights
+            </a>
+          </div>
+          <div className="side-group">
+            <div className="side-group-label">LeetCode · 2D Grid</div>
+            <a className="side-link" href="#q8">
+              08 · Number of Islands (LC 200)
             </a>
           </div>
         </nav>
@@ -99,6 +108,20 @@ export default function GraphDsaGuidePage() {
           </div>
 
           <div className="content">
+            {FEATURES.conceptStory.showDeck && (
+              <section className="question" id="concept-story">
+                <ConceptStoryDeck
+                  storyId="number-of-islands"
+                  onJumpToVisualizer={() => {
+                    const targetBtn = document.querySelector<HTMLAnchorElement>(
+                      '.side-link[href="#q8"]',
+                    );
+                    targetBtn?.click();
+                  }}
+                />
+              </section>
+            )}
+
             <div className="intro">
               <h1>Graphs, foundations to shortest paths</h1>
               <p>
@@ -1224,6 +1247,188 @@ def dijkstra(start, adj):
                 on &quot;no later path can be cheaper&quot;. Construct a
                 3-vertex graph with one negative edge where it returns the wrong
                 answer, then name the algorithm you would reach for instead.
+              </div>
+            </section>
+
+            {/* ---------------------------------------------- Q8 */}
+            <section className="question" id="q8">
+              <div className="q-head">
+                <span className="q-index">08</span>
+                <h2>Number of Islands (LeetCode 200)</h2>
+                <span className="level-badge medium">LeetCode · Medium</span>
+              </div>
+              <p className="prompt">
+                Given an <code>m × n</code> 2D binary grid where{" "}
+                <code>&apos;1&apos;</code> represents land and{" "}
+                <code>&apos;0&apos;</code> represents water, count how many
+                distinct islands exist. An island is formed by connecting
+                adjacent lands horizontally or vertically (4-directionally) —
+                diagonal cells never connect.
+              </p>
+              <div className="example">
+                Input: grid = 4×5
+                [[&quot;1&quot;,&quot;1&quot;,&quot;0&quot;,&quot;0&quot;,&quot;0&quot;],
+                [&quot;1&quot;,&quot;1&quot;,&quot;0&quot;,&quot;0&quot;,&quot;0&quot;],
+                [&quot;0&quot;,&quot;0&quot;,&quot;1&quot;,&quot;0&quot;,&quot;0&quot;],
+                [&quot;0&quot;,&quot;0&quot;,&quot;0&quot;,&quot;1&quot;,&quot;1&quot;]]
+                → Output: 3 islands
+              </div>
+
+              <NumberOfIslandsVisualizer />
+
+              <div className="tabs-wrapper">
+                <div className="approach-tabs" data-tabgroup="q8-approach">
+                  <button
+                    className="tab-btn brute active"
+                    data-target="q8-brute"
+                  >
+                    Read-Only Visited Matrix
+                  </button>
+                  <button className="tab-btn optimal" data-target="q8-opt">
+                    Optimal · In-Place Flood-Sink DFS
+                  </button>
+                </div>
+                <div className="approach-panel active" id="q8-brute">
+                  <div className="complexity">
+                    Time: <b>O(M × N)</b> · Space: <b>O(M × N)</b> — keeps the
+                    input grid unmodified by allocating a separate boolean
+                    visited matrix
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`int numIslandsReadOnly(char[][] grid) {
+    if (grid == null || grid.length == 0) return 0;
+    int m = grid.length, n = grid[0].length, count = 0;
+    boolean[][] seen = new boolean[m][n];
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (grid[i][j] == '1' && !seen[i][j]) {
+                count++;
+                dfs(grid, seen, i, j, m, n);
+            }
+        }
+    }
+    return count;
+}
+
+void dfs(char[][] g, boolean[][] seen, int i, int j, int m, int n) {
+    if (i < 0 || j < 0 || i >= m || j >= n || g[i][j] != '1' || seen[i][j]) {
+        return;
+    }
+    seen[i][j] = true;
+    dfs(g, seen, i + 1, j, m, n);
+    dfs(g, seen, i - 1, j, m, n);
+    dfs(g, seen, i, j + 1, m, n);
+    dfs(g, seen, i, j - 1, m, n);
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def numIslands_readonly(grid):
+    if not grid:
+        return 0
+    m, n = len(grid), len(grid[0])
+    seen = [[False] * n for _ in range(m)]
+    count = 0
+
+    def dfs(i, j):
+        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] != '1' or seen[i][j]:
+            return
+        seen[i][j] = True
+        dfs(i + 1, j)
+        dfs(i - 1, j)
+        dfs(i, j + 1)
+        dfs(i, j - 1)
+
+    for i in range(m):
+        for j in range(n):
+            if grid[i][j] == '1' and not seen[i][j]:
+                count += 1
+                dfs(i, j)
+    return count`}</code>
+                      </pre>
+                    </div>
+                  </div>
+                </div>
+                <div className="approach-panel" id="q8-opt">
+                  <div className="complexity">
+                    Time: <b>O(M × N)</b> · Space: <b>O(M × N)</b> worst-case
+                    recursion stack (zero extra visited array allocation — sinks
+                    land in-place)
+                  </div>
+                  <div className="lang-wrapper code-split">
+                    <div className="code-col col-java">
+                      <div className="code-label java">Java</div>
+                      <pre className="code-panel">
+                        <code>{`int numIslands(char[][] grid) {
+    if (grid == null || grid.length == 0) return 0;
+    int m = grid.length, n = grid[0].length, count = 0;
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (grid[i][j] == '1') {
+                count++;
+                sink(grid, i, j, m, n);
+            }
+        }
+    }
+    return count;
+}
+
+void sink(char[][] grid, int i, int j, int m, int n) {
+    if (i < 0 || j < 0 || i >= m || j >= n || grid[i][j] != '1') {
+        return;
+    }
+    grid[i][j] = '0'; // mark visited by sinking land
+    sink(grid, i + 1, j, m, n);
+    sink(grid, i - 1, j, m, n);
+    sink(grid, i, j + 1, m, n);
+    sink(grid, i, j - 1, m, n);
+}`}</code>
+                      </pre>
+                    </div>
+                    <div className="code-col col-py">
+                      <div className="code-label py">Python</div>
+                      <pre className="code-panel">
+                        <code>{`def numIslands(grid):
+    if not grid:
+        return 0
+    m, n = len(grid), len(grid[0])
+    count = 0
+
+    def dfs(i, j):
+        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] != '1':
+            return
+        grid[i][j] = '0'  # mark visited
+        dfs(i + 1, j)
+        dfs(i - 1, j)
+        dfs(i, j + 1)
+        dfs(i, j - 1)
+
+    for i in range(m):
+        for j in range(n):
+            if grid[i][j] == '1':
+                count += 1
+                dfs(i, j)
+    return count`}</code>
+                      </pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="twist">
+                <strong>One step further:</strong> What happens if a{" "}
+                <code>300 × 300</code> grid is a single winding land snake
+                covering <code>90,000</code> cells? Recursive DFS can overflow
+                the call stack (<code>RecursionError</code>). Rewrite the flood
+                fill with an explicit BFS <code>deque</code> (and notice the
+                difference in peak memory: BFS holds only the perimeter wave,
+                roughly <code>min(M, N)</code>, rather than <code>M × N</code>).
               </div>
             </section>
           </div>

@@ -1,9 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import ArchitectureBuilderModal from "@/components/guide/ArchitectureBuilderModal";
 import DesignSystemGraphCanvas from "@/components/guide/DesignSystemGraphCanvas";
 import UberArchitectureCanvas from "@/components/guide/UberArchitectureCanvas";
 import Navbar from "@/components/Navbar";
 import { FEATURES } from "@/config/features";
+import {
+  buildDeepWalkthroughFromConfig,
+  getWalkthroughForScenario,
+} from "@/data/deepWalkthroughData";
 import {
   type GraphNodeData,
   getRecommendedStepForDomain,
@@ -47,9 +52,10 @@ type ActiveViewState =
     };
 
 export default function SystemDesignGuidePage() {
-  const [activeState, setActiveState] = useState<ActiveViewState>({
-    kind: "graph",
-  });
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
   const [builderModalOpen, setBuilderModalOpen] = useState(false);
   const [editingScenario, setEditingScenario] =
@@ -100,27 +106,87 @@ export default function SystemDesignGuidePage() {
     void fetchScenarios();
   }, [fetchScenarios]);
 
+  // Support both `/design-systems/<slug>` and `/design-systems?scenario=<id>&view=<key>&details=1`
+  const pathSlug = location.pathname
+    .replace(/^\/design-systems\/?/, "")
+    .split("/")[0]
+    ?.trim();
+  const scenarioParam = searchParams.get("scenario") || pathSlug || "";
+  const viewParam = searchParams.get("view") || "root";
+  const detailsParam = searchParams.get("details") === "1";
+
+  const activeState: ActiveViewState = useMemo(() => {
+    if (!scenarioParam) return { kind: "graph" };
+    const builtin = BUILTIN_SCENARIOS.find((s) => s.id === scenarioParam);
+    if (builtin) {
+      return {
+        kind: "builtin",
+        id: builtin.id,
+        title: builtin.title,
+        bundle: builtin.getBundle(),
+      };
+    }
+    const custom = savedScenarios.find((s) => s.id === scenarioParam);
+    if (custom) {
+      return {
+        kind: "custom",
+        scenario: custom,
+        bundle: compileArchitectureFromConfig(custom.config),
+      };
+    }
+    return { kind: "graph" };
+  }, [savedScenarios, scenarioParam]);
+
+  const handleBackToGraph = useCallback(() => {
+    soundEffects.playPop();
+    navigate("/design-systems");
+  }, [navigate]);
+
+  const handleViewChange = useCallback(
+    (nextView: string) => {
+      if (!scenarioParam) return;
+      const next = new URLSearchParams(searchParams);
+      if (nextView === "root") next.delete("view");
+      else next.set("view", nextView);
+      next.delete("details");
+      if (location.pathname !== "/design-systems") {
+        next.set("scenario", scenarioParam);
+        navigate(`/design-systems?${next.toString()}`);
+      } else {
+        setSearchParams(next);
+      }
+    },
+    [location.pathname, navigate, scenarioParam, searchParams, setSearchParams],
+  );
+
+  const handleWalkthroughChange = useCallback(
+    (open: boolean) => {
+      if (!scenarioParam) return;
+      const next = new URLSearchParams(searchParams);
+      if (open) next.set("details", "1");
+      else next.delete("details");
+      if (location.pathname !== "/design-systems") {
+        next.set("scenario", scenarioParam);
+        navigate(`/design-systems?${next.toString()}`);
+      } else {
+        setSearchParams(next);
+      }
+    },
+    [location.pathname, navigate, scenarioParam, searchParams, setSearchParams],
+  );
+
   const handleOpenBuiltin = (id: "uber" | "netflix" | "spotify") => {
     const found = BUILTIN_SCENARIOS.find((s) => s.id === id);
     if (!found) return;
     soundEffects.playWhoosh();
     setScenarioModalOpen(false);
-    setActiveState({
-      kind: "builtin",
-      id: found.id,
-      title: found.title,
-      bundle: found.getBundle(),
-    });
+    navigate(`/design-systems?scenario=${encodeURIComponent(found.id)}`);
   };
 
   const handleOpenSavedCustom = (item: SavedCustomScenario) => {
     soundEffects.playWhoosh();
     setScenarioModalOpen(false);
-    setActiveState({
-      kind: "custom",
-      scenario: item,
-      bundle: compileArchitectureFromConfig(item.config),
-    });
+    navigate(`/design-systems?scenario=${encodeURIComponent(item.id)}`);
   };
 
   const handleSaveCustomScenario = async (
@@ -185,11 +251,9 @@ export default function SystemDesignGuidePage() {
         setBuilderModalOpen(false);
         setScenarioModalOpen(false);
         setEditingScenario(null);
-        setActiveState({
-          kind: "custom",
-          scenario: savedRecord,
-          bundle: compileArchitectureFromConfig(savedRecord.config),
-        });
+        navigate(
+          `/design-systems?scenario=${encodeURIComponent(savedRecord.id)}`,
+        );
       }
     } finally {
       setSavingScenario(false);
@@ -228,11 +292,6 @@ export default function SystemDesignGuidePage() {
       );
       setSavedScenarios(nextList);
       persistLocalScenarios(nextList);
-      setActiveState({
-        kind: "custom",
-        scenario: updated,
-        bundle: compileArchitectureFromConfig(updated.config),
-      });
     } finally {
       setSavingScenario(false);
     }
@@ -248,6 +307,9 @@ export default function SystemDesignGuidePage() {
     const nextList = savedScenarios.filter((s) => s.id !== id);
     setSavedScenarios(nextList);
     persistLocalScenarios(nextList);
+    if (scenarioParam === id) {
+      navigate("/design-systems");
+    }
   };
 
   const canvasKey =
@@ -267,6 +329,7 @@ export default function SystemDesignGuidePage() {
               void fetchScenarios();
               setScenarioModalOpen(true);
             }}
+            onQuickOpenScenario={handleOpenBuiltin}
             onOpenBuilder={
               FEATURES.designSystems.showBuilder
                 ? (seedNode?: GraphNodeData) => {
@@ -298,18 +361,42 @@ export default function SystemDesignGuidePage() {
         ) : activeState.kind === "builtin" ? (
           <UberArchitectureCanvas
             key={canvasKey}
+            scenarioId={activeState.id}
             scenarioLabel={activeState.title}
+            controlledViewKey={viewParam}
+            onViewChange={handleViewChange}
+            controlledWalkthroughOpen={detailsParam}
+            onWalkthroughChange={handleWalkthroughChange}
+            onSwitchScenario={handleOpenBuiltin}
+            onOpenScenarioHub={() => {
+              void fetchScenarios();
+              setScenarioModalOpen(true);
+            }}
             viewsOverride={activeState.bundle.views}
             flowsOverride={activeState.bundle.flows}
-            onBackToGraph={() => setActiveState({ kind: "graph" })}
+            walkthroughOverride={getWalkthroughForScenario(activeState.id)}
+            onBackToGraph={handleBackToGraph}
           />
         ) : (
           <UberArchitectureCanvas
             key={canvasKey}
+            scenarioId={activeState.scenario.id}
             scenarioLabel={activeState.scenario.title}
+            controlledViewKey={viewParam}
+            onViewChange={handleViewChange}
+            controlledWalkthroughOpen={detailsParam}
+            onWalkthroughChange={handleWalkthroughChange}
+            onSwitchScenario={handleOpenBuiltin}
+            onOpenScenarioHub={() => {
+              void fetchScenarios();
+              setScenarioModalOpen(true);
+            }}
             viewsOverride={activeState.bundle.views}
             flowsOverride={activeState.bundle.flows}
-            onBackToGraph={() => setActiveState({ kind: "graph" })}
+            walkthroughOverride={buildDeepWalkthroughFromConfig(
+              activeState.scenario.config,
+            )}
+            onBackToGraph={handleBackToGraph}
             onEditBuilder={
               FEATURES.designSystems.showBuilder && activeState.scenario.isOwner
                 ? () => {

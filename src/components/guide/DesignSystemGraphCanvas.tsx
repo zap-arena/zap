@@ -12,6 +12,7 @@ import { soundEffects } from "@/lib/soundEffects";
 
 interface DesignSystemGraphCanvasProps {
   onOpenUberScenario: () => void;
+  onQuickOpenScenario?: (id: "uber" | "netflix" | "spotify") => void;
   onOpenBuilder?: (seedNode?: GraphNodeData) => void;
 }
 
@@ -27,6 +28,7 @@ interface ProjectedNode {
 
 export default function DesignSystemGraphCanvas({
   onOpenUberScenario,
+  onQuickOpenScenario,
   onOpenBuilder,
 }: DesignSystemGraphCanvasProps) {
   const graph = useMemo(() => buildDesignSystemGraph(), []);
@@ -784,8 +786,32 @@ export default function DesignSystemGraphCanvas({
             background: "linear-gradient(135deg, #0f766e, #147eba)",
           }}
         >
-          🌐 Scenarios (Uber · Netflix · Spotify)
+          🌐 All Scenarios
         </button>
+
+        {onQuickOpenScenario && (
+          <div className="hidden sm:inline-flex items-center rounded-lg border border-border bg-card p-0.5 gap-0.5">
+            {(
+              [
+                ["uber", "🚕 Uber"],
+                ["netflix", "🎬 Netflix"],
+                ["spotify", "🎵 Spotify"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  soundEffects.playPop();
+                  onQuickOpenScenario(id);
+                }}
+                className="rounded-md px-2 py-1 text-[11px] font-bold hover:bg-muted cursor-pointer transition-colors"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {FEATURES.designSystems.showBuilder && onOpenBuilder && (
           <button
