@@ -20,6 +20,8 @@ import ConceptStoryDeck from "../../components/guide/ConceptStoryDeck";
 import { TwoPointer0Java, TwoPointer10Java, TwoPointer11Py, TwoPointer12Java, TwoPointer13Py, TwoPointer14Java, TwoPointer15Py, TwoPointer16Java, TwoPointer17Py, TwoPointer18Java, TwoPointer19Py, TwoPointer1Py, TwoPointer20Java, TwoPointer21Py, TwoPointer22Java, TwoPointer23Py, TwoPointer24Java, TwoPointer25Py, TwoPointer26Java, TwoPointer27Py, TwoPointer28Java, TwoPointer29Py, TwoPointer2Java, TwoPointer30Java, TwoPointer31Py, TwoPointer32Java, TwoPointer33Py, TwoPointer34Java, TwoPointer35Py, TwoPointer36Java, TwoPointer37Py, TwoPointer38Java, TwoPointer39Py, TwoPointer3Py, TwoPointer40Java, TwoPointer41Py, TwoPointer42Java, TwoPointer43Py, TwoPointer44Java, TwoPointer45Py, TwoPointer46Java, TwoPointer47Py, TwoPointer48Java, TwoPointer49Py, TwoPointer4Java, TwoPointer50Java, TwoPointer51Py, TwoPointer52, TwoPointer53Java, TwoPointer54Py, TwoPointer55Java, TwoPointer56Py, TwoPointer57Java, TwoPointer58Py, TwoPointer59Java, TwoPointer5Py, TwoPointer60Py, TwoPointer61Java, TwoPointer62Py, TwoPointer63Java, TwoPointer64Py, TwoPointer6Java, TwoPointer7Py, TwoPointer8Java, TwoPointer9Py } from "../../data/htmlCodeBlocks";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 import { FEATURES } from "../../config/features";
+import { TWO00, TWO01, TWO02, TWO03, TWO04, TWO05, TWO06, TWO07, TWO08, TWO09, TWO10, TWO11, TWO12, TWO13, TWO14, TWO15, TWO16, TWO17, TWO18, TWO19, TWO20, TWO21, TWO22, TWO23, TWO24, TWO25, TWO26, TWO27, TWO28, TWO29, TWO30 } from "../../data/TwoPointerDsaGuidePageCode";
+
 
 export default function TwoPointerDsaGuidePage() {
   useGuideLogic();
@@ -289,7 +291,7 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a character array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code>, reverse
+                <code>{TWO00}</code>, reverse
                 it in place.
               </p>
               <div className="example">
@@ -389,8 +391,8 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a string{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code>, return{" "}
-                <code dangerouslySetInnerHTML={{ __html: "true" }}></code> if
+                <code>{TWO00}</code>, return{" "}
+                <code>{TWO01}</code> if
                 it's a palindrome once you ignore case and skip anything that
                 isn't a letter or digit.
               </p>
@@ -493,11 +495,11 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a <b>sorted</b> array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "numbers" }}></code>{" "}
+                <code>{TWO02}</code>{" "}
                 and an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "target" }}></code>,
+                <code>{TWO03}</code>,
                 return the 1-indexed positions of the two numbers that add up to{" "}
-                <code dangerouslySetInnerHTML={{ __html: "target" }}></code>.
+                <code>{TWO03}</code>.
               </p>
               <div className="example">
                 Input: numbers = [2, 7, 11, 15], target = 9 Output: [1, 2]
@@ -597,8 +599,8 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code>, move
-                all <code dangerouslySetInnerHTML={{ __html: "0" }}></code>s to
+                <code>{TWO04}</code>, move
+                all <code>{TWO05}</code>s to
                 the end while keeping the relative order of the non-zero
                 elements — in place.
               </p>
@@ -699,7 +701,7 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a <b>sorted</b> array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code>,
+                <code>{TWO04}</code>,
                 remove the duplicates in place so each value appears once, and
                 return the new length.
               </p>
@@ -789,7 +791,7 @@ export default function TwoPointerDsaGuidePage() {
                 <strong>One step further:</strong> What if each value were
                 allowed to appear at most twice, instead of once — how would the
                 condition that moves{" "}
-                <code dangerouslySetInnerHTML={{ __html: "slow" }}></code>{" "}
+                <code>{TWO06}</code>{" "}
                 forward need to change?
               </div>
             </section>
@@ -802,11 +804,11 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "height" }}></code>{" "}
+                <code>{TWO07}</code>{" "}
                 where{" "}
-                <code dangerouslySetInnerHTML={{ __html: "height[i]" }}></code>{" "}
+                <code>{TWO08}</code>{" "}
                 is the height of a vertical line at position{" "}
-                <code dangerouslySetInnerHTML={{ __html: "i" }}></code>, find
+                <code>{TWO09}</code>, find
                 two lines that, together with the x-axis, hold the most water.
               </p>
               <div className="example">
@@ -905,13 +907,11 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code>,
+                <code>{TWO04}</code>,
                 return all unique triplets{" "}
-                <code dangerouslySetInnerHTML={{ __html: "[a, b, c]" }}></code>{" "}
+                <code>{TWO10}</code>{" "}
                 such that{" "}
-                <code
-                  dangerouslySetInnerHTML={{ __html: "a + b + c == 0" }}
-                ></code>
+                <code>{TWO11}</code>
                 . No duplicate triplets in the output.
               </p>
               <div className="example">
@@ -1013,7 +1013,7 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "height" }}></code>{" "}
+                <code>{TWO07}</code>{" "}
                 representing an elevation map, return how much water it can trap
                 after raining.
               </p>
@@ -1102,13 +1102,9 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <div className="twist">
                 <strong>One step further:</strong> Why is comparing{" "}
-                <code
-                  dangerouslySetInnerHTML={{ __html: "height[left]" }}
-                ></code>{" "}
+                <code>{TWO12}</code>{" "}
                 and{" "}
-                <code
-                  dangerouslySetInnerHTML={{ __html: "height[right]" }}
-                ></code>{" "}
+                <code>{TWO13}</code>{" "}
                 enough to know that one side's trapped water is already fully
                 decided?
               </div>
@@ -1122,7 +1118,7 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an integer array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code>{" "}
+                <code>{TWO04}</code>{" "}
                 sorted in non-decreasing order (it may contain negatives),
                 return an array of the squares of each number, also sorted in
                 non-decreasing order.
@@ -1224,11 +1220,11 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> with
+                <code>{TWO04}</code> with
                 only the values{" "}
-                <code dangerouslySetInnerHTML={{ __html: "0" }}></code>,{" "}
-                <code dangerouslySetInnerHTML={{ __html: "1" }}></code>, and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "2" }}></code>{" "}
+                <code>{TWO05}</code>,{" "}
+                <code>{TWO14}</code>, and{" "}
+                <code>{TWO15}</code>{" "}
                 (representing red, white, and blue), sort it in place — without
                 using a sorting library — so equal values end up adjacent, in
                 the order 0, 1, 2.
@@ -1330,20 +1326,20 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 You're given two sorted arrays{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums1" }}></code> and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums2" }}></code>.{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums1" }}></code> has
+                <code>{TWO16}</code> and{" "}
+                <code>{TWO17}</code>.{" "}
+                <code>{TWO16}</code> has
                 length{" "}
-                <code dangerouslySetInnerHTML={{ __html: "m + n" }}></code> —
+                <code>{TWO18}</code> —
                 its first{" "}
-                <code dangerouslySetInnerHTML={{ __html: "m" }}></code> elements
+                <code>{TWO19}</code> elements
                 are valid, and the last{" "}
-                <code dangerouslySetInnerHTML={{ __html: "n" }}></code> are
+                <code>{TWO20}</code> are
                 placeholders. Merge{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums2" }}></code> into{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums1" }}></code> in
+                <code>{TWO17}</code> into{" "}
+                <code>{TWO16}</code> in
                 place so{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums1" }}></code>{" "}
+                <code>{TWO16}</code>{" "}
                 becomes one sorted array.
               </p>
               <div className="example">
@@ -1444,7 +1440,7 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array of people's weights and a weight{" "}
-                <code dangerouslySetInnerHTML={{ __html: "limit" }}></code> per
+                <code>{TWO21}</code> per
                 boat (at most 2 people per boat), return the minimum number of
                 boats needed to carry everyone across.
               </p>
@@ -1550,12 +1546,12 @@ export default function TwoPointerDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given strings{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "t" }}></code>, find
+                <code>{TWO00}</code> and{" "}
+                <code>{TWO22}</code>, find
                 the shortest substring of{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> that
+                <code>{TWO00}</code> that
                 contains every character of{" "}
-                <code dangerouslySetInnerHTML={{ __html: "t" }}></code>,
+                <code>{TWO22}</code>,
                 including repeats. Return{" "}
                 <code dangerouslySetInnerHTML={{ __html: TwoPointer52}}></code> if none
                 exists.
@@ -1672,11 +1668,11 @@ export default function TwoPointerDsaGuidePage() {
                   <div className="complexity">
                     Time: <b>O(n + m)</b> · Space: <b>O(k)</b> (distinct
                     letters) —{" "}
-                    <code dangerouslySetInnerHTML={{ __html: "need" }}></code>{" "}
+                    <code>{TWO23}</code>{" "}
                     and{" "}
-                    <code dangerouslySetInnerHTML={{ __html: "window" }}></code>{" "}
+                    <code>{TWO24}</code>{" "}
                     maps, plus{" "}
-                    <code dangerouslySetInnerHTML={{ __html: "formed" }}></code>{" "}
+                    <code>{TWO25}</code>{" "}
                     = how many distinct letters of t are fully satisfied
                   </div>
                   <div className="lang-wrapper code-split">
@@ -1703,11 +1699,9 @@ export default function TwoPointerDsaGuidePage() {
                   </div>
                   <p className="note">
                     The standard interview answer. Comparing counts with{" "}
-                    <code
-                      dangerouslySetInnerHTML={{ __html: ".equals()" }}
-                    ></code>{" "}
+                    <code>{TWO26}</code>{" "}
                     matters in Java:{" "}
-                    <code dangerouslySetInnerHTML={{ __html: "==" }}></code> on
+                    <code>{TWO27}</code> on
                     two Integer objects breaks for values above 127.
                   </p>
                 </div>
@@ -1743,9 +1737,7 @@ export default function TwoPointerDsaGuidePage() {
                   <p className="note">
                     A positive value means that letter is still missing; zero or
                     negative means covered (or not needed).{" "}
-                    <code
-                      dangerouslySetInnerHTML={{ __html: "missing" }}
-                    ></code>{" "}
+                    <code>{TWO28}</code>{" "}
                     is the total number of letters still owed, so the window is
                     valid exactly when it reaches 0.
                   </p>
@@ -1827,9 +1819,9 @@ export default function TwoPointerDsaGuidePage() {
               <div className="twist">
                 <strong>One step further:</strong> In the two-pointer versions
                 neither pointer ever moves backward, yet the inner{" "}
-                <code dangerouslySetInnerHTML={{ __html: "while" }}></code> loop
+                <code>{TWO29}</code> loop
                 sits inside the{" "}
-                <code dangerouslySetInnerHTML={{ __html: "for" }}></code> loop.
+                <code>{TWO30}</code> loop.
                 Why is the total work still O(n) and not O(n²)?
               </div>
             </section>

@@ -12,7 +12,7 @@ export default function HomePage() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={containerRef} className="zap-theme relative min-h-screen">
+    <div ref={containerRef} className="zap-theme relative min-h-screen bg-background text-foreground">
       <Navbar />
       <HomeMouseFX containerRef={containerRef} />
       <div className="relative z-10">

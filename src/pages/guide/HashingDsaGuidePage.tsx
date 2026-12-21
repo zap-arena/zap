@@ -11,6 +11,8 @@ import { Hashing0Java, Hashing10Java, Hashing11Py, Hashing12Java, Hashing13Py, H
 
 import Navbar from "../../components/Navbar";
 import { useGuideLogic } from "../../hooks/useGuideLogic";
+import { HAS00, HAS01, HAS02, HAS03, HAS04, HAS05, HAS06, HAS07, HAS08, HAS09, HAS10, HAS11, HAS12, HAS13 } from "../../data/HashingDsaGuidePageCode";
+
 
 export default function HashingDsaGuidePage() {
   useGuideLogic();
@@ -236,10 +238,10 @@ export default function HashingDsaGuidePage() {
               <div className="twist">
                 <strong>One step further:</strong> Iteration order isn't
                 guaranteed for a{" "}
-                <code dangerouslySetInnerHTML={{ __html: "HashMap" }}></code>/
-                <code dangerouslySetInnerHTML={{ __html: "HashSet" }}></code> or
+                <code>{HAS00}</code>/
+                <code>{HAS01}</code> or
                 a plain Python{" "}
-                <code dangerouslySetInnerHTML={{ __html: "set" }}></code> — if
+                <code>{HAS02}</code> — if
                 you need insertion order preserved, what structure would you
                 reach for in each language?
               </div>
@@ -253,11 +255,11 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an integer array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code>,
+                <code>{HAS03}</code>,
                 return{" "}
-                <code dangerouslySetInnerHTML={{ __html: "true" }}></code> if
+                <code>{HAS04}</code> if
                 any value appears at least twice, and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "false" }}></code> if
+                <code>{HAS05}</code> if
                 every element is distinct.
               </p>
               <div className="example">
@@ -384,11 +386,11 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> and
+                <code>{HAS03}</code> and
                 an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "target" }}></code>,
+                <code>{HAS06}</code>,
                 return the indices of the two numbers that add up to{" "}
-                <code dangerouslySetInnerHTML={{ __html: "target" }}></code>.
+                <code>{HAS06}</code>.
                 Assume exactly one solution exists.
               </p>
               <div className="example">
@@ -514,12 +516,12 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given two strings{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "t" }}></code>, return{" "}
-                <code dangerouslySetInnerHTML={{ __html: "true" }}></code> if{" "}
-                <code dangerouslySetInnerHTML={{ __html: "t" }}></code> is an
+                <code>{HAS07}</code> and{" "}
+                <code>{HAS08}</code>, return{" "}
+                <code>{HAS04}</code> if{" "}
+                <code>{HAS08}</code> is an
                 anagram of{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> — same
+                <code>{HAS07}</code> — same
                 letters, same counts, any order.
               </p>
               <div className="example">
@@ -647,9 +649,9 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a string{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code>, return
+                <code>{HAS07}</code>, return
                 the index of the first character that does not repeat. Return{" "}
-                <code dangerouslySetInnerHTML={{ __html: "-1" }}></code> if
+                <code>{HAS09}</code> if
                 every character repeats.
               </p>
               <div className="example">
@@ -750,7 +752,7 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array of strings{" "}
-                <code dangerouslySetInnerHTML={{ __html: "strs" }}></code>,
+                <code>{HAS10}</code>,
                 group the anagrams together. Return the groups in any order.
               </p>
               <div className="example">
@@ -880,10 +882,10 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an integer array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> and
+                <code>{HAS03}</code> and
                 an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>, return
-                the <code dangerouslySetInnerHTML={{ __html: "k" }}></code> most
+                <code>{HAS11}</code>, return
+                the <code>{HAS11}</code> most
                 frequent elements, in any order.
               </p>
               <div className="example">
@@ -1010,11 +1012,11 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an integer array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> and
+                <code>{HAS03}</code> and
                 an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>, return
+                <code>{HAS11}</code>, return
                 the number of contiguous subarrays whose sum equals{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>.
+                <code>{HAS11}</code>.
               </p>
               <div className="example">
                 Input: nums = [1, 1, 1], k = 2 Output: 2 ([1,1] appears twice)
@@ -1141,10 +1143,10 @@ export default function HashingDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an unsorted array of integers{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code>,
+                <code>{HAS03}</code>,
                 return the length of the longest run of consecutive integers.
                 Must run in{" "}
-                <code dangerouslySetInnerHTML={{ __html: "O(n)" }}></code> for
+                <code>{HAS12}</code> for
                 full credit.
               </p>
               <div className="example">
@@ -1173,9 +1175,7 @@ export default function HashingDsaGuidePage() {
                 <div className="approach-panel active" id="q8-brute">
                   <div className="complexity">
                     Time: <b>O(n²)</b> (≈O(n³) with a naive linear{" "}
-                    <code
-                      dangerouslySetInnerHTML={{ __html: "contains" }}
-                    ></code>
+                    <code>{HAS13}</code>
                     ) · Space: <b>O(1)</b> — from every number, walk forward
                     while the next value exists somewhere in the array
                   </div>

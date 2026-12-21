@@ -18,6 +18,8 @@ import { SlidingWindow0Java, SlidingWindow10Java, SlidingWindow11Py, SlidingWind
 
 import { useGuideLogic } from "../../hooks/useGuideLogic";
 import { FEATURES } from "../../config/features";
+import { SLI00, SLI01, SLI02, SLI03, SLI04, SLI05, SLI06, SLI07, SLI08, SLI09, SLI10, SLI11, SLI12, SLI13, SLI14, SLI15, SLI16, SLI17, SLI18, SLI19 } from "../../data/SlidingWindowDsaGuidePageCode";
+
 
 export default function SlidingWindowDsaGuidePage() {
   useGuideLogic();
@@ -181,9 +183,7 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 A window is just a contiguous range{" "}
-                <code
-                  dangerouslySetInnerHTML={{ __html: "[left, right]" }}
-                ></code>{" "}
+                <code>{SLI00}</code>{" "}
                 that you slide across the array or string, instead of restarting
                 from scratch at every position. Every problem below is one of
                 two shapes:
@@ -269,8 +269,8 @@ export default function SlidingWindowDsaGuidePage() {
 
               <div className="twist">
                 <strong>One step further:</strong> Both patterns only ever move{" "}
-                <code dangerouslySetInnerHTML={{ __html: "left" }}></code> and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "right" }}></code>{" "}
+                <code>{SLI01}</code> and{" "}
+                <code>{SLI02}</code>{" "}
                 forward, never backward. Why does that alone guarantee the
                 optimal version runs in O(n) instead of O(n·k) or O(n²)?
               </div>
@@ -284,11 +284,11 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> and
+                <code>{SLI03}</code> and
                 an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>, find
+                <code>{SLI04}</code>, find
                 the maximum sum of any contiguous subarray of exactly{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>{" "}
+                <code>{SLI04}</code>{" "}
                 elements.
               </p>
               <div className="example">
@@ -377,7 +377,7 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <div className="twist">
                 <strong>One step further:</strong> What if{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code> could be
+                <code>{SLI04}</code> could be
                 larger than the array itself — what should the function do, and
                 does your sliding window handle that safely?
               </div>
@@ -391,11 +391,11 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> and
+                <code>{SLI03}</code> and
                 an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>, find
+                <code>{SLI04}</code>, find
                 the maximum average value of any contiguous subarray of exactly{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>{" "}
+                <code>{SLI04}</code>{" "}
                 elements.
               </p>
               <div className="example">
@@ -497,13 +497,13 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array of <b>positive</b> integers{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> and
+                <code>{SLI03}</code> and
                 an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "target" }}></code>,
+                <code>{SLI05}</code>,
                 return the length of the shortest contiguous subarray whose sum
                 is at least{" "}
-                <code dangerouslySetInnerHTML={{ __html: "target" }}></code>.
-                Return <code dangerouslySetInnerHTML={{ __html: "0" }}></code>{" "}
+                <code>{SLI05}</code>.
+                Return <code>{SLI06}</code>{" "}
                 if no such subarray exists.
               </p>
               <div className="example">
@@ -592,9 +592,7 @@ export default function SlidingWindowDsaGuidePage() {
               <div className="twist">
                 <strong>One step further:</strong> What if the array could
                 contain negative numbers — would shrinking the window while{" "}
-                <code
-                  dangerouslySetInnerHTML={{ __html: "sum &gt;= target" }}
-                ></code>{" "}
+                <code>{SLI07}</code>{" "}
                 still be safe?
               </div>
             </section>
@@ -607,7 +605,7 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a string{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code>, find
+                <code>{SLI08}</code>, find
                 the length of the longest substring that has no repeated
                 characters.
               </p>
@@ -699,7 +697,7 @@ export default function SlidingWindowDsaGuidePage() {
                 <strong>One step further:</strong> What if you needed the actual
                 substring, not just its length — what extra bit of information
                 would you need to track alongside{" "}
-                <code dangerouslySetInnerHTML={{ __html: "maxLen" }}></code>?
+                <code>{SLI09}</code>?
               </div>
             </section>
 
@@ -711,10 +709,10 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a string{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> and an
-                integer <code dangerouslySetInnerHTML={{ __html: "k" }}></code>,
+                <code>{SLI08}</code> and an
+                integer <code>{SLI04}</code>,
                 find the length of the longest substring that contains at most{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code> distinct
+                <code>{SLI04}</code> distinct
                 characters.
               </p>
               <div className="example">
@@ -805,7 +803,7 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <div className="twist">
                 <strong>One step further:</strong> What if{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code> were 0 —
+                <code>{SLI04}</code> were 0 —
                 what should the longest valid substring be, and does your loop
                 handle that edge case correctly?
               </div>
@@ -819,12 +817,12 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given strings{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "t" }}></code>, find
+                <code>{SLI08}</code> and{" "}
+                <code>{SLI10}</code>, find
                 the shortest substring of{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> that
+                <code>{SLI08}</code> that
                 contains every character of{" "}
-                <code dangerouslySetInnerHTML={{ __html: "t" }}></code>,
+                <code>{SLI10}</code>,
                 including repeats. Return{" "}
                 <code dangerouslySetInnerHTML={{ __html: SlidingWindow24}}></code> if none
                 exists.
@@ -915,11 +913,11 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <div className="twist">
                 <strong>One step further:</strong> If{" "}
-                <code dangerouslySetInnerHTML={{ __html: "t" }}></code> has
+                <code>{SLI10}</code> has
                 repeated characters, like{" "}
                 <code dangerouslySetInnerHTML={{ __html: SlidingWindow29}}></code>,
                 why does counting{" "}
-                <code dangerouslySetInnerHTML={{ __html: "matched" }}></code>{" "}
+                <code>{SLI11}</code>{" "}
                 characters (not just distinct ones) matter here?
               </div>
             </section>
@@ -932,12 +930,12 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given strings{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "p" }}></code>, return
+                <code>{SLI08}</code> and{" "}
+                <code>{SLI12}</code>, return
                 every starting index in{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> where a
+                <code>{SLI08}</code> where a
                 substring is an anagram of{" "}
-                <code dangerouslySetInnerHTML={{ __html: "p" }}></code>.
+                <code>{SLI12}</code>.
               </p>
               <div className="example">
                 Input: s = "cbaebabacd", p = "abc" Output: [0, 6]
@@ -1038,7 +1036,7 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "fruits" }}></code>{" "}
+                <code>{SLI13}</code>{" "}
                 where each value is a fruit type, find the length of the longest
                 contiguous run that contains <b>at most 2</b> distinct fruit
                 types.
@@ -1141,21 +1139,17 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given an array{" "}
-                <code dangerouslySetInnerHTML={{ __html: "nums" }}></code> and
+                <code>{SLI03}</code> and
                 an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>, return{" "}
-                <code dangerouslySetInnerHTML={{ __html: "true" }}></code> if
+                <code>{SLI04}</code>, return{" "}
+                <code>{SLI14}</code> if
                 there are two distinct indices{" "}
-                <code dangerouslySetInnerHTML={{ __html: "i" }}></code> and{" "}
-                <code dangerouslySetInnerHTML={{ __html: "j" }}></code> such
+                <code>{SLI15}</code> and{" "}
+                <code>{SLI16}</code> such
                 that{" "}
-                <code
-                  dangerouslySetInnerHTML={{ __html: "nums[i] == nums[j]" }}
-                ></code>{" "}
+                <code>{SLI17}</code>{" "}
                 and{" "}
-                <code
-                  dangerouslySetInnerHTML={{ __html: "abs(i - j) &lt;= k" }}
-                ></code>
+                <code>{SLI18}</code>
                 .
               </p>
               <div className="example">
@@ -1244,7 +1238,7 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <div className="twist">
                 <strong>One step further:</strong> What if{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code> were 0 —
+                <code>{SLI04}</code> were 0 —
                 should the function ever return true, and does your window's
                 size check handle that automatically?
               </div>
@@ -1258,11 +1252,11 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <p className="prompt">
                 Given a string{" "}
-                <code dangerouslySetInnerHTML={{ __html: "s" }}></code> of
+                <code>{SLI08}</code> of
                 uppercase letters and an integer{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>, you may
+                <code>{SLI04}</code>, you may
                 replace up to{" "}
-                <code dangerouslySetInnerHTML={{ __html: "k" }}></code>{" "}
+                <code>{SLI04}</code>{" "}
                 characters with any other uppercase letter. Return the length of
                 the longest substring you can make consist of a single repeating
                 character.
@@ -1355,7 +1349,7 @@ export default function SlidingWindowDsaGuidePage() {
               </div>
               <div className="twist">
                 <strong>One step further:</strong>{" "}
-                <code dangerouslySetInnerHTML={{ __html: "maxFreq" }}></code> is
+                <code>{SLI19}</code> is
                 never decreased, even after the window shrinks — why doesn't
                 that let the algorithm accept an invalid window?
               </div>
