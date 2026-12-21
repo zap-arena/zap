@@ -211,6 +211,31 @@
   right: -80px;
   animation: zap-blob-drift 10s ease-in-out infinite reverse;
 }
+.zap-loading-strike-burst {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    hsl(0 0% 100% / 0.85) 0%,
+    hsl(45 95% 55% / 0.35) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: zap-lightning-burst 0.7s ease-in-out infinite;
+}
+.zap-loading-bolt-strike {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 108px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  filter: drop-shadow(0 0 14px hsl(50 100% 75% / 0.9));
+  animation: zap-bolt-strike 0.7s ease-in-out infinite;
+  pointer-events: none;
+}
 .zap-loading-sky-flash {
   position: absolute;
   inset: 0;
