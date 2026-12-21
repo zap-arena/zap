@@ -14,7 +14,7 @@
 }
 
 .zap-theme .text-gradient-primary {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -54,6 +54,70 @@
 .zap-theme .stagger-3 { animation-delay: 0.3s; }
 .zap-theme .stagger-4 { animation-delay: 0.4s; }
 .zap-theme .stagger-5 { animation-delay: 0.5s; }
+
+/* ── Cloud / rainy background theme ───────────────────────────── */
+[data-background="cloud"] {
+  --background: 220 13% 8%;
+  --foreground: 210 40% 98%;
+  --card: 220 13% 12%;
+  --card-foreground: 210 40% 98%;
+  --popover: 220 13% 10%;
+  --popover-foreground: 210 40% 98%;
+  --secondary: 220 13% 15%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 220 13% 15%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 199 89% 48%;
+  --accent-foreground: 210 40% 98%;
+  --border: 220 13% 18%;
+  --input: 220 13% 14%;
+  --ring: 199 89% 48%;
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(199 89% 48%),
+    hsl(232 80% 55%)
+  );
+  --gradient-gold: linear-gradient(
+    135deg,
+    hsl(45 95% 55%),
+    hsl(35 90% 50%)
+  );
+  --gradient-purple: linear-gradient(
+    135deg,
+    hsl(270 70% 65%),
+    hsl(240 80% 60%)
+  );
+
+  --shadow-glow: 0 0 40px hsl(199 89% 48% / 0.25);
+  --shadow-card: 0 4px 32px hsl(220 13% 4% / 0.5);
+}
+
+/* ── Elevation tokens ─────────────────────────────────────────── */
+.zap-theme .shadow-xs {
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05);
+}
+.zap-theme .shadow-sm {
+  box-shadow: 0 1px 3px hsl(var(--foreground) / 0.08);
+}
+.zap-theme .shadow-md {
+  box-shadow: 0 4px 6px hsl(var(--foreground) / 0.08);
+}
+.zap-theme .shadow-lg {
+  box-shadow: 0 10px 15px hsl(var(--foreground) / 0.08);
+}
+.zap-theme .shadow-xl {
+  box-shadow: 0 20px 25px hsl(var(--foreground) / 0.08);
+}
+.zap-theme .shadow-2xl {
+  box-shadow: 0 25px 50px hsl(var(--foreground) / 0.1);
+}
+
+/* ── Focus states ────────────────────────────────────────────── */
+.zap-theme .focus-ring {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
 
 /* ── Loading screen ──────────────────────────────────────────── */
 @keyframes zap-lightning-flicker {
@@ -211,31 +275,6 @@
   right: -80px;
   animation: zap-blob-drift 10s ease-in-out infinite reverse;
 }
-.zap-loading-strike-burst {
-  position: absolute;
-  inset: -30px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    hsl(0 0% 100% / 0.85) 0%,
-    hsl(45 95% 55% / 0.35) 40%,
-    transparent 70%
-  );
-  pointer-events: none;
-  animation: zap-lightning-burst 0.7s ease-in-out infinite;
-}
-.zap-loading-bolt-strike {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 54px;
-  height: 108px;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  filter: drop-shadow(0 0 14px hsl(50 100% 75% / 0.9));
-  animation: zap-bolt-strike 0.7s ease-in-out infinite;
-  pointer-events: none;
-}
 .zap-loading-sky-flash {
   position: absolute;
   inset: 0;
@@ -301,3 +340,634 @@
   font-size: 0.75rem;
   color: hsl(var(--primary));
 }
+
+/* ── Visualizer chips & controls ─────────────────────────────── */
+.zap-theme .visualizer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 2rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--border) / 0.5);
+  background: hsl(var(--muted) / 0.4);
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.zap-theme .visualizer-chip:hover {
+  background: hsl(var(--muted) / 0.6);
+  border-color: hsl(var(--border));
+}
+.zap-theme .visualizer-chip.active {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* ── Guide page list styling ─────────────────────────────────── */
+.zap-theme .guide-list {
+  display: grid;
+  gap: 1rem;
+}
+.zap-theme .guide-list-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--border) / 0.5);
+  background: hsl(var(--card) / 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.zap-theme .guide-list-item:hover {
+  border-color: hsl(var(--border));
+  background: hsl(var(--card) / 0.7);
+  transform: translateX(4px);
+}
+
+/* ── Progress indicators ─────────────────────────────────────── */
+.zap-theme .progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: hsl(var(--muted) / 0.5);
+  overflow: hidden;
+}
+.zap-theme .progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gradient-primary);
+  transition: width 0.5s ease;
+}
+
+/* ── Form controls ───────────────────────────────────────────── */
+.zap-theme .form-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: 0.75rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease;
+}
+.zap-theme .form-input:focus {
+  outline: none;
+  border-color: hsl(var(--ring));
+  ring: 2px solid hsl(var(--ring) / 0.5);
+}
+
+.zap-theme .form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.5rem;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.zap-theme .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--border) / 0.8);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.zap-theme .btn-primary:hover {
+  background: hsl(var(--primary) / 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px hsl(var(--primary) / 0.4);
+}
+.zap-theme .btn-primary:active {
+  transform: translateY(0);
+}
+
+.zap-theme .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--border) / 0.8);
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.zap-theme .btn-outline:hover {
+  background: hsl(var(--muted) / 0.5);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .zap-theme .feature-card {
+    padding: 1rem;
+  }
+  .zap-theme h1 {
+    font-size: 2rem;
+  }
+  .zap-theme h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Hashmap visualizer ---------- */
+.hashmap-stage {
+  border: 1px solid hsl(var(--border) / 0.9);
+  border-radius: 1rem;
+  background: hsl(var(--card) / 0.9);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow:
+    0 1px 3px hsl(var(--foreground) / 0.05),
+    0 0 1px hsl(var(--border) / 0.6);
+  overflow-x: auto;
+}
+
+.hashmap-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  justify-content: safe center;
+  gap: 0.625rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.hashmap-cell {
+  flex: 0 0 auto;
+  width: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.6rem;
+  border: 1.5px solid hsl(var(--border) / 0.9);
+  border-radius: 0.75rem;
+  background: hsl(var(--muted) / 0.35);
+  color: hsl(var(--foreground));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+button.hashmap-cell {
+  cursor: pointer;
+}
+
+.hashmap-cell:hover {
+  background: hsl(var(--muted) / 0.6);
+  border-color: hsl(var(--border));
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px hsl(var(--foreground) / 0.05);
+}
+
+.hashmap-cell:active {
+  transform: translateY(0);
+}
+
+.hashmap-cell:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.hashmap-stage .hashmap-cell > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hashmap-stage .hashmap-cell > span:last-child {
+  font-size: 0.6rem;
+  opacity: 0.75;
+}
+
+.hashmap-stage .hashmap-cell.is-active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.14);
+  box-shadow:
+    0 0 0 4px hsl(var(--primary) / 0.18),
+    0 6px 18px hsl(var(--foreground) / 0.08);
+  transform: translateY(-1px);
+}
+
+.hashmap-stage .hashmap-cell.is-seen {
+  border-color: hsl(38 92% 50% / 0.55);
+  background: hsl(38 92% 50% / 0.16);
+}
+
+.hashmap-stage .hashmap-cell.is-unique {
+  border-color: hsl(160 84% 39% / 0.55);
+  background: hsl(160 84% 39% / 0.14);
+}
+
+.hashmap-stage .hashmap-cell.is-repeated,
+.hashmap-stage .hashmap-cell.is-skipped {
+  border-color: hsl(0 72% 51% / 0.55);
+  background: hsl(0 72% 51% / 0.14);
+}
+
+.hashmap-stage .rounded-md.border {
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+/* ---------- Visualizer panels ---------- */
+.visualizer-panel {
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: 1rem;
+  background: hsl(var(--card) / 0.9);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow:
+    0 1px 3px hsl(var(--foreground) / 0.05),
+    0 0 1px hsl(var(--border) / 0.6);
+}
+
+.visualizer-panel .panel-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.visualizer-panel .panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.visualizer-panel .panel-result {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: hsl(var(--muted) / 0.35);
+  border: 1px solid hsl(var(--border) / 0.6);
+}
+
+.visualizer-panel .panel-hint {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.5;
+}
+
+/* ---------- Code blocks ---------- */
+.visualizer-panel .code-panel pre {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.6;
+}
+
+/* ---------- Darker focus ring on all visualizers ---------- */
+.visualizer-panel :focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ---------- Darker focus ring on all visualizers ---------- */
+.visualizer-panel :focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ---------- DP / algo visualizer sidebar ---------- */
+.visualizer-sidebar {
+  background: hsl(var(--muted) / 0.25);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: 1rem;
+  padding: clamp(1rem, 2vw, 1.25rem);
+  overflow-y: auto;
+}
+
+.visualizer-sidebar .sidebar-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.75rem;
+}
+
+.visualizer-sidebar .sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.visualizer-sidebar .sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.625rem;
+  color: hsl(var(--foreground) / 0.7);
+  transition: all 0.2s ease;
+}
+.visualizer-sidebar .sidebar-item:hover {
+  background: hsl(var(--muted) / 0.4);
+  color: hsl(var(--foreground));
+}
+
+/* ---------- Fullscreen layout ---------- */
+.visualizer-shell:fullscreen,
+.visualizer-shell.viz-fs-fallback {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 0;
+  border-radius: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.visualizer-shell:fullscreen > :not(.visualizer-grid),
+.visualizer-shell.viz-fs-fallback > :not(.visualizer-grid) {
+  flex: 0 0 auto;
+}
+
+.visualizer-shell:fullscreen .visualizer-grid,
+.visualizer-shell.viz-fs-fallback .visualizer-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.visualizer-grid:fullscreen,
+.visualizer-grid.viz-fs-fallback {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.visualizer-grid:fullscreen > *,
+.visualizer-grid.viz-fs-fallback > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.visualizer-grid:fullscreen .visualizer-left,
+.visualizer-grid.viz-fs-fallback .visualizer-left {
+  flex: 1.45 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.visualizer-grid:fullscreen .visualizer-panel,
+.visualizer-grid.viz-fs-fallback .visualizer-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.visualizer-grid:fullscreen .visualizer-panel > :not(.visualizer-canvas),
+.visualizer-grid.viz-fs-fallback .visualizer-panel > :not(.visualizer-canvas) {
+  flex: 0 0 auto;
+}
+
+.visualizer-grid:fullscreen .visualizer-canvas,
+.visualizer-grid.viz-fs-fallback .visualizer-canvas {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.visualizer-grid:fullscreen .state-panel,
+.visualizer-grid.viz-fs-fallback .state-panel {
+  flex: 0 0 auto;
+  max-height: 30%;
+  overflow: auto;
+}
+
+.visualizer-grid:fullscreen .code-panel,
+.visualizer-grid.viz-fs-fallback .code-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.visualizer-grid:fullscreen .code-panel pre,
+.visualizer-grid.viz-fs-fallback .code-panel pre {
+  font-size: clamp(14px, 1.2vw, 20px);
+}
+
+@media (max-width: 900px) {
+  .visualizer-shell:fullscreen,
+  .visualizer-shell.viz-fs-fallback {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .visualizer-grid:fullscreen,
+  .visualizer-grid.viz-fs-fallback {
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .visualizer-grid:fullscreen .visualizer-left,
+  .visualizer-grid.viz-fs-fallback .visualizer-left {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .visualizer-grid:fullscreen .visualizer-panel,
+  .visualizer-grid.viz-fs-fallback .visualizer-panel {
+    min-height: 0;
+  }
+
+  .visualizer-grid:fullscreen .state-panel,
+  .visualizer-grid.viz-fs-fallback .state-panel {
+    max-height: 22vh;
+  }
+
+  .visualizer-grid:fullscreen .code-panel,
+  .visualizer-grid.viz-fs-fallback .code-panel {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 40vh;
+    overflow: auto;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hashmap-row {
+    gap: 0.5rem;
+  }
+
+  .hashmap-cell {
+    width: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .visualizer-grid:fullscreen .code-panel,
+  .visualizer-grid.viz-fs-fallback .code-panel {
+    max-height: 38vh;
+  }
+
+  .visualizer-grid:fullscreen .state-panel,
+  .visualizer-grid.viz-fs-fallback .state-panel {
+    max-height: 18vh;
+  }
+
+  .visualizer-shell {
+    padding: 0.75rem;
+  }
+
+  .visualizer-panel,
+  .state-panel,
+  .code-panel {
+    padding: 1rem;
+  }
+
+  .visualizer-canvas {
+    height: clamp(12rem, 38vh, 18rem);
+  }
+
+  .hashmap-stage {
+    padding: 0.875rem;
+  }
+
+  .hashmap-row {
+    gap: 0.5rem;
+  }
+
+  .hashmap-cell {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .hashmap-stage .hashmap-cell > span:first-child {
+    font-size: 0.85rem;
+  }
+
+  .hashmap-stage .hashmap-cell > span:last-child {
+    font-size: 0.55rem;
+  }
+
+  .hashmap-stage .rounded-md.border {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.45rem;
+  }
+}
+
+/* ---------- Light Grey background theme (shadcn CSS-variable theme) ---------- */
+:root[data-background="grey"] {
+  --background: 220 14% 96.5%;
+  --card: 220 16% 99%;
+  --popover: 220 16% 99%;
+  --secondary: 220 12% 93%;
+  --muted: 220 12% 93%;
+  --accent: 220 12% 93%;
+  --border: 220 12% 87.5%;
+  --input: 220 12% 87.5%;
+  --surface-1: 220 16% 99%;
+  --surface-2: 220 12% 93%;
+  --surface-3: 220 12% 90%;
+  --gradient-dark: linear-gradient(
+    180deg,
+    hsl(220 12% 93%),
+    hsl(220 16% 99%)
+  );
+  --guide-surface: 220 16% 99%;
+  --guide-surface-2: 220 12% 94%;
+  --guide-surface-3: 220 12% 90.5%;
+  --guide-border: 220 12% 87.5%;
+  --guide-border-strong: 220 12% 80%;
+}
+
+:root[data-background="grey"].dark {
+  --background: 220 12% 10%;
+  --card: 220 12% 13%;
+  --popover: 220 12% 13%;
+  --secondary: 220 10% 16%;
+  --muted: 220 10% 16%;
+  --accent: 220 10% 16%;
+  --border: 220 10% 23%;
+  --input: 220 10% 23%;
+  --surface-1: 220 12% 13%;
+  --surface-2: 220 10% 16%;
+  --surface-3: 220 10% 20%;
+  --gradient-dark: linear-gradient(
+    180deg,
+    hsl(220 10% 16%),
+    hsl(220 12% 10%)
+  );
+  --guide-surface: 220 12% 13%;
+  --guide-surface-2: 220 10% 16%;
+  --guide-surface-3: 220 10% 20%;
+  --guide-border: 220 10% 23%;
+  --guide-border-strong: 220 10% 30%;
+}
+
+/* ---------- Cloud / rainy background theme (lit light grey) ---------- */
+:root[data-background="cloud"] {
+  --background: 215 12% 90%;
+  --card: 215 12% 92%;
+  --popover: 215 12% 92%;
+  --secondary: 215 12% 88%;
+  --muted: 215 12% 88%;
+  --accent: 215 12% 90%;
+  --border: 215 12% 82%;
+  --input: 215 12% 82%;
+  --surface-1: 215 12% 92%;
+  --surface-2: 215 12% 88%;
+  --surface-3: 215 12% 84%;
+  --gradient-dark: linear-gradient(
+    180deg,
+    hsl(215 12% 82%),
+    hsl(215 12% 90%)
+  );
+  --guide-surface: 215 12% 92%;
+  --guide-surface-2: 215 12% 90%;
+  --guide-surface-3: 215 12% 86%;
+  --guide-border: 215 12% 82%;
+  --guide-border-strong: 215 12% 74%;
+}
+

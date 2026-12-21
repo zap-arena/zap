@@ -12,11 +12,7 @@ const getInitial = (): Theme => {
 
 const applyTheme = (theme: Theme) => {
   const root = document.documentElement;
-  if (theme === "cloud") {
-    root.setAttribute("data-background", "cloud");
-  } else {
-    root.removeAttribute("data-background");
-  }
+  root.setAttribute("data-theme", theme);
   if (theme === "dark") {
     root.classList.add("dark");
     root.classList.remove("light");
@@ -43,7 +39,7 @@ export const themeStore = {
     _theme =
       _theme === "dark" ? "cloud" : _theme === "cloud" ? "light" : "dark";
     applyTheme(_theme);
-    applyAccent(_accent); // re-apply so the accent picks the new mode's shade
+    applyAccent(_accent);
     notify();
   },
   subscribe: (fn: () => void) => {
@@ -61,9 +57,9 @@ export const useTheme = () => {
 };
 
 /* ── Accent (theme) color ─────────────────────────────────────
-   Overrides the `--primary` family of CSS variables inline on the
+   Overrides the --primary family of CSS variables inline on the
    root element so a single selection recolours every component that
-   uses `--primary`, `--ring`, `--gradient-*` or `--shadow-glow`.
+   uses --primary, --ring, --gradient-*, --shadow-glow.
    Each accent carries a light + dark shade (shadcn palette). */
 
 export type AccentId =
@@ -234,15 +230,15 @@ const applyAccent = (a: Accent) => {
   root.style.setProperty("--ring", shade.primary);
   root.style.setProperty(
     "--gradient-primary",
-    `linear-gradient(135deg, hsl(${h} ${s}% ${l}%), hsl(${glowHue} ${Math.min(s + 6, 100)}% ${Math.min(l + 8, 92)}%))`,
+    `linear-gradient(135deg, hsl(${h} ${s}% ${l}%), hsl(${glowHue} ${Math.min(s + 6, 100)}% ${Math.min(l + 8, 92)}%))`
   );
   root.style.setProperty(
     "--gradient-glow",
-    `radial-gradient(ellipse at 50% 0%, hsl(${h} ${s}% ${l}% / 0.08) 0%, transparent 70%)`,
+    `radial-gradient(ellipse at 50% 0%, hsl(${h} ${s}% ${l}% / 0.08) 0%, transparent 70%)`
   );
   root.style.setProperty(
     "--shadow-glow",
-    `0 0 30px hsl(${h} ${s}% ${l}% / 0.2)`,
+    `0 0 30px hsl(${h} ${s}% ${l}% / 0.2)`
   );
   localStorage.setItem(ACCENT_KEY, a.id);
 };
@@ -287,7 +283,7 @@ export const useAccent = () => {
   const [accent, setAccent] = useState<Accent>(accentStore.get());
   useEffect(
     () => accentStore.subscribe(() => setAccent(accentStore.get())),
-    [],
+    []
   );
   return { accent, setAccent: accentStore.set, accents: ACCENTS };
 };
