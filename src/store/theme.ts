@@ -13,6 +13,11 @@ const getInitial = (): Theme => {
 const applyTheme = (theme: Theme) => {
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
+  if (theme === "cloud") {
+    root.setAttribute("data-background", "cloud");
+  } else {
+    root.removeAttribute("data-background");
+  }
   if (theme === "dark") {
     root.classList.add("dark");
     root.classList.remove("light");
@@ -230,15 +235,15 @@ const applyAccent = (a: Accent) => {
   root.style.setProperty("--ring", shade.primary);
   root.style.setProperty(
     "--gradient-primary",
-    `linear-gradient(135deg, hsl(${h} ${s}% ${l}%), hsl(${glowHue} ${Math.min(s + 6, 100)}% ${Math.min(l + 8, 92)}%))`
+    `linear-gradient(135deg, hsl(${h} ${s}% ${l}%), hsl(${glowHue} ${Math.min(s + 6, 100)}% ${Math.min(l + 8, 92)}%))`,
   );
   root.style.setProperty(
     "--gradient-glow",
-    `radial-gradient(ellipse at 50% 0%, hsl(${h} ${s}% ${l}% / 0.08) 0%, transparent 70%)`
+    `radial-gradient(ellipse at 50% 0%, hsl(${h} ${s}% ${l}% / 0.08) 0%, transparent 70%)`,
   );
   root.style.setProperty(
     "--shadow-glow",
-    `0 0 30px hsl(${h} ${s}% ${l}% / 0.2)`
+    `0 0 30px hsl(${h} ${s}% ${l}% / 0.2)`,
   );
   localStorage.setItem(ACCENT_KEY, a.id);
 };
@@ -283,7 +288,7 @@ export const useAccent = () => {
   const [accent, setAccent] = useState<Accent>(accentStore.get());
   useEffect(
     () => accentStore.subscribe(() => setAccent(accentStore.get())),
-    []
+    [],
   );
   return { accent, setAccent: accentStore.set, accents: ACCENTS };
 };
