@@ -18,11 +18,12 @@ from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
 from starlette.concurrency import run_in_threadpool  # noqa: E402
 
-from database import Base, SessionLocal, engine  # noqa: E402
+from database import Base, engine  # noqa: E402
 import models  # noqa: E402,F401 - ensures models are registered with Base metadata
 import piston_service  # noqa: E402
 import rate_limit as rate_limit_store  # noqa: E402
 import security  # noqa: E402
+import user_store  # noqa: E402
 from routers import admin, auth, contests, design_scenarios, presence, problems, profile, public, submissions, quizzes  # noqa: E402
 
 app = FastAPI(title="ZAP API")
@@ -71,32 +72,24 @@ async def rate_limit(request: Request, call_next):
 
 @app.on_event("startup")
 def on_startup():
+    try:
+        user_store.init_user_store()
+        _ensure_bootstrap_admin()
+    except Exception as e:
+        print(f"[startup] MongoDB user store init failed: {e.__class__.__name__}: {e}")
     if engine is not None:
         try:
             Base.metadata.create_all(bind=engine)
-            _ensure_bootstrap_admin()
         except Exception as e:
             print(f"[startup] DB init skipped (Neon may be unreachable locally): {e.__class__.__name__}")
-
-
 
 
 def _ensure_bootstrap_admin():
     admin_email = os.getenv("ADMIN_EMAIL")
     admin_password = os.getenv("ADMIN_PASSWORD")
-    if not admin_email or not admin_password or SessionLocal is None:
+    if not admin_email or not admin_password:
         return
-    db = SessionLocal()
-    try:
-        existing = db.query(models.User).filter(models.User.email == admin_email.lower()).first()
-        if existing is None:
-            db.add(models.User(
-                name="Administrator", email=admin_email.lower(),
-                password_hash=security.hash_password(admin_password), role="admin",
-            ))
-            db.commit()
-    finally:
-        db.close()
+    user_store.ensure_admin(admin_email, admin_password)
 
 
 app.include_router(auth.router)

@@ -11,6 +11,7 @@ import models
 import schemas
 from database import get_db
 from deps import get_current_user, require_admin
+import user_store
 from serializers import serialize_contest, serialize_problem, serialize_submission, serialize_participant
 
 router = APIRouter(tags=["contests"])
@@ -345,7 +346,7 @@ def leaderboard(contest_id: str, db: Session = Depends(get_db)):
     total_problems = len(contest.problems)
     entries = []
     for rank, p in enumerate(ranked, start=1):
-        user = db.get(models.User, p.user_id)
+        user = user_store.get_user_by_id(p.user_id)
         duration_s = int((p.completed_at - p.started_at).total_seconds()) if p.started_at and p.completed_at else None
         entries.append({
             "rank": rank, "userId": p.user_id, "collegeId": user.college_id if user else None, "userName": user.name if user else "Unknown",
@@ -380,9 +381,7 @@ def _apply_contest_fields(contest: models.Contest, payload: schemas.ContestIn, d
 
     moderator_ids = list(dict.fromkeys(payload.moderatorIds))
     if moderator_ids:
-        admins = set(db.scalars(select(models.User.id).where(
-            models.User.id.in_(moderator_ids), models.User.role == "admin",
-        )).all())
+        admins = {u.id for u in user_store.get_users_by_ids(moderator_ids).values() if u.role == "admin"}
         not_admins = [uid for uid in moderator_ids if uid not in admins]
         if not_admins:
             raise HTTPException(status_code=400, detail="Moderators must be existing admin users")
@@ -468,7 +467,7 @@ def admin_participants(contest_id: str, db: Session = Depends(get_db), _: models
     )).all()
     out = []
     for p in participants:
-        user = db.get(models.User, p.user_id)
+        user = user_store.get_user_by_id(p.user_id)
         out.append(serialize_participant(p, user))
     return out
 
@@ -479,7 +478,7 @@ def admin_participant_detail(contest_id: str, user_id: str, db: Session = Depend
     participant = get_participant(db, contest.id, user_id)
     if not participant:
         raise HTTPException(status_code=404, detail="Participant not found")
-    user = db.get(models.User, user_id)
+    user = user_store.get_user_by_id(user_id)
     subs = db.scalars(select(models.Submission).where(
         models.Submission.contest_id == contest.id, models.Submission.user_id == user_id,
     ).order_by(models.Submission.submitted_at.desc())).all()
@@ -506,9 +505,7 @@ def admin_activity(contest_id: str, userId: Optional[str] = None, limit: int = 5
     stmt = stmt.order_by(models.ContestActivityLog.created_at.desc()).limit(max(1, min(limit, 2000)))
 
     rows = db.scalars(stmt).all()
-    users = {u.id: u for u in db.scalars(select(models.User).where(
-        models.User.id.in_({r.user_id for r in rows if r.user_id}),
-    )).all()}
+    users = user_store.get_users_by_ids(r.user_id for r in rows if r.user_id)
     return [
         {
             "id": r.id, "userId": r.user_id,
@@ -532,9 +529,7 @@ def admin_activity_summary(contest_id: str, db: Session = Depends(get_db), _: mo
         .group_by(models.ContestActivityLog.user_id, models.ContestActivityLog.event_type)
     ).all()
 
-    users = {u.id: u for u in db.scalars(select(models.User).where(
-        models.User.id.in_({r[0] for r in rows if r[0]}),
-    )).all()}
+    users = user_store.get_users_by_ids(r[0] for r in rows if r[0])
 
     summary: dict[str, dict] = {}
     for user_id, event_type, count in rows:

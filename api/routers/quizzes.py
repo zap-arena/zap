@@ -5,6 +5,7 @@ import uuid
 
 from typing import Optional
 import models
+import user_store
 from database import get_db
 from deps import get_current_user, get_optional_user
 
@@ -256,10 +257,11 @@ def get_quiz_leaderboard(quiz_id: str, db: Session = Depends(get_db)):
         .limit(10)
     ).all()
 
+    users = user_store.get_users_by_ids(s.user_id for s in submissions)
     return [
         {
-            "userId": s.user.id,
-            "userName": s.user.name,
+            "userId": s.user_id,
+            "userName": users[s.user_id].name if s.user_id in users else "Unknown",
             "score": s.score,
             "totalQuestions": s.total_questions,
             "submittedAt": s.submitted_at,
