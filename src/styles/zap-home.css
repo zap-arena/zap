@@ -4,6 +4,7 @@
 .zap-theme {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 .zap-theme h1,
@@ -54,44 +55,6 @@
 .zap-theme .stagger-3 { animation-delay: 0.3s; }
 .zap-theme .stagger-4 { animation-delay: 0.4s; }
 .zap-theme .stagger-5 { animation-delay: 0.5s; }
-
-/* ── Cloud / rainy background theme ───────────────────────────── */
-[data-background="cloud"] {
-  --background: 220 13% 8%;
-  --foreground: 210 40% 98%;
-  --card: 220 13% 12%;
-  --card-foreground: 210 40% 98%;
-  --popover: 220 13% 10%;
-  --popover-foreground: 210 40% 98%;
-  --secondary: 220 13% 15%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 220 13% 15%;
-  --muted-foreground: 215 20% 65%;
-  --accent: 199 89% 48%;
-  --accent-foreground: 210 40% 98%;
-  --border: 220 13% 18%;
-  --input: 220 13% 14%;
-  --ring: 199 89% 48%;
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    hsl(199 89% 48%),
-    hsl(232 80% 55%)
-  );
-  --gradient-gold: linear-gradient(
-    135deg,
-    hsl(45 95% 55%),
-    hsl(35 90% 50%)
-  );
-  --gradient-purple: linear-gradient(
-    135deg,
-    hsl(270 70% 65%),
-    hsl(240 80% 60%)
-  );
-
-  --shadow-glow: 0 0 40px hsl(199 89% 48% / 0.25);
-  --shadow-card: 0 4px 32px hsl(220 13% 4% / 0.5);
-}
 
 /* ── Elevation tokens ─────────────────────────────────────────── */
 .zap-theme .shadow-xs {
@@ -948,26 +911,26 @@ button.hashmap-cell {
 
 /* ---------- Cloud / rainy background theme (lit light grey) ---------- */
 :root[data-background="cloud"] {
-  --background: 215 12% 90%;
-  --card: 215 12% 92%;
-  --popover: 215 12% 92%;
-  --secondary: 215 12% 88%;
-  --muted: 215 12% 88%;
-  --accent: 215 12% 90%;
-  --border: 215 12% 82%;
-  --input: 215 12% 82%;
-  --surface-1: 215 12% 92%;
-  --surface-2: 215 12% 88%;
-  --surface-3: 215 12% 84%;
+  --background: 215 12% 85%;
+  --card: 215 12% 88%;
+  --popover: 215 12% 88%;
+  --secondary: 215 12% 80%;
+  --muted: 215 12% 80%;
+  --accent: 215 12% 80%;
+  --border: 215 12% 72%;
+  --input: 215 12% 72%;
+  --surface-1: 215 12% 88%;
+  --surface-2: 215 12% 80%;
+  --surface-3: 215 12% 75%;
   --gradient-dark: linear-gradient(
     180deg,
-    hsl(215 12% 82%),
-    hsl(215 12% 90%)
+    hsl(215 12% 80%),
+    hsl(215 12% 88%)
   );
-  --guide-surface: 215 12% 92%;
-  --guide-surface-2: 215 12% 90%;
-  --guide-surface-3: 215 12% 86%;
-  --guide-border: 215 12% 82%;
-  --guide-border-strong: 215 12% 74%;
+  --guide-surface: 215 12% 88%;
+  --guide-surface-2: 215 12% 84%;
+  --guide-surface-3: 215 12% 75%;
+  --guide-border: 215 12% 72%;
+  --guide-border-strong: 215 12% 64%;
 }
 

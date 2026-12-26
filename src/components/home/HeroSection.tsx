@@ -234,10 +234,9 @@ export default function HomeHeroSection() {
         </div>
 
         <h1
-          className="font-black leading-none tracking-tight mb-6 flex items-center justify-center gap-2 whitespace-nowrap"
+          className="font-display font-black leading-none tracking-tight mb-6 flex items-center justify-center gap-2 whitespace-nowrap text-4xl lg:text-6xl"
           style={{
             fontSize: "clamp(2.2rem, 9vw, 6rem)",
-            fontFamily: "'Playfair Display', serif",
           }}
         >
           <span className="text-foreground">We are</span>

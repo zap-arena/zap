@@ -23,6 +23,7 @@ arena, quizzes, and an admin console.
 | `.agents/skills/algo-visualizer/` | Building/debugging visualizers, `DpVisualizerShell`, step generators. |
 | `.agents/skills/ui-components/` | Any pixel change: components, design tokens, themes, responsive/accessibility. |
 | `.agents/skills/problem-bank/` | Authoring/importing problems, test cases, boilerplates, ZIP import. |
+| `.agents/skills/problem-generator/` | Bulk generation of new contest questions (any DSA topic/count) in the function-based `/api/v1/questions` JSON format. |
 | `.agents/skills/algo-reels/` | Editing `src/data/algoReels.ts` and reel content/trivia. |
 | `.agents/skills/concept-story/` | Authoring 4-beat concept story decks and their flagging. |
 | `.agents/skills/fastapi-backend/` | Backend architecture, models, routers, judge, scoring, rate limits. |

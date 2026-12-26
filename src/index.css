@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap");
 
 /* biome-ignore lint/suspicious/noUnknownAtRules: tailwind */
 @tailwind base;
@@ -74,6 +74,44 @@
 
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Typography utilities (synced across homepage + app) ───────────── */
+  @layer utilities {
+    .font-display {
+      font-family: "Playfair Display", serif;
+    }
+    .font-body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .font-mono {
+      font-family: "Geist Mono", monospace;
+    }
+    .text-display-sm {
+      font-size: 1.125rem;
+      line-height: 1.25rem;
+      font-weight: 700;
+    }
+    .text-display-lg {
+      font-size: 1.875rem;
+      line-height: 2rem;
+      font-weight: 800;
+    }
+    .text-display-xl {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+      font-weight: 800;
+    }
+    .text-display-2xl {
+      font-size: 3rem;
+      line-height: 3.5rem;
+      font-weight: 800;
+    }
+    .text-display-3xl {
+      font-size: 3.75rem;
+      line-height: 1;
+      font-weight: 900;
+    }
   }
 
   /* ── Dark mode ────────────────────────────────────────────── */
@@ -5628,30 +5666,30 @@ button.hashmap-cell {
 
 /* ---------- Cloud / rainy background theme (lit light grey) ----------
    Toggled by [data-background="cloud"] on <html> (see src/store/theme.ts).
-   A subtle light grey used as an alternate background to white — softer on
-   the eyes than pure white but still light (daytime rainy clouds). */
+   Mid-light grey between light mode (white) and dark mode — softer on the
+   eyes than pure white but still light (daytime rainy clouds). */
 :root[data-background="cloud"] {
-  --background: 215 12% 88%;
-  --card: 215 12% 90%;
-  --popover: 215 12% 90%;
-  --secondary: 215 12% 82%;
-  --muted: 215 12% 82%;
-  --accent: 215 12% 82%;
-  --border: 215 12% 76%;
-  --input: 215 12% 76%;
-  --surface-1: 215 12% 90%;
-  --surface-2: 215 12% 82%;
-  --surface-3: 215 12% 78%;
+  --background: 215 12% 85%;
+  --card: 215 12% 88%;
+  --popover: 215 12% 88%;
+  --secondary: 215 12% 80%;
+  --muted: 215 12% 80%;
+  --accent: 215 12% 80%;
+  --border: 215 12% 72%;
+  --input: 215 12% 72%;
+  --surface-1: 215 12% 88%;
+  --surface-2: 215 12% 80%;
+  --surface-3: 215 12% 75%;
   --gradient-dark: linear-gradient(
     180deg,
-    hsl(215 12% 82%),
-    hsl(215 12% 90%)
+    hsl(215 12% 80%),
+    hsl(215 12% 88%)
   );
-  --guide-surface: 215 12% 90%;
-  --guide-surface-2: 215 12% 86%;
-  --guide-surface-3: 215 12% 78%;
-  --guide-border: 215 12% 76%;
-  --guide-border-strong: 215 12% 68%;
+  --guide-surface: 215 12% 88%;
+  --guide-surface-2: 215 12% 84%;
+  --guide-surface-3: 215 12% 75%;
+  --guide-border: 215 12% 72%;
+  --guide-border-strong: 215 12% 64%;
 }
 
 /* Remove the cloud background attribute when switching away from cloud theme.
