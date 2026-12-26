@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 import models
 from database import get_db
 from deps import require_admin
+import user_store
 from routers.contests import compute_status, get_contest_or_404, leaderboard
 from serializers import serialize_submission
 import analytics_engine
@@ -19,7 +20,7 @@ router = APIRouter(prefix="/api/admin", tags=["admin"])
 
 @router.get("/statistics")
 def statistics(db: Session = Depends(get_db), _: models.User = Depends(require_admin)):
-    total_users = db.scalar(select(func.count(models.User.id))) or 0
+    total_users = user_store.count_users()
     total_problems = db.scalar(select(func.count(models.Problem.id)).where(models.Problem.status == "active")) or 0
     total_contests = db.scalar(select(func.count(models.Contest.id))) or 0
     contests = db.scalars(select(models.Contest)).all()
@@ -36,7 +37,7 @@ def statistics(db: Session = Depends(get_db), _: models.User = Depends(require_a
         "acceptedSubmissions": accepted, "failedSubmissions": total_submissions - accepted,
         "recentContests": [{"id": c.id, "name": c.name, "status": compute_status(c)} for c in recent_contests],
         "recentSubmissions": [
-            serialize_submission(s, db.get(models.Problem, s.problem_id).title if db.get(models.Problem, s.problem_id) else None, include_code=False) | {"collegeId": db.get(models.User, s.user_id).college_id if db.get(models.User, s.user_id) else None, "userName": db.get(models.User, s.user_id).name if db.get(models.User, s.user_id) else None}
+            serialize_submission(s, db.get(models.Problem, s.problem_id).title if db.get(models.Problem, s.problem_id) else None, include_code=False) | (lambda u: {"collegeId": u.college_id if u else None, "userName": u.name if u else None})(user_store.get_user_by_id(s.user_id))
             for s in recent_subs
         ],
     }
@@ -62,7 +63,7 @@ def admin_submissions(
     out = []
     for s in subs:
         problem = db.get(models.Problem, s.problem_id)
-        user = db.get(models.User, s.user_id)
+        user = user_store.get_user_by_id(s.user_id)
         row = serialize_submission(s, problem.title if problem else None)
         row["collegeId"] = user.college_id if user else None
         row["userName"] = user.name if user else None
@@ -76,7 +77,7 @@ def admin_logs(db: Session = Depends(get_db), _: models.User = Depends(require_a
     logs = db.scalars(select(models.ExecutionLog).order_by(models.ExecutionLog.created_at.desc()).limit(limit)).all()
     out = []
     for log in logs:
-        user = db.get(models.User, log.user_id) if log.user_id else None
+        user = user_store.get_user_by_id(log.user_id) if log.user_id else None
         problem = db.get(models.Problem, log.problem_id) if log.problem_id else None
         out.append({
             "id": log.id, "submissionId": log.submission_id, "userId": log.user_id,
@@ -91,11 +92,12 @@ def admin_logs(db: Session = Depends(get_db), _: models.User = Depends(require_a
 
 @router.get("/users")
 def admin_users(contest_id: Optional[str] = None, db: Session = Depends(get_db), _: models.User = Depends(require_admin)):
-    query = select(models.User)
+    contest_user_ids = None
     if contest_id:
-        query = query.join(models.ContestParticipant, models.User.id == models.ContestParticipant.user_id)\
-                     .where(models.ContestParticipant.contest_id == contest_id)
-    users = db.scalars(query.order_by(models.User.created_at.desc())).all()
+        contest_user_ids = db.scalars(
+            select(models.ContestParticipant.user_id).where(models.ContestParticipant.contest_id == contest_id)
+        ).all()
+    users = user_store.list_users(contest_user_ids)
     return [{"id": u.id, "name": u.name, "email": u.email, "role": u.role, "createdAt": u.created_at.isoformat()} for u in users]
 
 
@@ -106,7 +108,7 @@ def _export_rows(db: Session, contest: models.Contest) -> list[dict]:
         participant = db.scalar(select(models.ContestParticipant).where(
             models.ContestParticipant.contest_id == contest.id, models.ContestParticipant.user_id == e["userId"],
         ))
-        user = db.get(models.User, e["userId"])
+        user = user_store.get_user_by_id(e["userId"])
         rows.append({
             "Rank": e["rank"], "ParticipantId": e["userId"], "Name": user.name if user else "",
             "Email": user.email if user else "", "Score": e["score"], "Solved": e["solved"],
@@ -174,7 +176,7 @@ def analytics_users(
     users_data = {}
     for user_id, event_type, count in rows:
         if user_id not in users_data:
-            user = db.get(models.User, user_id)
+            user = user_store.get_user_by_id(user_id)
             if not user:
                 continue
             users_data[user_id] = {
@@ -290,7 +292,7 @@ async def progressive_analytics(contest_id: str, db: Session = Depends(get_db), 
     per_participant: list[dict] = []
     cohort_by_problem: dict[str, list[list]] = {p.id: [] for p in chain_problems}
     for participant in participants:
-        user = db.get(models.User, participant.user_id)
+        user = user_store.get_user_by_id(participant.user_id)
         chains = []
         for problem in chain_problems:
             analysis = await _analyze_participant_chain(db, contest.id, participant.user_id, problem)
@@ -334,5 +336,5 @@ async def progressive_analytics_detail(
             ]
         chains.append(analysis)
 
-    user = db.get(models.User, user_id)
+    user = user_store.get_user_by_id(user_id)
     return {"userId": user_id, "userName": user.name if user else "Unknown", "chains": chains}
