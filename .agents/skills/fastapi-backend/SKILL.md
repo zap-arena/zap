@@ -17,7 +17,7 @@ Use this skill when writing Python backend code in `api/`.
   order: `auth`, `problems`, `contests`, `submissions`, `admin`, `profile`,
   `public`, `quizzes`, `design_scenarios`, `presence`.
 - **Route Modules**: `api/routers/*.py`:
-  - `auth.py` — register/login/me (registration always `user`)
+  - `auth.py` — register/login/me/logout via `user_store` (MongoDB when `MONGODB_URL` is set; registration always `user`)
   - `problems.py` — public list/detail, admin CRUD, server-side search, ZIP import
   - `contests.py` — contest lifecycle, leaderboards, drafts, admin CRUD/publish/results/notifications
   - `submissions.py` — `/code/run` (unscored) and `/submissions` (judged)

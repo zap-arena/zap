@@ -10,6 +10,20 @@ description: >-
 Use this skill whenever the persistence layer changes: new models/columns, indexes,
 constraints, seeds, or a suspected data-integrity bug.
 
+## Staged MongoDB migration (`feat/db-migration`)
+
+- `MONGODB_URL` (untracked `.env`, never commit credentials) makes MongoDB `zap.users`
+  the source of truth for **user authentication** (`api/mongo.py`, `api/user_store.py`).
+  Auth flows and all user reads go through `user_store`; direct `models.User` queries
+  in routers are gone.
+- A best-effort Postgres shadow row with the same 32-char `_id` and dummy
+  `password_hash="!"` keeps existing `ForeignKey("users.id")` constraints valid
+  while the remaining tables migrate. Never authenticate against that hash.
+- `api/migrate_users_to_mongo.py` is the idempotent backfill from Postgres `users`
+  to MongoDB (preserves bcrypt hashes, roles, IDs); shadow rows are skipped.
+- Indexes: unique `email`, unique sparse `collegeId` (bootstrap admin has none).
+- When `MONGODB_URL` is unset, `user_store` falls back to the legacy SQL table.
+
 ## Conventions observed in `api/`
 
 - SQLAlchemy 2 declarative; `Base` lives in `api/database.py`; modules use flat
